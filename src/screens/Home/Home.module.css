@@ -1,0 +1,11 @@
+body {
+    background-color: black;
+    color: white;
+}
+
+.homeContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
