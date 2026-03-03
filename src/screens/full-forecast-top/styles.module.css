@@ -1,694 +1,284 @@
-
+/* ===== Wrapper ===== */
 .wrapper {
-    background: #FFF;
-    width: 838px;
-    height: 1541px;
+    position: relative;
+    width: 574px;
+    height: 1024px;
+    border-radius: 40px;
+    overflow: hidden;
+    font-family: "Century Gothic", sans-serif;
 }
 
+/* ===== Map background ===== */
 .map {
-    width: 1171px;
-    height: 1541px;
-    aspect-ratio: 288/379;
-    background: url(../../assets/images/Map.png) lightgray 50% / cover no-repeat;
+    position: absolute;
+    inset: 0;
+    background: url(../../assets/images/Map.png) center / cover no-repeat;
+    z-index: 0;
 }
 
-.frame4 {
-    display: inline-flex;
-    padding: 892px 14px 13px 0;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    opacity: 0.77;
-    background: #366B87;
+/* ===== Bottom blur overlay ===== */
+.blurOverlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 500px;
+    background: rgba(111, 148, 167, 0.6);
+    filter: blur(25px);
+    z-index: 1;
 }
 
-.frame694 {
-    display: inline-flex;
-    padding: 7px 0 0 7px;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-.frame6 {
+/* ===== Top section: icon, temp, location, max/min ===== */
+.topSection {
+    position: relative;
+    z-index: 2;
     display: flex;
-    width: 838px;
-    padding: 32px 205px 46px 205px;
     flex-direction: column;
     align-items: center;
-}
-
-.frame141 {
-    width: 838px;
-    height: 236px;
-    border: 1px solid #000;
-    background: #6F94A7;
-    filter: blur(25.450000762939453px);
-}
-
-.indicator {
-    width: 173px;
-    height: 3px;
-    fill: #FFF;
-}
-
-.frame693 {
-    width: 830px;
-    height: 641px;
-}
-
-/* Frame 4 */
-
-.visibility {
-    width: 240px;
-    height: 253px;
-    border-radius: 25.1px;
-    background: #276174;
-}
-
-.iceAndDriving {
-    display: flex;
-    width: 763px;
-    height: 228px;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 43px;
-}
-
-.rainful {
-    width: 240px;
-    height: 253px;
-    border-radius: 25.1px;
-    background: #276174;
-}
-
-.windspeed {
-    width: 240px;
-    height: 253px;
-    border-radius: 25.1px;
-    background: #276174;
-}
-
-/* Components in visibility section */
-
-.component5 {
-   display: flex;
-    width: 99px;
-    height: 24px;
-    padding: 0 8.25px 0 22.917px;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-.km {
-    display: flex;
-    width: 112px;
-    height: 47px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: Inter;
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-}
-
-.perfect {
-    display: flex;
-    width: 188px;
-    height: 39px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.eyeopen {
-    width: 24px;
-    height: 24px;
-}
-
-.visibility {
-    display: flex;
-    width: 67.833px;
-    height: 24px;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    color: #ACACAC;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-/* Components in ice and driving section */
-
-.drivingrisk {
-    width: 493px;
-    height: 227.76px;
-    flex-shrink: 0;
-    border-radius: 25.1px;
-    background: #276174;
-}
-
-.low {
-    display: flex;
-    width: 112px;
-    height: 47px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: Inter;
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-.statement {
-    display: flex;
-    width: 342px;
-    height: 42px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.statement2 {
-    display: flex;
-    width: 456px;
-    height: 42px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.component6{
-    display: flex;
-    width: 128px;
-    height: 24px;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.drivingTitle {
-    display: flex;
-    width: 104px;
-    height: 24px;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    color: #ACACAC;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-.car {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-}
-
-.group {
-    width: 413px;
-    height: 4px;
-}
-
-.subtract {
-    width: 413px;
-    height: 4px;
-    fill: linear-gradient(90deg, #4792F2 0%, #65DB7C 13.62%, #F5E753 31.32%, #E63A52 53.02%, #75212D 90%);
-}
-
-.ellipse {
-    width: 5.416px;
-    height: 4px;
-    fill: #FFF;
-}
-
-.icerisk {
-    width: 227px;
-    height: 228px;
-    flex-shrink: 0;
-    border-radius: 25.1px;
-    background: #276174;
-}
-
-.component5A {
-    display: flex;
-    width: 99px;
-    height: 24px;
-    padding-right: 8.25px;
-    align-items: flex-start;
-    gap: 0.917px;
-}
-
-.veryLow {
-    display: flex;
-    width: 200px;
-    height: 47px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: Inter;
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-.moderateTemp {
-    display: flex;
-    width: 196px;
-    height: 56px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    font-family: "Century Gothic";
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.noIcyPatches {
-    display: flex;
-    width: 193px;
-    height: 47px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    font-family: "Century Gothic";
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.iceRisk {
-    display: flex;
-    width: 67.833px;
-    height: 24px;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    color: #ACACAC;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-/* Components for rainful  */
-.rainfulText1 {
-    display: flex;
-    width: 112px;
-    height: 47px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: Inter;
-    font-size: 36px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    }
-
-.rainfulText2 {
-    display: flex;
-    width: 188px;
-    height: 39px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: Inter;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-}
-
-.component6A {
-    display: flex;
-    width: 99px;
-    height: 24px;
-    padding-right: 11.25px;
-    align-items: center;
-    gap: 7.017px;
-}
-
-.rainfulText3 {
-    display: flex;
-    width: 178px;
-    height: 43px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    font-family: "Century Gothic";
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.rainfulText4 {
-    display: flex;
-    width: 67.833px;
-    height: 24px;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    color: #ACACAC;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-.rainfulIcon {
-    width: 12.9px;
-    height: 17.692px;
-    flex-shrink: 0;
-    fill: #ACACAC;
-    stroke-width: 2px;
-    stroke: #ACACAC;
-}
-
-/* Components for wind speed */
-
-.component5B {
-    display: flex;
-    width: 131px;
-    height: 24px;
-    padding: 0 10.917px 0 30.324px;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-.windSpeedValue {
-   display: flex;
-    width: 160px;
-    height: 47px;
-    flex-direction: column;
-    justify-content: center; 
-    color: #FFF;
-    text-align: center;
-    font-family: Inter;
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-}
-
-.windSpeedDescription {
-    display: flex;
-    width: 188px;
-    height: 39px;
-    flex-direction: column;
-    justify-content: center;
-    color: #FFF;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.windIcon {
-    width: 24px;
-    height: 24px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/image-10.png) lightgray 50% / cover no-repeat;
-}
-
-.windSpeedTitle {
-    display: flex;
-    width: 89.759px;
-    height: 24px;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    color: #ACACAC;
-    text-align: center;
-    font-family: "Century Gothic";
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-/* Frame 694 */
-.group682 {
-    width: 825px;
-    height: 396px;
-}
-
-.rectangle3 {
-    width: 753px;
-    height: 367.045px;
-    border-radius: 20px;
-    opacity: 0.3;
-    background: #104084;
-    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.25);
-}
-
-.group674 {
-    width: 680.839px;
-    height: 62.931px;
-}
-
-.frame7 {
-    display: inline-flex;
-    height: 376.413px;
-    padding: 16px 50px;
-    align-items: center;
-    gap: 37px;
-    border-radius: 0 0 80px 80px;
-    opacity: 0.61;
-    background: rgba(54, 107, 135, 0.00);
-}
-
-.today {
-    width: 120.803px;
-    height: 62.931px;
-    color: #FFF;
-
-    /* text shadow normal */
-    text-shadow: -2px 3px 1px rgba(0, 0, 0, 0.10);
-    font-family: "Century Gothic";
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-
-.date {
-    width: 120.803px;
-    height: 55.065px;
-    color: #FFF;
-    text-align: right;
-
-    /* text shadow normal */
-    text-shadow: -2px 3px 1px rgba(0, 0, 0, 0.10);
-    font-family: "Century Gothic";
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-
-.now {
-    width: 117px;
-    height: 196px;
-    border-radius: 22px;
-    background: #276174;
-}
-
-.hr1 {
-    width: 115px;
-    height: 196.405px;
-    border-radius: 22px;
-    background: #276174;
-}
-
-.hr2 {
-    width: 115px;
-    height: 196.405px;
-    border-radius: 22px;
-    background: #276174;
-}
-
-.hr3 {
-    width: 115px;
-    height: 196.405px;
-    border-radius: 22px;
-    background: #276174;
-}
-
-.hr4 {
-    width: 115px;
-    height: 196.405px;
-    border-radius: 22px;
-    background: #276174;
-}
-
-.hrAhead {
-    width: 117px;
-    height: 196px;
-    border-radius: 25px;
-    background: rgba(48, 48, 48, 0.20);
-}
-
-.nowTemp {
-    color: #FFF;
-    font-family: Gabarito;
-    font-size: 35px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.nowLabel {
-    color: #FFF;
-    font-family: Gabarito;
-    font-size: 25px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.Icon1 {
-    width: 56px;
-    height: 56px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/WeatherIcon-4.png) lightgray 50% / cover no-repeat;
-}
-
-.Icon2 {
-    width: 56px;
-    height: 56px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/WeatherIcon-3.png) lightgray 50% / cover no-repeat;
-}
-
-.Icon3 {
-    width: 56px;
-    height: 56px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/WeatherIcon-2.png) lightgray 50% / cover no-repeat;
-}
-
-.Icon4 {
-    width: 56px;
-    height: 56px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/WeatherIcon-1.png) lightgray 50% / cover no-repeat;
-}
-
-.Icon5 {
-    width: 56px;
-    height: 56px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/WeatherIcon.png) lightgray 50% / cover no-repeat;
-}
-
-/* Components for frame 6 */
-
-.component1 {
-    width: 428px;
-    height: 249px;
+    padding-top: 40px;
+    gap: 4px;
 }
 
 .weatherIcon {
-    width: 155px;
-    height: 155px;
-    aspect-ratio: 1/1;
-    background: url(../../assets/images/WeatherIcon-5.png) lightgray 50% / cover no-repeat;
+    width: 120px;
+    height: 120px;
+    background: url(../../assets/images/WeatherIcon-5.png) center / contain no-repeat;
 }
 
-.location, .temps {
-    width: 428px;
-    height: 140px;
-    
+.temperature {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 80px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1;
 }
 
 .location {
     color: #FFF;
-    text-align: center;
-    font-family: Gabarito;
-    font-size: 60px;
-    font-style: normal;
+    font-family: Gabarito, sans-serif;
+    font-size: 48px;
     font-weight: 400;
-    line-height: normal;
+    margin: 0;
+    line-height: 1.2;
+    text-align: center;
 }
 
 .temps {
     color: #FFF;
-    font-family: Gabarito;
-    font-size: 30px;
-    font-style: normal;
+    font-family: Gabarito, sans-serif;
+    font-size: 22px;
     font-weight: 400;
-    line-height: normal;
+    margin: 0;
 }
 
-.temperature {
-    width: 138.198px;
-    height: 120px;
+/* ===== Hourly forecast section ===== */
+.hourlySection {
+    position: relative;
+    z-index: 2;
+    margin: 24px 24px 0;
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: rgba(16, 64, 132, 0.3);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.hourlyHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.today,
+.date {
     color: #FFF;
-    font-family: Gabarito;
-    font-size: 100px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
+    text-shadow: -2px 3px 1px rgba(0, 0, 0, 0.10);
+    font-family: "Century Gothic", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
 }
 
-/* Components for frame141 */
+.hourlyCards {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
 
-.frame141 {
-    width: 838px;
-    height: 236px;
-    border: 1px solid #000;
-    background: #6F94A7;
-    filter: blur(25.450000762939453px);
+.hourCard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    border-radius: 22px;
+    background: rgba(39, 97, 116, 0.85);
+}
+
+.hourLabel {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.hourTemp {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.Icon1 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-4.png) center / contain no-repeat;
+}
+
+.Icon2 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-3.png) center / contain no-repeat;
+}
+
+.Icon3 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-2.png) center / contain no-repeat;
+}
+
+.Icon4 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-1.png) center / contain no-repeat;
+}
+
+.Icon5 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon.png) center / contain no-repeat;
+}
+
+/* ===== Stats row: Visibility, Rainfall, Wind-Speed ===== */
+.statsRow {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    margin: 24px 24px 0;
+    gap: 16px;
+}
+
+.statItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.statLabel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ACACAC;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.statIcon {
+    width: 16px;
+    height: 16px;
+}
+
+.statValue {
+    color: #FFF;
+    font-family: Inter, sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.statDesc {
+    color: #FFF;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.statDescSmall {
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 2px 0 0;
+}
+
+.windIcon {
+    width: 16px;
+    height: 16px;
+    background: url(../../assets/images/image-10.png) center / contain no-repeat;
+}
+
+/* ===== Risk row: Ice Risk, Driving Risk ===== */
+.riskRow {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    margin: 24px 24px 0;
+    gap: 48px;
+}
+
+.riskItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.riskLabel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ACACAC;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.riskValue {
+    color: #FFF;
+    font-family: Inter, sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+}
+
+.riskDesc {
+    color: #FFF;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* ===== Gradient indicator bar ===== */
+.gradientBar {
+    position: relative;
+    z-index: 2;
+    margin: 16px 24px 0;
+}
+
+/* ===== Bottom indicator ===== */
+.indicator {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+}
+
+.indicator img {
+    display: block;
 }
