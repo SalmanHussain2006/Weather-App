@@ -69,7 +69,7 @@ export default function FullForecastTop() {
                         <span>VISIBILITY</span>
                     </div>
                     <p className={styles.statValue}>22 km</p>
-                    <p className={styles.statDesc}>Perfectly clear view</p>
+                    <p className={styles.statDescSmall}>Perfectly clear view</p>
                 </div>
                 <div className={styles.statItem}>
                     <div className={styles.statLabel}>
@@ -86,7 +86,7 @@ export default function FullForecastTop() {
                         <span>WIND-SPEED</span>
                     </div>
                     <p className={styles.statValue}>22.4 km/h</p>
-                    <p className={styles.statDesc}>Moderate breeze</p>
+                    <p className={styles.statDescSmall}>Moderate breeze</p>
                 </div>
             </div>
             {/* Risk row: Ice Risk, Driving Risk */}
@@ -126,7 +126,7 @@ export default function FullForecastTop() {
                     <p className={styles.riskDescSmall}>Surface conditions mostly dry or lightly damp</p>
                 </div>
             </div>
-            <div className={styles.frame141}></div>
+            <div className={styles.blurSection}></div>
             {/* Bottom indicator */}
             <div className={styles.indicator}>
                 <img src={indicator} alt="indicator" />

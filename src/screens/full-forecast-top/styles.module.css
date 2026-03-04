@@ -5,7 +5,7 @@
     height: 1024px;
     border-radius: 40px;
     overflow: hidden;
-    font-family: "Century Gothic", sans-serif;
+    font-family: Gabarito, sans-serif;
 }
 
 /* ===== Map background ===== */
@@ -55,7 +55,7 @@
 
 .temperature {
     color: #FFF;
-    font-family: "Century Gothic", sans-serif;
+    font-family: Gabarito, sans-serif;
     font-size: 80px;
     font-weight: 400;
     margin: 0;
@@ -64,7 +64,7 @@
 
 .location {
     color: #FFF;
-    font-family: "Century Gothic", sans-serif;
+    font-family: Gabarito, sans-serif;
     font-size: 48px;
     font-weight: 400;
     margin: 0;
@@ -74,7 +74,7 @@
 
 .temps {
     color: #FFF;
-    font-family: "Century Gothic", sans-serif;
+    font-family: Gabarito, sans-serif;
     font-size: 22px;
     font-weight: 400;
     margin: 0;
@@ -208,7 +208,7 @@
 
 .statValue {
     color: #FFF;
-    font-family: "Century Gothic", sans-serif;
+    font-family: Gabarito, sans-serif;
     font-size: 26px;
     font-weight: 600;
     margin: 0 0 4px;
@@ -217,15 +217,15 @@
 .statDesc {
     color: #FFF;
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 600;
     margin: 0;
 }
 
 .statDescSmall {
     color: #FFF;
     font-size: 12px;
-    font-weight: 400;
-    margin: 2px 0 0;
+    font-weight: 200;
+    margin: 20px 0 0;
 }
 
 .windIcon {
@@ -237,7 +237,7 @@
 /* ===== Risk row: Ice Risk, Driving Risk ===== */
 .riskRow {
     position: relative;
-    z-index: 2;        /* ← in front */
+    z-index: 2;        
     display: flex;
     margin: 24px 24px 0;
     gap: 48px;
@@ -273,7 +273,7 @@
 
 .riskValue {
     color: #FFF;
-    font-family: "Century Gothic", sans-serif;
+    font-family: Gabarito, sans-serif;
     font-size: 20px;
     font-weight: 600;
     margin: 0 0 4px;
@@ -323,9 +323,9 @@
     display: block;
 }
 
-.frame141 {
-    position: absolute;   /* ← ADD THIS */
-    z-index: 2;           /* ← lower = behind */
+.blurSection{
+    position: absolute;   
+    z-index: 2;           
     width: 574px;
     height: 190px;
     background: #6F94A7;
