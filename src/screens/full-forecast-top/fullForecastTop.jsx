@@ -89,7 +89,6 @@ export default function FullForecastTop() {
                     <p className={styles.statDesc}>Moderate breeze</p>
                 </div>
             </div>
-
             {/* Risk row: Ice Risk, Driving Risk */}
             <div className={styles.riskRow}>
                 <div className={`${styles.riskItem} ${styles.riskItemSmall}`}>
@@ -127,11 +126,13 @@ export default function FullForecastTop() {
                     <p className={styles.riskDescSmall}>Surface conditions mostly dry or lightly damp</p>
                 </div>
             </div>
-
+            <div className={styles.frame141}></div>
             {/* Bottom indicator */}
             <div className={styles.indicator}>
                 <img src={indicator} alt="indicator" />
             </div>
+            
+            
         </div>
     );
 }
