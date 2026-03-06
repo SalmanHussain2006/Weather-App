@@ -1,5 +1,5 @@
-import Home from "./screens/Home/Home";
+import FullForecastBottom from "./screens/full-forecast-bottom/fullForecastBottom";
 
 export default function App() {
-  return <Home />;
+  return <FullForecastBottom />;
 }
