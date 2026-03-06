@@ -239,16 +239,17 @@
 .riskRow {
     position: relative;
     z-index: 2;        
-    display: flex;
-    margin: 24px 24px 0;
-    gap: 48px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 20px;
+    padding: 22px 22px 10px;
     opacity: 1;
 }
 
 .riskItem {
     display: flex;
     flex-direction: column;
-    background-color: rgba(39, 97, 116, 0.2);
+    background-color: rgba(39, 97, 116, 0.5);
     padding: 16px;
     border-radius: 20px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
