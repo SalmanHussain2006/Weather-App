@@ -1,0 +1,336 @@
+/* ===== Wrapper ===== */
+.wrapper {
+    position: relative;
+    width: 574px;
+    height: 1024px;
+    border-radius: 40px;
+    overflow: hidden;
+    font-family: Gabarito, sans-serif;
+}
+
+/* ===== Map background ===== */
+.map {
+    position: absolute;
+    inset: 0;
+    background: url(../../assets/images/Map.png) center / cover no-repeat;
+    z-index: 0;
+}
+
+/* ===== Full-screen blue tint overlay ===== */
+.blueTint {
+    position: absolute;
+    inset: 0;
+    background: rgba(39, 97, 116, 0.85);
+    z-index: 1;
+}
+
+/* ===== Bottom blur overlay behind stats/risk area ===== */
+.blurOverlay {
+    position: absolute;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    height: 520px;
+    background: rgba(111, 148, 167, 0.7);
+    filter: blur(30px);
+    z-index: 2;
+}
+
+/* ===== Top section: icon, temp, location, max/min ===== */
+.topSection {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    gap: 4px;
+}
+
+.weatherIcon {
+    width: 120px;
+    height: 120px;
+    background: url(../../assets/images/WeatherIcon-5.png) center / contain no-repeat;
+}
+
+.temperature {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 80px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1;
+}
+
+.location {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.temps {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* ===== Hourly forecast section ===== */
+.hourlySection {
+    position: relative;
+    z-index: 3;
+    margin: 24px 24px 0;
+    padding: 20px 20px;
+    border-radius: 20px;
+    background: rgba(16, 64, 132, 0.30);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.hourlyHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.today,
+.date {
+    color: #FFF;
+    text-shadow: -2px 3px 1px rgba(0, 0, 0, 0.10);
+    font-family: "Century Gothic", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.hourlyCards {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.hourCard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    border-radius: 22px;
+    background: rgba(39, 97, 116, 0.85);
+}
+
+.hourLabel {
+    color: #FFF;
+    font-family: "Century Gothic", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.hourTemp {
+    color: #FFF;
+    font-family: "Century Gothic", sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.Icon1 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-4.png) center / contain no-repeat;
+}
+
+.Icon2 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-3.png) center / contain no-repeat;
+}
+
+.Icon3 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-2.png) center / contain no-repeat;
+}
+
+.Icon4 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon-1.png) center / contain no-repeat;
+}
+
+.Icon5 {
+    width: 48px;
+    height: 48px;
+    background: url(../../assets/images/WeatherIcon.png) center / contain no-repeat;
+}
+
+/* ===== Stats row: Visibility, Rainfall, Wind-Speed ===== */
+.statsRow {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    margin: 24px 24px 0;
+    gap: 16px;
+}
+
+.statItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(39, 97, 116, 0.2);
+    padding: 16px;
+
+    border-radius: 20px;
+}
+
+.statLabel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ACACAC;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.statIcon {
+    width: 16px;
+    height: 16px;
+}
+
+.statValue {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.statDesc {
+    color: #FFF;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.statDescSmall {
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 200;
+    margin: 20px 0 0;
+}
+
+.windIcon {
+    width: 16px;
+    height: 16px;
+    background: url(../../assets/images/image-10.png) center / contain no-repeat;
+}
+
+/* ===== Risk row: Ice Risk, Driving Risk ===== */
+.riskRow {
+    position: relative;
+    z-index: 2;        
+    display: flex;
+    margin: 24px 24px 0;
+    gap: 48px;
+    opacity: 1;
+}
+
+.riskItem {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(39, 97, 116, 0.2);
+    padding: 16px;
+    border-radius: 20px;
+}
+
+.riskItemSmall {
+    flex: 4;
+}
+
+.riskItemLarge {
+    flex: 9;
+}
+
+.riskLabel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ACACAC;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.riskValue {
+    color: #FFF;
+    font-family: Gabarito, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+}
+
+.riskDesc {
+    color: #FFF;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 8px 0 10;
+}
+
+.riskDescSmall {
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 8px 0 0;
+}
+
+/* ===== Gradient indicator bar ===== */
+.gradientBar {
+    position: relative;
+    z-index: 3;
+    margin: 8px 0px 0;
+}
+
+.ellipse {
+    position: absolute;
+    top: 50%;
+    left: 11%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 6px;
+}
+
+/* ===== Bottom indicator ===== */
+.indicator {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+}
+
+.indicator img {
+    display: block;
+}
+
+.blurSection{
+    position: absolute;   
+    z-index: 2;           
+    width: 574px;
+    height: 190px;
+    background: #6F94A7;
+    filter: blur(20px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
