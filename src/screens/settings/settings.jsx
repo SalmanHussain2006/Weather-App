@@ -1,56 +1,55 @@
-export default function WeatherAppSettingsPanel() {
+// SettingsPanel.jsx
+import "./settings.css";
+
+import driveIcon from "../../assets/icons/drive_icon.png";
+import globeIcon from "../../assets/icons/globe_icon.png";
+import questionIcon from "../../assets/icons/question_mark_icon.png";
+import infoIcon from "../../assets/icons/i_icon.png";
+import settingsIcon from "../../assets/icons/settings_icon.png";
+import notificationIcon from "../../assets/icons/notification_icon.png";
+import tickIcon from "../../assets/icons/tick_icon.png";
+
+export default function SettingsPanel() {
   const items = [
-    { label: "Driving Mode", icon: "🚗", bg: "bg-sky-500" },
-    { label: "Preferences", icon: "✓", bg: "bg-green-600" },
-    { label: "Notifications", icon: "🔔", bg: "bg-fuchsia-400" },
-    { label: "General", icon: "⚙", bg: "bg-cyan-400" },
-    { label: "Language", icon: "🌐", bg: "bg-blue-500" },
-    { label: "Help & FAQ", icon: "?", bg: "bg-indigo-500" },
-    { label: "About", icon: "i", bg: "bg-cyan-500" },
+    { label: "Driving Mode", icon: driveIcon, color: "#22b8eb" },
+    { label: "Preferences", icon: tickIcon, className: "preferences", color: "#0aa33a" },
+    { label: "Notifications", icon: notificationIcon, color: "#be63e8" },
+    { label: "General", icon: settingsIcon, color: "#1bc9dc" },
+    { label: "Language", icon: globeIcon, className: "globe", color: "#2f8eed" },
+    { label: "Help & FAQ", icon: questionIcon, color: "#4c74ea" },
+    { label: "About", icon: infoIcon, color: "#1ab5df" },
   ];
 
+
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
-      <div className="w-full max-w-md overflow-hidden rounded-[28px] bg-[#efeff1] shadow-xl border border-slate-200">
-        <div className="flex items-center justify-between bg-white px-5 py-6 border-b border-slate-200">
-          <button
-            aria-label="Back"
-            className="text-[34px] leading-none text-slate-700"
-          >
-            ←
-          </button>
-
-          <h1 className="text-[28px] font-semibold tracking-[-0.02em] text-slate-900 flex-1 ml-4">
-            Settings
-          </h1>
-
-          <button
-            aria-label="Close"
-            className="text-[34px] leading-none text-slate-500"
-          >
-            ×
-          </button>
-        </div>
-
-        <div className="bg-[#f3f3f5] py-2">
-          {items.map((item) => (
-            <div
-              key={item.label}
-              className="flex items-center gap-6 bg-[#efeff1] px-6 py-5 border-t border-[#d6d6da] first:border-t-0"
-            >
-              <div
-                className={`h-14 w-14 rounded-full ${item.bg} flex items-center justify-center text-white text-[30px] font-semibold shrink-0`}
-              >
-                <span className="translate-y-[-1px]">{item.icon}</span>
-              </div>
-
-              <span className="text-[22px] font-semibold tracking-[-0.02em] text-slate-900">
-                {item.label}
-              </span>
+    <div className="settings-wrapper">
+      <div className="settings-background">
+        <div className="settings-panel">
+            <div className="settings-header">
+              <button className="icon-button">←</button>
+              <h1 className="settings-title">Settings</h1>
+              <button className="icon-button">×</button>
             </div>
-          ))}
+
+            <div className="settings-list">
+              {items.map((item, index) => (
+                <div
+                  key={item.label}
+                  className={`settings-row ${index === 0 ? "first" : ""}`}
+                >
+                  <div
+                    className="settings-circle"
+                    style={{ background: item.color }}
+                  >
+                    <img src={item.icon} alt={item.label} className={item.className} />
+                  </div>
+                  <span className="settings-label">{item.label}</span>
+                </div>
+              ))}
+            </div>
         </div>
       </div>
     </div>
   );
 }
+
