@@ -1,0 +1,125 @@
+/* SettingsPanel.css */
+
+.settings-wrapper {
+  position: absolute;
+  width: min(574px, 100vw);
+  height: min(1024px, 100vh);
+  border-radius: 40px;
+  overflow: hidden;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-family: Gabarito, sans-serif;
+  pointer-events: none;
+}
+
+.settings-background {
+    background-color: #efeff2;
+}
+
+.settings-panel {
+  width: 100%;
+  min-height: 750px;
+  max-height: 100%;
+  background: #efeff2;
+  border-radius: 15px 15px 0 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top: 1px solid rgb(214, 214, 219);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.settings-header {
+  height: 70px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  box-sizing: border-box;
+  border-bottom: 3px solid #dbdbe0;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #3c3c43;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.settings-title {
+  flex: 1;
+  margin-left: 18px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.settings-list {
+  background: #efeff2;
+  padding-top: 40px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  gap: 22px;
+  min-height: 79px;
+  padding: 0 18px 0 8px;
+  border: 1px solid #d6d6db;
+  box-sizing: border-box;
+}
+
+.settings-row.first {
+  border-top: none;
+}
+
+.settings-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+
+.settings-circle .preferences {
+  height: 60px;
+  width: 60px;
+}
+
+.settings-circle .globe {
+    transform: translateY(2px);
+    height: 60px;
+    width: 60px;
+}
+
+.settings-circle img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+}
+
+.settings-label {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111214;
+}
