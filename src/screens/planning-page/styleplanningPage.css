@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400;200&display=swap');
+.wrapper {
+    position: relative;
+    width: min(574px, 100vw);
+    height: min(1024px, 100vh);
+    overflow: hidden;
+    font-family: Gabarito, sans-serif;
+    z-index: 2;
+}
+
+.topSection {
+    width: 100%; 
+    height: 200px;
+
+    border-radius: 0 0 50px 50px;
+    background: rgba(54, 107, 135, 0.7);
+    z-index: 2;
+    position: relative;
+}
+
+.topSectionContainer {
+    width: auto;
+    padding: 30px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    aspect-ratio: 288/379;
+    background: url(../../assets/images/Map.png) lightgray 50% / cover no-repeat;
+}
+
+.linetab {
+    flex-shrink: 0;
+    /*
+    <svg xmlns="http://www.w3.org/2000/svg" width="158" height="5" viewBox="0 0 158 5" fill="none">
+        <path d="M0 2.5C0 1.11929 1.11929 0 2.5 0H155.5C156.881 0 158 1.11929 158 2.5C158 3.88071 156.881 5 155.5 5H2.5C1.11929 5 0 3.88071 0 2.5Z" fill="white" fill-opacity="0.79"/>
+    </svg>
+    */
+}
+
+.currentInfoContainer {
+    width: 100%;
+    padding: 0 30px;
+    opacity: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.currentLocationContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.currentWeatherContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+.primaryLocationText, .secondaryLocationText, .temperatureText {
+    color: #FFF;
+    font-family: Gabarito;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.primaryLocationText {
+    font-size: 2.5rem;
+    font-weight: 200;
+    font-family: 'Gabarito', sans-serif;
+}
+
+.secondaryLocationText {
+    font-size: 1.25rem;
+    font-weight: 200;
+    opacity: 0.85;
+    font-family: 'Gabarito', sans-serif;
+}
+
+.temperatureText {
+    font-size: 4.25rem;
+    font-weight: 300;
+    font-family: 'Gabarito', sans-serif;
+}
+
+.weatherIconImg {
+    width: 110px;
+    height: 110px;
+    aspect-ratio: 1/1;
+    background: url(../../assets/images/large_sun.png) 100% / cover no-repeat;
+    background-color: transparent;
+}
+
+.searchBarContainer {
+    display: flex;
+    width: 831px;
+    height: 996px;
+    align-items: center;
+    gap: 4px;
+    border-radius: 28px;
+    background: #FFF;
+}
+
+.stateLayer {
+    display: flex;
+    padding: 4px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: -16px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+
+.threeLineIconContainer {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.threeLineIcon {
+    width: 24px;
+    height: 24px;
+    /*
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="#606060"/>
+    </svg>
+    */
+}
+
+.searchInput {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    padding: 12px;
+    border-radius: 20px;
+    background: transparent;
+    color: #366B87;
+}
