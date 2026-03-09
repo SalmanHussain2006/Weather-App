@@ -1,0 +1,9 @@
+.blurSection{
+    position: absolute;   
+    z-index: 2;           
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    height: 300px;
+    filter: blur(30px);
+}

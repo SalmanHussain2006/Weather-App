@@ -5,6 +5,8 @@ import raindrop from "../../assets/icons/icon.svg";
 import indicator from "../../assets/icons/indicator.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
+import BlurSection from "../../components/BlurSection/BlurSection";
+import { COLORS } from "../../constants/theme";
 
 export default function FullForecastTop() {
     return (
@@ -16,7 +18,7 @@ export default function FullForecastTop() {
             <div className={styles.blueTint}></div>
 
             {/* Bottom blur overlay */}
-            <div className={styles.blurOverlay}></div>
+            <BlurSection backgroundColour={COLORS.cloudy} />
 
             {/* Top weather info */}
             <div className={styles.topSection}>
@@ -126,7 +128,8 @@ export default function FullForecastTop() {
                     <p className={styles.riskDescSmall}>Surface conditions mostly dry or lightly damp</p>
                 </div>
             </div>
-            <div className={styles.blurSection}></div>
+            {/* blur section to hide bottom of map and create depth effect */}
+            <BlurSection backgroundColour={COLORS.rainy} />
             {/* Bottom indicator */}
             <div className={styles.indicator}>
                 <img src={indicator} alt="indicator" />
