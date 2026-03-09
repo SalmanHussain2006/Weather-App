@@ -4,13 +4,18 @@ import car from "../../assets/icons/car.svg";
 import raindrop from "../../assets/icons/Icon.svg"; // reuse as “humidity” icon
 import indicator from "../../assets/icons/Indicator.svg"; // optional (or use the pill div)
 import ellipse from "../../assets/icons/Ellipse.svg";
+import { BottomCOLORS } from "../../constants/theme";
+import Tint from "../../components/Tint/Tint";
+import BlurredSection from "../../components/blurredSection/BlurredSection";
+
+let colour = BottomCOLORS.rainy; // sunny, cloudy, rainy, snowy
 
 export default function FullForecastBottom() {
   return (
     <div className="wrapper">
       {/* Map background + tint */}
       <div className="map"></div>
-      <div className="blueTint"></div>
+      <Tint backgroundColour={colour} />
 
       {/* Soft blur behind content */}
       <div className="blurOverlay"></div>
@@ -18,7 +23,7 @@ export default function FullForecastBottom() {
       {/* ===== Top cards (2x2 grid) ===== */}
       <div className="cardsGrid">
         {/* ICE RISK */}
-        <div className="card">
+        <div className="card" style={{ backgroundColor: colour[1] }}>
           <div className="cardLabel">
             <img src={snow} alt="ice risk" className="cardIcon" />
             <span>ICE RISK</span>
@@ -29,7 +34,7 @@ export default function FullForecastBottom() {
         </div>
 
         {/* DRIVING RISK */}
-        <div className="card">
+        <div className="card" style={{ backgroundColor: colour[1] }}>
           <div className="cardLabel">
             <img src={car} alt="driving risk" className="cardIcon" />
             <span>DRIVING RISK</span>
@@ -75,7 +80,7 @@ export default function FullForecastBottom() {
         </div>
 
         {/* TIME SUGGESTIONS */}
-        <div className="card">
+        <div className="card" style={{ backgroundColor: colour[1] }}>
           <div className="cardLabel">
             <span className="dot"></span>
             <span>TIME SUGGESTIONS</span>
@@ -84,7 +89,7 @@ export default function FullForecastBottom() {
         </div>
 
         {/* HUMIDITY */}
-        <div className="card">
+        <div className="card" style={{ backgroundColor: colour[1] }}>
           <div className="cardLabel">
             <img src={raindrop} alt="humidity" className="cardIcon" />
             <span>HUMIDITY</span>
@@ -142,7 +147,7 @@ export default function FullForecastBottom() {
       </div>
 
       {/* Bottom fade like Figma */}
-      <div className="bottomFade"></div>
+      <BlurredSection backgroundColour={colour} />
 
       {/* Bottom indicator (pick ONE) */}
       <div className="indicator">
@@ -153,12 +158,13 @@ export default function FullForecastBottom() {
           <div className="pill"></div>
       */}
     </div>
+    
   );
 }
 
 function ForecastRow({ day, desc, iconClass, temps }) {
   return (
-    <div className="row">
+    <div className="row" style={{ backgroundColor: colour[1] }}>
       <span className="rowDay">{day}</span>
       <span className="rowDesc">{desc}</span>
 

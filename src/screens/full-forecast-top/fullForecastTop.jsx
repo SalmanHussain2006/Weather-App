@@ -6,7 +6,9 @@ import indicator from "../../assets/icons/indicator.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 import BlurSection from "../../components/BlurSection/BlurSection";
-import { COLORS } from "../../constants/theme";
+import { TopCOLORS } from "../../constants/theme";
+
+let colour = TopCOLORS.rainy;
 
 export default function FullForecastTop() {
     return (
@@ -18,7 +20,7 @@ export default function FullForecastTop() {
             <div className={styles.blueTint}></div>
 
             {/* Bottom blur overlay */}
-            <BlurSection backgroundColour={COLORS.cloudy} />
+            <BlurSection backgroundColour={TopCOLORS.sunny} />
 
             {/* Top weather info */}
             <div className={styles.topSection}>
@@ -129,7 +131,7 @@ export default function FullForecastTop() {
                 </div>
             </div>
             {/* blur section to hide bottom of map and create depth effect */}
-            <BlurSection backgroundColour={COLORS.rainy} />
+            <BlurSection backgroundColour={colour} />
             {/* Bottom indicator */}
             <div className={styles.indicator}>
                 <img src={indicator} alt="indicator" />
