@@ -328,7 +328,8 @@
     z-index: 2;           
     width: 574px;
     height: 190px;
-    background: #6F94A7;
+    /* background: #6F94A7; */
+    background: linear-gradient(to bottom, #6F94A7 30%, #7AB6C9 60%, #87CEEB 100%);
     filter: blur(20px);
     left: 0;
     right: 0;
