@@ -186,11 +186,11 @@
 
 /* Adjust these mappings if your icons look “wrong” */
 .iconCloudSun {
-  background-image: url(../../assets/images/WeatherIcon-3.png);
+  background-image: url(../../assets/images/sunny-cloudy.png);
 }
 
 .iconSun {
-  background-image: url(../../assets/images/WeatherIcon-5.png);
+  background-image: url(../../assets/images/day-sunny.png);
 }
 
 .iconStorm {
@@ -198,7 +198,7 @@
 }
 
 .iconCloud {
-  background-image: url(../../assets/images/WeatherIcon-2.png);
+  background-image: url(../../assets/images/day-cloudy.png);
 }
 
 .iconRain {
