@@ -6,7 +6,7 @@ export default function Tint({ backgroundColour, children }) {
             className={styles.Tint} 
             style={{  
                 background: `${backgroundColour[0]} `,
-                opacity: 0.8
+                // opacity: 0.8
             }}
         >
             {children}
