@@ -50,7 +50,7 @@
 .weatherIcon {
     width: 120px;
     height: 120px;
-    background: url(../../assets/images/WeatherIcon-5.png) center / contain no-repeat;
+    background: url(../../assets/images/large_sun.png) center / contain no-repeat;
 }
 
 .temperature {
@@ -143,19 +143,19 @@
 .Icon1 {
     width: 48px;
     height: 48px;
-    background: url(../../assets/images/WeatherIcon-4.png) center / contain no-repeat;
+    background: url(../../assets/images/day-sunny.png) center / contain no-repeat;
 }
 
 .Icon2 {
     width: 48px;
     height: 48px;
-    background: url(../../assets/images/WeatherIcon-3.png) center / contain no-repeat;
+    background: url(../../assets/images/sunny-cloudy.png) center / contain no-repeat;
 }
 
 .Icon3 {
     width: 48px;
     height: 48px;
-    background: url(../../assets/images/WeatherIcon-2.png) center / contain no-repeat;
+    background: url(../../assets/images/day-cloudy.png) center / contain no-repeat;
 }
 
 .Icon4 {
