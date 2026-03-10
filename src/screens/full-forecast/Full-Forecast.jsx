@@ -26,7 +26,13 @@ export default function FullForecast() {
       <BlurredSection backgroundColour={topColour} />
       {/* Shared background */}
       <div className={styles.map}></div>
-      <div className={styles.blueTint}></div>
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: `${topColour[2]}`, // 80 for 50% opacity in hex
+        opacity: 0.7,
+        zIndex: 1,
+      }}></div>
       <div className={styles.backgroundGlow}></div>
 
       {/* Scrollable content inside the phone screen */}

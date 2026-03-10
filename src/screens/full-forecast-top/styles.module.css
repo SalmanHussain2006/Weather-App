@@ -16,13 +16,6 @@
     z-index: 0;
 }
 
-/* ===== Full-screen blue tint overlay ===== */
-.blueTint {
-    position: absolute;
-    inset: 0;
-    background: rgba(11, 101, 158, 0.61);
-    z-index: 1;
-}
 
 /* ===== Bottom blur overlay behind stats/risk area ===== */
 .blurOverlay {
