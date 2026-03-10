@@ -52,16 +52,16 @@
 .topPage,
 .bottomPage {
   position: relative;
-  min-height: 100%;
+  min-height: 83%;
   box-sizing: border-box;
 }
 
 .topPage {
-  padding: 30px 0 110px;
+  padding: 30px 0 0px;
 }
 
 .bottomPage {
-  padding: 36px 0 110px;
+  
 }
 
 /* ===== top weather block ===== */
@@ -454,7 +454,7 @@
 /* bottom indicator stays fixed to the phone */
 .indicator {
   position: absolute;
-  z-index: 4;
+  z-index: 10;
   left: 50%;
   bottom: 16px;
   transform: translateX(-50%);

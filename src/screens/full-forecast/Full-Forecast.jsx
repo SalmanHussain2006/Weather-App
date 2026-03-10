@@ -5,6 +5,8 @@ import raindrop from "../../assets/icons/icon.svg";
 import indicator from "../../assets/icons/indicator.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
+import { topColour } from "../../constants/weatherConfig";
+import BlurredSection from "../../components/blurredSection/BlurredSection";
 
 const weeklyForecast = [
   { day: "Today", desc: "Cloudy and Sunny", iconClass: "iconCloudSun", temps: "3° | 9°" },
@@ -16,9 +18,12 @@ const weeklyForecast = [
   { day: "Sun", desc: "Rainy", iconClass: "iconRain", temps: "2° | 9°" },
 ];
 
+
+
 export default function FullForecast() {
   return (
     <div className={styles.wrapper}>
+      <BlurredSection backgroundColour={topColour} />
       {/* Shared background */}
       <div className={styles.map}></div>
       <div className={styles.blueTint}></div>
@@ -127,46 +132,14 @@ export default function FullForecast() {
             </div>
           </div>
         </section>
+        
+        
 
         {/* ================= BOTTOM PAGE ================= */}
         <section className={styles.bottomPage}>
           <div className={styles.cardsGrid}>
-            <div className={styles.card}>
-              <div className={styles.cardLabel}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M10 7V13M10 7L14 3M10 7L6 3M10 7V1M10 13L14 17M10 13L6 17M10 13V19M1 10H7M19 10H13M3 6L7 10M7 10L3 14M7 10H13M13 10L17 6M13 10L17 14"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>ICE RISK</span>
-              </div>
-              <p className={styles.cardValue}>VERY LOW</p>
-              <p className={styles.cardDesc}>Moderate temp. in last 24h</p>
-              <p className={styles.cardDescSmall}>No icy patches on roads.</p>
-            </div>
+     
 
-            <div className={styles.card}>
-              <div className={styles.cardLabel}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 18 16" fill="none">
-                  <path
-                    d="M17 13V7.32456C17 7.10959 16.9653 6.89603 16.8974 6.6921L15.4558 2.36754C15.1836 1.55086 14.4193 1 13.5585 1H4.44152C3.58066 1 2.81638 1.55086 2.54415 2.36754L1.10263 6.6921C1.03466 6.89603 1 7.10959 1 7.32456V13M17 13H1M17 13V14.5C17 14.7761 16.7761 15 16.5 15C16.2239 15 16 14.7761 16 14.5V13M1 13V14.5C1 14.7761 1.22386 15 1.5 15C1.77614 15 2 14.7761 2 14.5V13M1.33333 6H16.6667M5 9V10M13 9V10"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>DRIVING RISK</span>
-              </div>
-              <p className={styles.cardValue}>LOW</p>
-              <GradientBar ellipse={ellipse} id="bottom-gradient-1" />
-              <p className={styles.cardDesc}>Low likelihood of sudden hazards</p>
-              <p className={styles.cardDescSmall}>Surface conditions mostly dry or lightly damp</p>
-            </div>
 
             <div className={styles.card}>
               <div className={styles.cardLabel}>
