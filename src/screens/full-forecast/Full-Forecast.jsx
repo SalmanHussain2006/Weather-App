@@ -3,6 +3,7 @@ import snow from "../../assets/icons/snow.svg";
 import eye from "../../assets/icons/eye-open.svg";
 import raindrop from "../../assets/icons/icon.svg";
 import indicator from "../../assets/icons/indicator.svg";
+import windy from "../../assets/icons/windy.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 import { topColour, bottomColour } from "../../constants/weatherConfig";
@@ -107,8 +108,8 @@ export default function FullForecast() {
 
               <div className={styles.statItem} style={{ background: bottomColour[1] }}>
                 <div className={styles.statLabel}>
-            <div className={styles.windIcon}></div>
-            <span style={{ color: topColour[4] }}>WIND-SPEED</span>
+                  <img src={windy} alt="wind speed" className={styles.statIcon} />
+                  <span style={{ color: topColour[4] }}>WIND-SPEED</span>
                 </div>
                 <p className={styles.statValue} style={{ color: topColour[4] }}>22.4 km/h</p>
                 <p className={styles.statDescSmall} style={{ color: topColour[4] }}>Moderate breeze</p>
@@ -118,8 +119,8 @@ export default function FullForecast() {
             <div className={styles.riskRow}>
               <div className={`${styles.riskItem} ${styles.riskItemSmall}`} style={{ background: bottomColour[1] }}>
                 <div className={styles.riskLabel}>
-            <img src={snow} alt="ice risk" className={styles.statIcon} />
-            <span style={{ color: topColour[4] }}>ICE RISK</span>
+                  <img src={snow} alt="ice risk" className={styles.statIcon} />
+                  <span style={{ color: topColour[4] }}>ICE RISK</span>
                 </div>
                 <p className={styles.riskValue} style={{ color: topColour[4] }}>VERY LOW</p>
                 <p className={styles.riskDesc} style={{ color: topColour[4] }}>Moderate temp. in last 24h</p>

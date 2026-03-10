@@ -222,12 +222,6 @@
     margin: 20px 0 0;
 }
 
-.windIcon {
-    width: 16px;
-    height: 16px;
-    background: url(../../assets/images/image-10.png) center / contain no-repeat;
-}
-
 /* ===== Risk row: Ice Risk, Driving Risk ===== */
 .riskRow {
     position: relative;
