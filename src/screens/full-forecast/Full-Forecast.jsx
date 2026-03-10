@@ -5,7 +5,7 @@ import raindrop from "../../assets/icons/icon.svg";
 import indicator from "../../assets/icons/indicator.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
-import { topColour } from "../../constants/weatherConfig";
+import { topColour, bottomColour } from "../../constants/weatherConfig";
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 
 const weeklyForecast = [
@@ -37,117 +37,117 @@ export default function FullForecast() {
 
       {/* Scrollable content inside the phone screen */}
       <div className={styles.scrollContent}>
-        {/* ================= TOP PAGE ================= */}
-        <section className={styles.topPage}>
-          <div className={styles.topSection}>
-            <div className={styles.weatherIcon}></div>
-            <p className={styles.temperature}>14°</p>
-            <p className={styles.location}>Mile End</p>
-            <p className={styles.temps}>Max: 15° Min: 10°</p>
-          </div>
-
-          <div className={styles.hourlySection}>
-            <div className={styles.hourlyHeader}>
-              <span className={styles.today}>Today</span>
-              <span className={styles.date}>Mar, 10</span>
+        {/* ================= TOP PAGE =================  */}
+          <section className={styles.topPage} style={{ color: topColour[3] }}>
+            <div className={styles.topSection}>
+              <div className={styles.weatherIcon}></div>
+              <p className={styles.temperature} style={{ color: topColour[3] }}>14°</p>
+              <p className={styles.location} style={{ color: topColour[3] }}>Mile End</p>
+              <p className={styles.temps} style={{ color: topColour[3] }}>Max: 15° Min: 10°</p>
             </div>
 
-            <div className={styles.hourlyCards}>
-              <div className={styles.hourCard}>
-                <p className={styles.hourLabel}>Now</p>
-                <div className={styles.Icon1}></div>
-                <p className={styles.hourTemp}>14°</p>
+            <div className={styles.hourlySection} style={{ background: topColour[1] }}>
+              <div className={styles.hourlyHeader}>
+                <span className={styles.today} style={{ color: topColour[3] }}>Today</span>
+                <span className={styles.date} style={{ color: topColour[3] }}>Mar, 10</span>
               </div>
 
-              <div className={styles.hourCard}>
-                <p className={styles.hourLabel}>5PM</p>
-                <div className={styles.Icon2}></div>
-                <p className={styles.hourTemp}>14°</p>
-              </div>
+              <div className={styles.hourlyCards}>
+                <div className={styles.hourCard} style={{ background: bottomColour[0] }}>
+            <p className={styles.hourLabel} style={{ color: topColour[3] }}>Now</p>
+            <div className={styles.Icon1}></div>
+            <p className={styles.hourTemp} style={{ color: topColour[3] }}>14°</p>
+                </div>
 
-              <div className={styles.hourCard}>
-                <p className={styles.hourLabel}>6PM</p>
-                <div className={styles.Icon3}></div>
-                <p className={styles.hourTemp}>12°</p>
-              </div>
+                <div className={styles.hourCard} style={{ background: bottomColour[0] }}>
+            <p className={styles.hourLabel} style={{ color: topColour[3] }}>5PM</p>
+            <div className={styles.Icon2}></div>
+            <p className={styles.hourTemp} style={{ color: topColour[3] }}>14°</p>
+                </div>
 
-              <div className={styles.hourCard}>
-                <p className={styles.hourLabel}>7PM</p>
-                <div className={styles.Icon4}></div>
-                <p className={styles.hourTemp}>12°</p>
-              </div>
+                <div className={styles.hourCard} style={{ background: bottomColour[0] }}>
+            <p className={styles.hourLabel} style={{ color: topColour[3] }}>6PM</p>
+            <div className={styles.Icon3}></div>
+            <p className={styles.hourTemp} style={{ color: topColour[3] }}>12°</p>
+                </div>
 
-              <div className={styles.hourCard}>
-                <p className={styles.hourLabel}>8PM</p>
-                <div className={styles.Icon5}></div>
-                <p className={styles.hourTemp}>10°</p>
+                <div className={styles.hourCard} style={{ background: bottomColour[0] }}>
+            <p className={styles.hourLabel} style={{ color: topColour[3] }}>7PM</p>
+            <div className={styles.Icon4}></div>
+            <p className={styles.hourTemp} style={{ color: topColour[3] }}>12°</p>
+                </div>
+
+                <div className={styles.hourCard} style={{ background: bottomColour[0] }}>
+            <p className={styles.hourLabel} style={{ color: topColour[3] }}>8PM</p>
+            <div className={styles.Icon5}></div>
+            <p className={styles.hourTemp} style={{ color: topColour[3] }}>10°</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className={styles.statsRow}>
-            <div className={styles.statItem}>
-              <div className={styles.statLabel}>
-                <img src={eye} alt="visibility" className={styles.statIcon} />
-                <span>VISIBILITY</span>
+            <div className={styles.statsRow}>
+              <div className={styles.statItem} style={{ background: bottomColour[1] }}>
+                <div className={styles.statLabel}>
+                  <img src={eye} alt="visibility" className={styles.statIcon} />
+                  <span style={{ color: topColour[4] }}>VISIBILITY</span>
+                </div>
+                <p className={styles.statValue} style={{ color: topColour[4] }}>22 km</p>
+                <p className={styles.statDescSmall} style={{ color: topColour[4] }}>Perfectly clear view</p>
               </div>
-              <p className={styles.statValue}>22 km</p>
-              <p className={styles.statDescSmall}>Perfectly clear view</p>
+
+              <div className={styles.statItem} style={{ background: bottomColour[1] }}>
+                <div className={styles.statLabel}>
+            <img src={raindrop} alt="rainfall" className={styles.statIcon} />
+            <span style={{ color: topColour[4] }}>RAINFALL</span>
+                </div>
+                <p className={styles.statValue} style={{ color: topColour[4] }}>0 mm</p>
+                <p className={styles.statDesc} style={{ color: topColour[4] }}>in last 24h</p>
+                <p className={styles.statDescSmall} style={{ color: topColour[4] }}>4 mm expected in next 24h</p>
+              </div>
+
+              <div className={styles.statItem} style={{ background: bottomColour[1] }}>
+                <div className={styles.statLabel}>
+            <div className={styles.windIcon}></div>
+            <span style={{ color: topColour[4] }}>WIND-SPEED</span>
+                </div>
+                <p className={styles.statValue} style={{ color: topColour[4] }}>22.4 km/h</p>
+                <p className={styles.statDescSmall} style={{ color: topColour[4] }}>Moderate breeze</p>
+              </div>
             </div>
 
-            <div className={styles.statItem}>
-              <div className={styles.statLabel}>
-                <img src={raindrop} alt="rainfall" className={styles.statIcon} />
-                <span>RAINFALL</span>
+            <div className={styles.riskRow}>
+              <div className={`${styles.riskItem} ${styles.riskItemSmall}`} style={{ background: bottomColour[1] }}>
+                <div className={styles.riskLabel}>
+            <img src={snow} alt="ice risk" className={styles.statIcon} />
+            <span style={{ color: topColour[4] }}>ICE RISK</span>
+                </div>
+                <p className={styles.riskValue} style={{ color: topColour[4] }}>VERY LOW</p>
+                <p className={styles.riskDesc} style={{ color: topColour[4] }}>Moderate temp. in last 24h</p>
+                <p className={styles.riskDescSmall} style={{ color: topColour[4] }}>No icy patches on roads.</p>
               </div>
-              <p className={styles.statValue}>0 mm</p>
-              <p className={styles.statDesc}>in last 24h</p>
-              <p className={styles.statDescSmall}>4 mm expected in next 24h</p>
-            </div>
 
-            <div className={styles.statItem}>
-              <div className={styles.statLabel}>
-                <div className={styles.windIcon}></div>
-                <span>WIND-SPEED</span>
+              <div className={`${styles.riskItem} ${styles.riskItemLarge}`} style={{ background: bottomColour[1] }}>
+                <div className={styles.riskLabel}>
+                  <img src={car} alt="driving risk" className={styles.statIcon} />
+                  <span style={{ color: topColour[4] }}>DRIVING RISK</span>
+                </div>
+                <p className={styles.riskValue} style={{ color: topColour[4] }}>LOW</p>
+                <GradientBar ellipse={ellipse} id="top-gradient" />
+                <p className={styles.riskDesc} style={{ color: topColour[4] }}>Low likelihood of sudden hazards</p>
+                <p className={styles.riskDescSmall} style={{ color: topColour[4] }}>Surface conditions mostly dry or lightly damp</p>
               </div>
-              <p className={styles.statValue}>22.4 km/h</p>
-              <p className={styles.statDescSmall}>Moderate breeze</p>
             </div>
-          </div>
+          </section>
+          
+          
 
-          <div className={styles.riskRow}>
-            <div className={`${styles.riskItem} ${styles.riskItemSmall}`}>
-              <div className={styles.riskLabel}>
-                <img src={snow} alt="ice risk" className={styles.statIcon} />
-                <span>ICE RISK</span>
-              </div>
-              <p className={styles.riskValue}>VERY LOW</p>
-              <p className={styles.riskDesc}>Moderate temp. in last 24h</p>
-              <p className={styles.riskDescSmall}>No icy patches on roads.</p>
-            </div>
-
-            <div className={`${styles.riskItem} ${styles.riskItemLarge}`}>
-              <div className={styles.riskLabel}>
-                <img src={car} alt="driving risk" className={styles.statIcon} />
-                <span>DRIVING RISK</span>
-              </div>
-              <p className={styles.riskValue}>LOW</p>
-              <GradientBar ellipse={ellipse} id="top-gradient" />
-              <p className={styles.riskDesc}>Low likelihood of sudden hazards</p>
-              <p className={styles.riskDescSmall}>Surface conditions mostly dry or lightly damp</p>
-            </div>
-          </div>
-        </section>
-        
-        
-
-        {/* ================= BOTTOM PAGE ================= */}
+          {/* ================= BOTTOM PAGE ================= */}
         <section className={styles.bottomPage}>
           <div className={styles.cardsGrid}>
      
 
 
-            <div className={styles.card}>
+            <div className={styles.card} style={{ background: bottomColour[1] }}>
               <div className={styles.cardLabel}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none">
                   <path
@@ -163,7 +163,7 @@ export default function FullForecast() {
               <p className={styles.tipText}>Aim to travel during daylight hours for better visibility</p>
             </div>
 
-            <div className={styles.card}>
+            <div className={styles.card} style={{ background: bottomColour[1] }}>
               <div className={styles.cardLabel}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 18 24" fill="none">
                   <path
@@ -205,7 +205,7 @@ export default function FullForecast() {
 
 function ForecastRow({ day, desc, iconClass, temps }) {
   return (
-    <div className={styles.row}>
+    <div className={styles.row} style={{ background: bottomColour[1] }}>
       <span className={styles.rowDay}>{day}</span>
       <span className={styles.rowDesc}>{desc}</span>
 
