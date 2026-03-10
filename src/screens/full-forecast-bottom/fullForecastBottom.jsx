@@ -4,11 +4,9 @@ import car from "../../assets/icons/car.svg";
 import raindrop from "../../assets/icons/Icon.svg"; // reuse as “humidity” icon
 import indicator from "../../assets/icons/Indicator.svg"; // optional (or use the pill div)
 import ellipse from "../../assets/icons/Ellipse.svg";
-import { BottomCOLORS } from "../../constants/theme";
+import { bottomColour as colour } from "../../constants/weatherConfig";
 import Tint from "../../components/Tint/Tint";
-import BlurredSection from "../../components/blurredSection/BlurredSection";
-
-let colour = BottomCOLORS.rainy; // sunny, cloudy, rainy, snowy
+import BlurredSection from "../../components/blurredSection/BlurredSection"; // sunny, cloudy, rainy, snowy
 
 export default function FullForecastBottom() {
   return (

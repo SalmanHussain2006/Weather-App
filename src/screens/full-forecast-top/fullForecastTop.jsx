@@ -6,9 +6,7 @@ import indicator from "../../assets/icons/indicator.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 import BlurSection from "../../components/BlurSection/BlurSection";
-import { TopCOLORS } from "../../constants/theme";
-
-let colour = TopCOLORS.rainy;
+import { topColour as colour } from "../../constants/weatherConfig";
 
 export default function FullForecastTop() {
     return (
@@ -20,7 +18,7 @@ export default function FullForecastTop() {
             <div className={styles.blueTint}></div>
 
             {/* Bottom blur overlay */}
-            <BlurSection backgroundColour={TopCOLORS.sunny} />
+            <BlurSection backgroundColour={colour} />
 
             {/* Top weather info */}
             <div className={styles.topSection}>
