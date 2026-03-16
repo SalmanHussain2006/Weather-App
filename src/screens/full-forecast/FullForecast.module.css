@@ -1,8 +1,10 @@
 .wrapper {
   position: relative;
-  width: min(574px, 100vw);
-  height: min(1024px, 100vh);
-  border-radius: 40px;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100vh;
+  --font-scale: 1.15;
+  border-radius: 0;
   overflow: hidden;
   font-family: Gabarito, sans-serif;
 }
@@ -48,16 +50,17 @@
   display: none;
 }
 
-/* each section fills a screen */
+/* sections flow naturally one after another */
 .topPage,
 .bottomPage {
   position: relative;
-  min-height: 83%;
+  min-height: auto;
   box-sizing: border-box;
+  padding-bottom: clamp(12px, 2.2vh, 24px);
 }
 
 .topPage {
-  padding: 30px 0 0px;
+  padding: clamp(20px, 4vh, 40px) 0 0;
 }
 
 .bottomPage {
@@ -69,18 +72,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: clamp(2px, 0.5vh, 6px);
 }
 
 .weatherIcon {
-  width: 120px;
-  height: 120px;
+  width: clamp(80px, 12vw, 140px);
+  height: clamp(80px, 12vw, 140px);
   background: url(../../assets/images/large_sun.png) center / contain no-repeat;
 }
 
 .temperature {
   color: #fff;
-  font-size: 80px;
+  font-size: calc(clamp(56px, 9vw, 108px) * var(--font-scale));
   font-weight: 400;
   margin: 0;
   line-height: 1;
@@ -88,7 +91,7 @@
 
 .location {
   color: #fff;
-  font-size: 48px;
+  font-size: calc(clamp(34px, 5.8vw, 64px) * var(--font-scale));
   font-weight: 400;
   margin: 0;
   line-height: 1.2;
@@ -97,16 +100,16 @@
 
 .temps {
   color: #fff;
-  font-size: 22px;
+  font-size: calc(clamp(16px, 2.8vw, 28px) * var(--font-scale));
   font-weight: 400;
   margin: 0;
 }
 
 /* ===== hourly section ===== */
 .hourlySection {
-  margin: 24px 24px 0;
-  padding: 20px;
-  border-radius: 20px;
+  margin: clamp(18px, 3.2vw, 34px) clamp(14px, 3.4vw, 34px) 0;
+  padding: clamp(14px, 3.2vw, 28px);
+  border-radius: clamp(14px, 2vw, 24px);
   background: rgba(16, 64, 132, 0.3);
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
 }
@@ -123,14 +126,14 @@
   color: #fff;
   text-shadow: -2px 3px 1px rgba(0, 0, 0, 0.1);
   font-family: "Century Gothic", sans-serif;
-  font-size: 28px;
+  font-size: calc(clamp(21px, 3.5vw, 36px) * var(--font-scale));
   font-weight: 700;
 }
 
 .hourlyCards {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: clamp(10px, 2vw, 18px);
 }
 
 .hourCard {
@@ -138,16 +141,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px 8px;
-  border-radius: 22px;
+  min-height: clamp(120px, 18vh, 190px);
+  gap: clamp(8px, 1.3vh, 12px);
+  padding: clamp(10px, 2vw, 18px) clamp(8px, 1.4vw, 12px);
+  border-radius: clamp(14px, 2vw, 24px);
   background: rgba(39, 97, 116, 0.85);
 }
 
 .hourLabel {
   color: #fff;
   font-family: "Century Gothic", sans-serif;
-  font-size: 20px;
+  font-size: calc(clamp(16px, 2.4vw, 26px) * var(--font-scale));
   font-weight: 400;
   margin: 0;
 }
@@ -155,7 +159,7 @@
 .hourTemp {
   color: #fff;
   font-family: "Century Gothic", sans-serif;
-  font-size: 28px;
+  font-size: calc(clamp(22px, 3.4vw, 38px) * var(--font-scale));
   font-weight: 400;
   margin: 0;
 }
@@ -165,8 +169,8 @@
 .Icon3,
 .Icon4,
 .Icon5 {
-  width: 48px;
-  height: 48px;
+  width: clamp(28px, 5vw, 52px);
+  height: clamp(28px, 5vw, 52px);
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -196,8 +200,8 @@
 .statsRow {
   display: flex;
   justify-content: space-between;
-  margin: 24px 24px 0;
-  gap: 16px;
+  margin: clamp(18px, 3.2vw, 34px) clamp(14px, 3.4vw, 34px) 0;
+  gap: clamp(8px, 1.8vw, 18px);
 }
 
 .statItem {
@@ -206,8 +210,9 @@
   flex-direction: column;
   background-color: rgba(39, 97, 116, 0.7);
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
-  padding: 16px;
-  border-radius: 20px;
+  min-height: clamp(110px, 15vh, 180px);
+  padding: clamp(10px, 1.6vw, 16px);
+  border-radius: clamp(14px, 2vw, 22px);
 }
 
 .statLabel {
@@ -215,36 +220,36 @@
   align-items: center;
   gap: 4px;
   color: #d2d2d2;
-  font-size: 12px;
+  font-size: calc(clamp(13px, 1.8vw, 19px) * var(--font-scale));
   font-weight: 400;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
 
 .statIcon {
-  width: 16px;
-  height: 16px;
+  width: clamp(14px, 2.2vw, 24px);
+  height: clamp(14px, 2.2vw, 24px);
 }
 
 .statValue {
   color: #fff;
-  font-size: 26px;
+  font-size: calc(clamp(26px, 4.2vw, 42px) * var(--font-scale));
   font-weight: 600;
   margin: 0 0 4px;
 }
 
 .statDesc {
   color: #fff;
-  font-size: 14px;
+  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
   font-weight: 600;
-  margin: 0;
+  margin: 4px 0 0;
 }
 
 .statDescSmall {
   color: #fff;
-  font-size: 12px;
+  font-size: calc(clamp(26px, 1.4vw, 19px) * var(--font-scale));
   font-weight: 200;
-  margin: 20px 0 0;
+  margin: clamp(8px, 1.4vh, 12px) 0 0;
 }
 
 .windIcon {
@@ -257,16 +262,17 @@
 .riskRow {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
-  gap: 20px;
-  padding: 22px 22px 10px;
+  gap: clamp(12px, 2.4vw, 24px);
+  padding: clamp(14px, 2.8vw, 28px) clamp(14px, 3.4vw, 34px) clamp(10px, 1.4vw, 14px);
 }
 
 .riskItem {
   display: flex;
   flex-direction: column;
   background-color: rgba(39, 97, 116, 0.7);
-  padding: 16px;
-  border-radius: 20px;
+  min-height: clamp(130px, 18vh, 220px);
+  padding: clamp(10px, 1.8vw, 16px);
+  border-radius: clamp(14px, 2vw, 22px);
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
 }
 
@@ -275,7 +281,7 @@
   align-items: center;
   gap: 4px;
   color: #acacac;
-  font-size: 12px;
+  font-size: calc(clamp(13px, 1.8vw, 19px) * var(--font-scale));
   font-weight: 400;
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -283,7 +289,7 @@
 
 .riskValue {
   color: #fff;
-  font-size: 20px;
+  font-size: calc(clamp(24px, 3.4vw, 38px) * var(--font-scale));
   font-weight: 600;
   margin: 0 0 4px;
   text-transform: uppercase;
@@ -291,29 +297,30 @@
 
 .riskDesc {
   color: #fff;
-  font-size: 14px;
+  font-size: calc(clamp(16px, 2.3vw, 26px) * var(--font-scale));
   font-weight: 400;
   margin: 8px 0 10px;
 }
 
 .riskDescSmall {
   color: #fff;
-  font-size: 12px;
+  font-size: calc(clamp(15px, 2.1vw, 23px) * var(--font-scale));
   font-weight: 400;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
 }
 
 /* ===== bottom cards ===== */
 .cardsGrid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
-  gap: 20px;
-  padding: 22px 22px 10px;
+  gap: clamp(12px, 2.4vw, 24px);
+  padding: clamp(14px, 2.8vw, 28px) clamp(14px, 3.4vw, 34px) clamp(10px, 1.4vw, 14px);
 }
 
 .card {
-  border-radius: 22px;
-  padding: 16px 16px 14px;
+  border-radius: clamp(14px, 2vw, 24px);
+  min-height: clamp(130px, 18vh, 220px);
+  padding: clamp(10px, 1.8vw, 16px) clamp(10px, 1.8vw, 16px) clamp(8px, 1.2vw, 12px);
   background: rgba(39, 97, 116, 0.7);
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
 }
@@ -323,7 +330,7 @@
   align-items: center;
   gap: 6px;
   color: #fff;
-  font-size: 12px;
+  font-size: calc(clamp(11px, 1.4vw, 15px) * var(--font-scale));
   font-weight: 400;
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -331,7 +338,7 @@
 
 .cardValue {
   color: #fff;
-  font-size: 22px;
+  font-size: calc(clamp(22px, 3vw, 32px) * var(--font-scale));
   font-weight: 700;
   margin: 0 0 6px;
   text-transform: uppercase;
@@ -339,14 +346,14 @@
 
 .cardDesc {
   color: #fff;
-  font-size: 13px;
+  font-size: calc(clamp(14px, 2.1vw, 22px) * var(--font-scale));
   font-weight: 400;
   margin: 6px 0 0;
 }
 
 .cardDescSmall {
   color: #fff;
-  font-size: 12px;
+  font-size: calc(clamp(13px, 1.9vw, 20px) * var(--font-scale));
   font-weight: 300;
   margin: 6px 0 0;
   opacity: 0.95;
@@ -354,16 +361,28 @@
 
 .tipText {
   color: #fff;
-  font-size: 14px;
+  font-size: calc(clamp(14px, 2.1vw, 22px) * var(--font-scale));
   font-weight: 400;
   margin: 6px 0 0;
   line-height: 1.35;
 }
 
+.riskLabel span {
+  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+}
+
+.statLabel span {
+  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+}
+
+.cardLabel span {
+  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+}
+
 /* ===== reusable gradient bar ===== */
 .gradientBar {
   position: relative;
-  margin: 8px 0 0;
+  margin: clamp(6px, 1vh, 10px) 0 0;
 }
 
 .ellipse {
@@ -371,24 +390,24 @@
   top: 50%;
   left: 11%;
   transform: translate(-50%, -50%);
-  width: 9px;
-  height: 6px;
+  width: clamp(7px, 1vw, 10px);
+  height: clamp(5px, 0.7vw, 7px);
 }
 
 /* ===== weekly list ===== */
 .weeklyList {
-  padding: 25px 18px 0;
+  padding: clamp(16px, 3vw, 30px) clamp(12px, 2.8vw, 24px) clamp(80px, 16vh, 150px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(10px, 1.8vw, 18px);
 }
 
 .row {
-  height: 56px;
-  border-radius: 18px;
-  padding: 0 18px;
+  min-height: clamp(64px, 8.6vh, 92px);
+  border-radius: clamp(14px, 2vw, 20px);
+  padding: 0 clamp(12px, 3vw, 24px);
   display: grid;
-  grid-template-columns: 90px 1fr auto;
+  grid-template-columns: clamp(62px, 9vw, 96px) 1fr auto;
   align-items: center;
   background: rgba(39, 97, 116, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -398,13 +417,13 @@
 
 .rowDay {
   color: #fff;
-  font-size: 22px;
+  font-size: calc(clamp(18px, 3vw, 30px) * var(--font-scale));
   font-weight: 500;
 }
 
 .rowDesc {
   color: #fff;
-  font-size: 18px;
+  font-size: calc(clamp(14px, 2.4vw, 24px) * var(--font-scale));
   font-weight: 400;
   text-align: center;
 }
@@ -412,20 +431,20 @@
 .rowRight {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(6px, 1.2vw, 12px);
 }
 
 .rowTemps {
   color: #fff;
-  font-size: 16px;
+  font-size: calc(clamp(14px, 2vw, 21px) * var(--font-scale));
   font-weight: 500;
-  min-width: 64px;
+  min-width: clamp(50px, 7vw, 70px);
   text-align: right;
 }
 
 .weatherRowIcon {
-  width: 34px;
-  height: 34px;
+  width: clamp(24px, 3.8vw, 36px);
+  height: clamp(24px, 3.8vw, 36px);
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;

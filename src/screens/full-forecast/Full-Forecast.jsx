@@ -221,7 +221,7 @@ function ForecastRow({ day, desc, iconClass, temps }) {
 function GradientBar({ ellipse, id }) {
   return (
     <div className={styles.gradientBar}>
-      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="4" viewBox="0 0 413 4" fill="none" preserveAspectRatio="none">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="8" viewBox="0 0 413 4" fill="none" preserveAspectRatio="none">
         <path
           d="M39.9951 0C39.5339 0.588528 39.2686 1.2711 39.2686 2C39.2686 2.7289 39.5339 3.41147 39.9951 4H2C0.895435 3.99999 0 3.10457 0 2C0 0.895431 0.895431 4.65575e-08 2 0H39.9951ZM411 0C412.105 5.3473e-06 413 0.895434 413 2C413 3.10457 412.105 4 411 4H49.375C49.8363 3.41143 50.1016 2.72898 50.1016 2C50.1016 1.27102 49.8363 0.588569 49.375 0H411Z"
           fill={`url(#${id})`}
