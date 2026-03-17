@@ -4,6 +4,6 @@
   right: -20px;
   bottom: -20px;
   height: 180px;
-  filter: blur(30px);
+  filter: blur(10px);
   z-index: 9;
 }
