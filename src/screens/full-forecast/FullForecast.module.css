@@ -381,7 +381,7 @@
 }
 
 .row {
-  min-height: clamp(52px, 7vh, 76px);
+  /* min-height: clamp(52px, 7vh, 76px); */
   border-radius: clamp(14px, 2vw, 20px);
   padding: 0 clamp(12px, 3vw, 24px);
   display: grid;
@@ -401,7 +401,7 @@
 
 .rowDesc {
   color: #fff;
-  font-size: calc(clamp(14px, 2.4vw, 24px) * var(--font-scale));
+  font-size: calc(clamp(18px, 3vw, 30px) * var(--font-scale));
   font-weight: 400;
   text-align: center;
 }
@@ -414,7 +414,7 @@
 
 .rowTemps {
   color: #fff;
-  font-size: calc(clamp(14px, 2vw, 21px) * var(--font-scale));
+  font-size: calc(clamp(18px, 3vw, 30px) * var(--font-scale));
   font-weight: 500;
   min-width: clamp(50px, 7vw, 70px);
   text-align: right;

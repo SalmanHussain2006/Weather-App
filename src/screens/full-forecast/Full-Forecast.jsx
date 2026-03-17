@@ -7,15 +7,6 @@ import windy from "../../assets/icons/windy.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 
-import daySunnyIcon from "../../assets/images/day-sunny.png";
-import sunnyCloudyIcon from "../../assets/images/sunny-cloudy.png";
-import dayCloudyIcon from "../../assets/images/day-cloudy.png";
-import heavyRainIcon from "../../assets/images/heavy-rain.png";
-import lightningRainIcon from "../../assets/images/lightning-rain.png";
-import nightIcon from "../../assets/images/night.png";
-import nightCloudyIcon from "../../assets/images/night-cloudy.png";
-import largeSunIcon from "../../assets/images/large_sun.png";
-
 import { topColour, bottomColour } from "../../constants/weatherConfig";
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import { useEffect, useState } from "react";
@@ -40,42 +31,8 @@ const fallbackDaily = [
   { day: "Sun", desc: "Rainy", icon: "10d", temps: "2° | 9°" },
 ];
 
-function getLocalWeatherIcon(iconCode = "01d") {
-  const iconMap = {
-    "01d": daySunnyIcon,
-    "01n": nightIcon,
-
-    "02d": sunnyCloudyIcon,
-    "02n": nightCloudyIcon,
-
-    "03d": dayCloudyIcon,
-    "03n": nightCloudyIcon,
-
-    "04d": dayCloudyIcon,
-    "04n": nightCloudyIcon,
-
-    "09d": heavyRainIcon,
-    "09n": heavyRainIcon,
-
-    "10d": heavyRainIcon,
-    "10n": heavyRainIcon,
-
-    "11d": lightningRainIcon,
-    "11n": lightningRainIcon,
-
-    "13d": snow,
-    "13n": snow,
-
-    "50d": dayCloudyIcon,
-    "50n": nightCloudyIcon,
-  };
-
-  return iconMap[iconCode] || daySunnyIcon;
-}
-
-function getTopWeatherIcon(iconCode = "01d") {
-  if (iconCode === "01d") return largeSunIcon;
-  return getLocalWeatherIcon(iconCode);
+function getOpenWeatherIconUrl(iconCode = "01d") {
+  return `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 }
 
 function getHumidityLabel(humidity) {
@@ -186,9 +143,9 @@ export default function FullForecast() {
 
         <div className={styles.rowRight}>
           <img
-            className={styles.weatherRowIcon}
-            src={getOpenWeatherIconUrl(icon)}
-            alt={desc}
+              className={styles.weatherIcon}
+              src={getOpenWeatherIconUrl(icon)}
+              alt={currentDesc}
           />
           <span className={styles.rowTemps}>{temps}</span>
         </div>
@@ -237,14 +194,11 @@ export default function FullForecast() {
       <div className={styles.scrollContent}>
         <section className={styles.topPage} style={{ color: topColour[3] }}>
           <div className={styles.topSection}>
-            <div
+            <img
               className={styles.weatherIcon}
-              style={{
-                backgroundImage: `url(${getTopWeatherIcon(currentIcon)})`,
-              }}
-              aria-label={currentDesc}
-              role="img"
-            ></div>
+              src={getOpenWeatherIconUrl(currentIcon)}
+              alt={currentDesc}
+            />
 
             <p className={styles.temperature} style={{ color: topColour[3] }}>
               {loading ? "--°" : currentTemp}
@@ -283,7 +237,7 @@ export default function FullForecast() {
                     {item.time}
                   </p>
 
-                  <div
+                  <img
                     className={
                       index === 0
                         ? styles.Icon1
@@ -295,12 +249,9 @@ export default function FullForecast() {
                         ? styles.Icon4
                         : styles.Icon5
                     }
-                    style={{
-                      backgroundImage: `url(${getLocalWeatherIcon(item.icon)})`,
-                    }}
-                    aria-label={item.desc || "weather"}
-                    role="img"
-                  ></div>
+                    src={getOpenWeatherIconUrl(item.icon)}
+                    alt={item.desc || "weather"}
+                  />
 
                   <p className={styles.hourTemp} style={{ color: topColour[3] }}>
                     {item.temp}°
