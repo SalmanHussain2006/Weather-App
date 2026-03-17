@@ -10,6 +10,7 @@ import { topColour, bottomColour } from "../../constants/weatherConfig";
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
+import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
 
 const fallbackHourly = [
   { time: "Now", temp: 14, icon: "01d", desc: "clear sky" },
@@ -69,6 +70,7 @@ export default function FullForecast() {
 
         const bundle = await getWeatherBundle("Mile End,GB");
         const data = normalizeWeather(bundle);
+        console.log("Normalized weather data:", data);
 
         if (!cancelled) {
           setWeather(data);
@@ -120,6 +122,36 @@ export default function FullForecast() {
   const rainfallText = getRainfallValue(weather);
   const currentIcon = weather?.currentIcon ?? "01d";
   const currentDesc = weather?.currentDesc ?? "weather";
+
+  const getWeatherType = () => {
+    if (currentDesc.includes("cloud")) return "cloudy";
+    if (currentDesc.includes("rain")) return "rainy";
+    if (currentDesc.includes("snow")) return "snowy";
+    return "sunny";
+  };
+
+  const weatherType = getWeatherType();
+  const topColour = TopCOLORS[weatherType];
+  const bottomColour = BottomCOLORS[weatherType];
+
+  function ForecastRow({ day, desc, icon, temps }) {
+    return (
+      <div className={styles.row} style={{ background: bottomColour[1] }}>
+        <span className={styles.rowDay}>{day}</span>
+        <span className={styles.rowDesc}>{desc ? desc.charAt(0).toUpperCase() + desc.slice(1) : ""}</span>
+
+        <div className={styles.rowRight}>
+          <img
+            className={styles.weatherRowIcon}
+            src={getOpenWeatherIconUrl(icon)}
+            alt={desc}
+          />
+          <span className={styles.rowTemps}>{temps}</span>
+        </div>
+      </div>
+    );
+  }
+  
 
   return (
     <div className={styles.wrapper}>
@@ -426,24 +458,6 @@ export default function FullForecast() {
 
       <div className={styles.indicator}>
         <img src={indicator} alt="indicator" />
-      </div>
-    </div>
-  );
-}
-
-function ForecastRow({ day, desc, icon, temps }) {
-  return (
-    <div className={styles.row} style={{ background: bottomColour[1] }}>
-      <span className={styles.rowDay}>{day}</span>
-      <span className={styles.rowDesc}>{desc}</span>
-
-      <div className={styles.rowRight}>
-        <img
-          className={styles.weatherRowIcon}
-          src={getOpenWeatherIconUrl(icon)}
-          alt={desc}
-        />
-        <span className={styles.rowTemps}>{temps}</span>
       </div>
     </div>
   );

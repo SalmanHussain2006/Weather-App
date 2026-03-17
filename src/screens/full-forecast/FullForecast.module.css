@@ -73,9 +73,8 @@
 }
 
 .weatherIcon {
-  width: clamp(80px, 12vw, 140px);
-  height: clamp(80px, 12vw, 140px);
-  background: url(../../assets/images/large_sun.png) center / contain no-repeat;
+  width: clamp(160px, 20vw, 260px);
+  height: clamp(160px, 20vw, 260px);
 }
 
 .temperature {
@@ -166,31 +165,8 @@
 .Icon3,
 .Icon4,
 .Icon5 {
-  width: clamp(28px, 5vw, 52px);
-  height: clamp(28px, 5vw, 52px);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-
-.Icon1 {
-  background-image: url(../../assets/images/day-sunny.png);
-}
-
-.Icon2 {
-  background-image: url(../../assets/images/sunny-cloudy.png);
-}
-
-.Icon3 {
-  background-image: url(../../assets/images/day-cloudy.png);
-}
-
-.Icon4 {
-  background-image: url(../../assets/images/WeatherIcon-1.png);
-}
-
-.Icon5 {
-  background-image: url(../../assets/images/WeatherIcon.png);
+  width: clamp(80px, 10vw, 160px);
+  height: clamp(80px, 10vw, 160px);
 }
 
 /* ===== stats row ===== */
