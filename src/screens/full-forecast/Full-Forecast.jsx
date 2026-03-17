@@ -7,7 +7,6 @@ import windy from "../../assets/icons/windy.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 
-import { topColour, bottomColour } from "../../constants/weatherConfig";
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
