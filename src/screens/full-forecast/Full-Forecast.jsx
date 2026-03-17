@@ -186,7 +186,7 @@ export default function FullForecast() {
 
         <div className={styles.rowRight}>
           <img
-              className={styles.weatherIcon}
+              className={styles.weatherIcon2}
               src={getLocalWeatherIcon(icon)}
               alt={currentDesc}
           />

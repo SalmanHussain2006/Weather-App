@@ -73,8 +73,13 @@
 }
 
 .weatherIcon {
-  width: clamp(80px, 14vw, 100px);
-  height: clamp(80px, 14vw,100px);
+  width: clamp(90px, 12vw, 130px);
+  height: clamp(90px, 12vw, 130px);
+}
+
+.weatherIcon2 {
+  width: clamp(52px, 9vw, 64px);
+  height: clamp(52px, 9vw, 64px);
 }
 
 .temperature {
@@ -166,8 +171,8 @@
 .Icon3,
 .Icon4,
 .Icon5 {
-  height: clamp(80px, 8vw, 90px);
-  width: clamp(80px, 8vw, 90px);
+  height: clamp(60px, 7vw, 70px);
+  width: clamp(60px, 7vw, 70px);
   object-fit: contain;
 }
 
@@ -383,7 +388,7 @@
 }
 
 .row {
-  /* min-height: clamp(52px, 7vh, 76px); */
+  min-height: clamp(52px, 7vh, 76px);
   border-radius: clamp(14px, 2vw, 20px);
   padding: 0 clamp(12px, 3vw, 24px);
   display: grid;
@@ -393,6 +398,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(8px);
+  text-align: center;
 }
 
 .rowDay {
