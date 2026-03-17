@@ -38,29 +38,43 @@ function LocationMarker() {
 }
 
 async function FetchCity(value) {
-    const response = await fetch(`https://photon.komoot.io/api/?q=${value}&limit=20`);
-    const data = await response.json();
-    console.log(data);
-    console.log(value);
+    const response = await fetch(`https://photon.komoot.io/api/?q=${value}&limit=5`);
+    if (response.status === 400) {
+        console.log("Bad request from the server (Only for developers): https://photon.komoot.io/api/?q=&limit=5");
+        return;
+    }
 
-    return data.features
+    const data = await response.json();
+    const cities = data.features.map(f => {
+        if (f.properties.osm_id && f.properties.name && f.properties.type && f.properties.country) {
+            return {
+                osm_id: f.properties.osm_id,
+                city: f.properties.name,
+                type: f.properties.type,
+                country: f.properties.country
+            }
+        }
+    }).filter(f => f !== undefined)
+
+    console.log(cities)
+
+    return cities
 }
 
 function SourceCity() {
-    const [inputValue, setInputValue] = useState("");
     const [sourceCity, setSourceCity] = useState([]);
-
-    useEffect(() => {
-
-    })
 
     return (
         <div className={styles.sourceCity} id="source-city-container">
             <Autocomplete
                 id="source-city"
-                onInputChange={(event, value) => setSourceCity(FetchCity(value))}
+                onInputChange={async (event, value) => {
+                    const result = await FetchCity(value);
+                    setSourceCity(result)
+                }}
                 options={Array.isArray(sourceCity) ? sourceCity: []}
                 // classes={classes}
+                getOptionKey={(options) => options.osm_id}
                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
                 style={{ width: 300, paddingBottom: '5%' }}
                 renderInput={(params) => <TextField {...params} color="secondary" label="Source" variant="outlined" InputLabelProps={{style: { color: 'white' }}} />}
@@ -74,13 +88,15 @@ function DestinationCity() {
 
     return (
         <div className={styles.destinationCity} id="destination-city-container">
-
-
             <Autocomplete
                 id="destination-city"
-                // options={cities}
-                onChange={(event, value) => setDestinationCity(value)}         
+                onInputChange={async (event, value) => {
+                    const result = await FetchCity(value)
+                    setDestinationCity(result)
+                }}
+                options={Array.isArray(destinationCity) ? destinationCity: []}
                 // classes={classes}
+                getOptionKey={(options) => options.osm_id}
                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
                 style={{ width: 300, paddingBottom: '5%' }}
                 renderInput={(params) => <TextField {...params} color="secondary" label="Destination" variant="outlined" InputLabelProps={{style: { color: 'white' }}} />}
@@ -134,10 +150,16 @@ function Map() {
     return (
         <div className={styles.map} id="map">
             <MapContainer center={[51.505, -0.09]} zoom={20} scrollWheelZoom={false} zoomControl={false} style={{ height: "100%", width: "100%"}}>
+                {/* Less detailed version of the map. */}
                 <TileLayer
+                    url="https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://cartodb.com/attributions">CartoDB</a>'
+                />
+                {/* More detailed version of the map. */}
+                {/* <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
+                /> */}
                 <LocationMarker />
                 <SourceCity />
                 <DestinationCity />
