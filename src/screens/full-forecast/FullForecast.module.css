@@ -63,9 +63,6 @@
   padding: clamp(20px, 4vh, 40px) 0 0;
 }
 
-.bottomPage {
-  
-}
 
 /* ===== top weather block ===== */
 .topSection {
@@ -222,7 +219,7 @@
   align-items: center;
   gap: 4px;
   color: #d2d2d2;
-  font-size: calc(clamp(10px, 1.4vw, 15px) * var(--font-scale));
+  font-size: calc(clamp(10px, 1.4vw, 14px) * var(--font-scale));
   font-weight: 400;
   text-transform: uppercase;
   margin-bottom: 2px;
@@ -235,7 +232,7 @@
 
 .statValue {
   color: #fff;
-  font-size: calc(clamp(18px, 3vw, 32px) * var(--font-scale));
+  font-size: calc(clamp(14px, 3vw, 28px) * var(--font-scale));
   font-weight: 600;
   margin: 0 0 2px;
   white-space: nowrap;
@@ -245,14 +242,14 @@
 
 .statDesc {
   color: #fff;
-  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+  font-size: calc(clamp(10px, 2vw, 18px) * var(--font-scale));
   font-weight: 600;
   margin: 4px 0 0;
 }
 
 .statDescSmall {
   color: #fff;
-  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+  font-size: calc(clamp(12px, 2vw, 18px) * var(--font-scale));
   font-weight: 200;
   margin: clamp(4px, 0.8vh, 8px) 0 0;
 }
@@ -377,7 +374,7 @@
 }
 
 .statLabel span {
-  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+  font-size: calc(clamp(12px, 2vw, 20px) * var(--font-scale));
 }
 
 .cardLabel span {
@@ -486,4 +483,9 @@
 
 .indicator img {
   display: block;
+}
+
+.svg_icon {
+  width: clamp(20px, 3.8vw, 24px);
+  height: clamp(20px, 3.8vw, 24px);
 }

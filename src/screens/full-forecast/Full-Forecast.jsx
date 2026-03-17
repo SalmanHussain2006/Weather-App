@@ -89,7 +89,7 @@ export default function FullForecast() {
             <div className={styles.statsRow}>
               <div className={styles.statItem} style={{ background: bottomColour[1] }}>
                 <div className={styles.statLabel}>
-                  <img src={eye} alt="visibility" className={styles.statIcon} />
+                  <img src={eye} alt="visibility" className={`${styles.statIcon} ${styles.svg_icon}`} />
                   <span style={{ color: topColour[4] }}>VISIBILITY</span>
                 </div>
                 <p className={styles.statValue} style={{ color: topColour[4] }}>22 km</p>
@@ -98,7 +98,7 @@ export default function FullForecast() {
 
               <div className={styles.statItem} style={{ background: bottomColour[1] }}>
                 <div className={styles.statLabel}>
-            <img src={raindrop} alt="rainfall" className={styles.statIcon} />
+            <img src={raindrop} alt="rainfall" className={`${styles.statIcon} ${styles.svg_icon}`} />
             <span style={{ color: topColour[4] }}>RAINFALL</span>
                 </div>
                 <p className={styles.statValue} style={{ color: topColour[4] }}>0 mm</p>
@@ -108,7 +108,7 @@ export default function FullForecast() {
 
               <div className={styles.statItem} style={{ background: bottomColour[1] }}>
                 <div className={styles.statLabel}>
-                  <img src={windy} alt="wind speed" className={styles.statIcon} />
+                  <img src={windy} alt="wind speed" className={`${styles.statIcon} ${styles.svg_icon}`} />
                   <span style={{ color: topColour[4] }}>WIND-SPEED</span>
                 </div>
                 <p className={styles.statValue} style={{ color: topColour[4] }}>22.4 km/h</p>
@@ -119,7 +119,7 @@ export default function FullForecast() {
             <div className={styles.riskRow}>
               <div className={`${styles.riskItem} ${styles.riskItemSmall}`} style={{ background: bottomColour[1] }}>
                 <div className={styles.riskLabel}>
-                  <img src={snow} alt="ice risk" className={styles.statIcon} />
+                  <img src={snow} alt="ice risk" className={`${styles.statIcon} ${styles.svg_icon}`} />
                   <span style={{ color: topColour[4] }}>ICE RISK</span>
                 </div>
                 <p className={styles.riskValue} style={{ color: topColour[4] }}>VERY LOW</p>
@@ -129,7 +129,7 @@ export default function FullForecast() {
 
               <div className={`${styles.riskItem} ${styles.riskItemLarge}`} style={{ background: bottomColour[1] }}>
                 <div className={styles.riskLabel}>
-                  <img src={car} alt="driving risk" className={styles.statIcon} />
+                  <img src={car} alt="driving risk" className={`${styles.statIcon} ${styles.svg_icon}`} />
                   <span style={{ color: topColour[4] }}>DRIVING RISK</span>
                 </div>
                 <p className={styles.riskValue} style={{ color: topColour[4] }}>LOW</p>
@@ -150,7 +150,7 @@ export default function FullForecast() {
 
             <div className={styles.card} style={{ background: bottomColour[1] }}>
               <div className={styles.cardLabel}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" className={styles.svg_icon}>
                   <path
                     d="M14 12L10 10V5M10 19C14.9706 19 19 14.9706 19 10C19 5.02944 14.9706 1 10 1C5.02944 1 1 5.02944 1 10C1 14.9706 5.02944 19 10 19Z"
                     stroke="white"
@@ -166,7 +166,7 @@ export default function FullForecast() {
 
             <div className={styles.card} style={{ background: bottomColour[1] }}>
               <div className={styles.cardLabel}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 18 24" fill="none">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 24" fill="none" className={styles.svg_icon}>
                   <path
                     fillRule="evenodd"
                     clipRule="evenodd"
