@@ -7,6 +7,16 @@ import windy from "../../assets/icons/windy.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 
+
+import daySunnyIcon from "../../assets/images/day-sunny.png";
+import sunnyCloudyIcon from "../../assets/images/sunny-cloudy.png";
+import dayCloudyIcon from "../../assets/images/day-cloudy.png";
+import heavyRainIcon from "../../assets/images/heavy-rain.png";
+import lightningRainIcon from "../../assets/images/lightning-rain.png";
+import nightIcon from "../../assets/images/night.png";
+import nightCloudyIcon from "../../assets/images/night-cloudy.png";
+import largeSunIcon from "../../assets/images/large_sun.png";
+
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
@@ -30,8 +40,42 @@ const fallbackDaily = [
   { day: "Sun", desc: "Rainy", icon: "10d", temps: "2° | 9°" },
 ];
 
-function getOpenWeatherIconUrl(iconCode = "01d") {
-  return `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+function getLocalWeatherIcon(iconCode = "01d") {
+  const iconMap = {
+    "01d": daySunnyIcon,
+    "01n": nightIcon,
+
+    "02d": sunnyCloudyIcon,
+    "02n": nightCloudyIcon,
+
+    "03d": dayCloudyIcon,
+    "03n": nightCloudyIcon,
+
+    "04d": dayCloudyIcon,
+    "04n": nightCloudyIcon,
+
+    "09d": heavyRainIcon,
+    "09n": heavyRainIcon,
+
+    "10d": heavyRainIcon,
+    "10n": heavyRainIcon,
+
+    "11d": lightningRainIcon,
+    "11n": lightningRainIcon,
+
+    "13d": snow,
+    "13n": snow,
+
+    "50d": dayCloudyIcon,
+    "50n": nightCloudyIcon,
+  };
+
+  return iconMap[iconCode] || daySunnyIcon;
+}
+
+function getTopWeatherIcon(iconCode = "01d") {
+  if (iconCode === "01d") return largeSunIcon;
+  return getLocalWeatherIcon(iconCode);
 }
 
 function getHumidityLabel(humidity) {
@@ -143,7 +187,7 @@ export default function FullForecast() {
         <div className={styles.rowRight}>
           <img
               className={styles.weatherIcon}
-              src={getOpenWeatherIconUrl(icon)}
+              src={getLocalWeatherIcon(icon)}
               alt={currentDesc}
           />
           <span className={styles.rowTemps}>{temps}</span>
@@ -195,7 +239,7 @@ export default function FullForecast() {
           <div className={styles.topSection}>
             <img
               className={styles.weatherIcon}
-              src={getOpenWeatherIconUrl(currentIcon)}
+              src={getTopWeatherIcon(currentIcon)}
               alt={currentDesc}
             />
 
@@ -248,7 +292,7 @@ export default function FullForecast() {
                         ? styles.Icon4
                         : styles.Icon5
                     }
-                    src={getOpenWeatherIconUrl(item.icon)}
+                    src={getLocalWeatherIcon(item.icon)}
                     alt={item.desc || "weather"}
                   />
 
@@ -463,23 +507,6 @@ export default function FullForecast() {
   );
 }
 
-function ForecastRow({ day, desc, icon, temps }) {
-  return (
-    <div className={styles.row} style={{ background: bottomColour[1] }}>
-      <span className={styles.rowDay}>{day}</span>
-      <span className={styles.rowDesc}>{desc}</span>
-
-      <div className={styles.rowRight}>
-        <img
-          className={styles.weatherRowIcon}
-          src={getOpenWeatherIconUrl(icon)}
-          alt={desc}
-        />
-        <span className={styles.rowTemps}>{temps}</span>
-      </div>
-    </div>
-  );
-}
 
 function GradientBar({ ellipse, id }) {
   return (
