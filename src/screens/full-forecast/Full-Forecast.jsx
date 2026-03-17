@@ -8,6 +8,8 @@ import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
 import { topColour, bottomColour } from "../../constants/weatherConfig";
 import BlurredSection from "../../components/blurredSection/BlurredSection";
+import { useEffect, useState } from "react";
+import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 
 const weeklyForecast = [
   { day: "Today", desc: "Cloudy and Sunny", iconClass: "iconCloudSun", temps: "3° | 9°" },
@@ -18,7 +20,41 @@ const weeklyForecast = [
   { day: "Sat", desc: "Sunny", iconClass: "iconSun", temps: "-1° | 5°" },
   { day: "Sun", desc: "Rainy", iconClass: "iconRain", temps: "2° | 9°" },
 ];
+const [weather, setWeather] = useState(null);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
 
+useEffect(() => {
+  let cancelled = false;
+
+  async function loadWeather() {
+    try {
+      setLoading(true);
+      setError("");
+
+      const bundle = await getWeatherBundle("Mile End,GB");
+      const data = normalizeWeather(bundle);
+
+      if (!cancelled) {
+        setWeather(data);
+      }
+    } catch (err) {
+      if (!cancelled) {
+        setError(err.message || "Failed to load weather");
+      }
+    } finally {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    }
+  }
+
+  loadWeather();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
 
 export default function FullForecast() {
