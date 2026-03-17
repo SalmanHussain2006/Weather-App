@@ -1,10 +1,9 @@
 import styles from "./End_Location.module.css"
 import indicatorToggle from "../../assets/icons/Indicator.svg"
-import sunImage from "../../assets/images/WeatherIcon-5.png"
+import sunImage from "../../assets/images/large_sun.png"
 // import map from "../../assets/images/Map.png"
-import {MapContainer, TileLayer, useMap, Marker, Popup } from 'react-leaflet' // Imports to do with Leaflet Library in React
-import { useState } from "react"
-// import "leaflet/dist/leaflet.css"
+import { useState, useRef, useEffect} from "react"
+import Map from "../../components/MapAPI/Map"
 
 // Renders general location of user from the API
 function LocationDisplay() {
@@ -75,24 +74,6 @@ function WeatherDisplay() {
         <div className={styles.weatherDisplay} id="weather-display">
             <TodayState />
             <ToggleFullForecast />
-        </div>
-    )
-}
-
-function Map() {
-    return (
-        <div className={styles.map} id="map">
-            <MapContainer center={[51.505, -0.09]} zoom={20} scrollWheelZoom={false} style={{ height: "100%", width: "100%"}}>
-                <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
-                <Marker position={[51.505, -0.09]}>
-                    <Popup>
-                    A pretty CSS3 popup. <br /> Easily customizable.
-                    </Popup>
-                </Marker>
-            </MapContainer>
         </div>
     )
 }
