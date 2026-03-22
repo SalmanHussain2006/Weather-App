@@ -32,7 +32,7 @@ function LocationMarker() {
 
     return position === null ? null : (
         <Marker position={position}>
-            <Popup>You are here</Popup>
+            <Popup>You are here!</Popup>
         </Marker>
     )
 }
