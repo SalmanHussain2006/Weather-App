@@ -1,21 +1,70 @@
 .sourceCity {
     z-index: 1000;
     position: relative;
-    display: flex;
-    align-items: end;
+    width: 100%;
 }
 
 .destinationCity {
     z-index: 1000;
     position: relative;
-    display: flex;
-    align-items: end;
+    width: 100%;
+}
+
+.searchBarContainer {
+    position: relative;
+    width: 100% !important;
+    height: 48px;
+    border-radius: 28px;
+    background: #FFFFFF;
+    z-index: 1000;
+    margin: 0px 10px;
+    transition: height 0.3s ease;
+
+    display: grid;
+    grid-template-columns: 48px auto 48px;
+    grid-template-rows: 100%;
+    align-items: center;
+    gap: 4px;
+}
+
+.searchInput {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    padding: 12px;
+    border-radius: 20px;
+    background: transparent;
+}
+
+/* replaced mui input class with my own stuff hopefully */
+.searchBarContainer .MuiInputBase-input,
+.searchBarContainer input[type="text"],
+.searchBarContainer input {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+.searchBarContainer:focus-within {
+    height: 50%;
+    align-items:flex-start;
+    grid-template-rows: 48px auto;
+    transition: height 0.3s ease;
+
 }
 
 .map {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-flow: column;
-    z-index: 0;
+
+    z-index: 1;
 }
