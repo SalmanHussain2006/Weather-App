@@ -17,19 +17,6 @@
     padding: 0px 0px 10px 0px;
 }
 
-
-/* bg map, change to real map when we have the api key (google?) for it */
-.map {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    aspect-ratio: 288/379;
-    background: url(../../assets/images/Map.png) lightgray 50% / cover no-repeat;
-}
-
 /* top pulldown tab section */
 .topSection {
     width: 100%; 
@@ -37,11 +24,12 @@
 
     border-radius: 0 0 50px 50px;
     background: rgba(54, 107, 135, 0.7);
-    z-index: 2;
+    z-index: 1000;
     position: relative;
 }
 
 .topSectionContainer {
+    position: relative;
     width: auto;
     padding: 30px 30px;
     display: flex;
@@ -49,6 +37,14 @@
     justify-content: space-between;
     align-items: center;
     gap: 40px;
+    z-index: 1000;
+}
+
+.tabOverlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
 }
 
 .linetab {
@@ -126,24 +122,28 @@
 /* search bar section */
 .searchBarContainer {
     position: relative;
-    width: auto;
+    width: 100%;
+    height: 48px;
     display: grid;
     grid-template-columns: 48px auto 48px;
+    grid-template-rows: 100%;
     align-items: center;
     gap: 4px;
     border-radius: 28px;
     background: #FFFFFF;
-    z-index:5;
-    margin: 0px 10px
+    z-index: 1000;
+    margin: 0px 10px;
+    transition: height 0.3s ease;
 }
 
-.threeLineIconContainer {
+.threeLineIconContainer, .magnifyingIconContainer {
     display: flex;
     width: 48px;
     height: 48px;
     justify-content: center;
     align-items: center;
 }
+
 
 .threeLineIcon {
     /*
@@ -162,11 +162,18 @@
 }
 
 .searchInput {
+    width: 100%;
+    height: 100%;
     border: none;
     outline: none;
     font-size: 20px;
     padding: 12px;
     border-radius: 20px;
     background: transparent;
-    color: #111111;
+}
+
+.searchBarContainer:focus-within {
+    height: 50%;
+    align-items:flex-start;
+    grid-template-rows: 48px auto;
 }
