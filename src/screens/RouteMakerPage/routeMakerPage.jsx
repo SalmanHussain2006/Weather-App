@@ -87,9 +87,7 @@ function TabOverlay() {
 export default function PlanningPage() {
   return (
     <div className={styles.wrapper}> {/* main wrapper */}
-      <PullDownTab />
-      
-      <Map />
+      <TabOverlay />
     </div>
   );
 }
