@@ -38,17 +38,24 @@ function LocationMarker() {
 }
 
 async function FetchCity(value) {
+    if (value === ""){
+        return
+    }
+
     const response = await fetch(`https://photon.komoot.io/api/?q=${value}&limit=5`);
+    
     if (response.status === 400) {
         console.log("Bad request from the server (Only for developers): https://photon.komoot.io/api/?q=&limit=5");
         return;
     }
-
+    
     const data = await response.json();
     const cities = data.features.map(f => {
         if (f.properties.osm_id && f.properties.name && f.properties.type && f.properties.country) {
             return {
                 osm_id: f.properties.osm_id,
+                lat: f.geometry.coordinates[0],
+                lng: f.geometry.coordinates[1],
                 city: f.properties.name,
                 type: f.properties.type,
                 country: f.properties.country
@@ -56,12 +63,24 @@ async function FetchCity(value) {
         }
     }).filter(f => f !== undefined)
 
-    console.log(cities)
+    // console.log(cities)   
 
     return cities
 }
 
-function SourceCity() {
+function FetchCityCoordinates(value) {
+    console.log(value)
+
+    const cityCoordinates = {
+        lat : value.lat,
+        lng : value.lng
+    }
+    console.log(cityCoordinates);
+
+    return cityCoordinates
+}
+
+function SourceCity({setDataFromSourceCity}) {
     const [sourceCity, setSourceCity] = useState([]);
 
     return (
@@ -70,7 +89,16 @@ function SourceCity() {
                 id="source-city"
                 onInputChange={async (event, value) => {
                     const result = await FetchCity(value);
-                    setSourceCity(result)
+                    if (result !== ""){
+                        setSourceCity(result)
+                    }
+                }}
+                onChange={(event, value) => {
+                    console.log(value)
+                    if (value && typeof value === "object"){
+                        const result = FetchCityCoordinates(value);
+                        setDataFromSourceCity(result)
+                    }
                 }}
                 options={Array.isArray(sourceCity) ? sourceCity: []}
                 // classes={classes}
@@ -83,7 +111,7 @@ function SourceCity() {
     )
 }
 
-function DestinationCity() {
+function DestinationCity({setDataFromDestinationCity}) {
     const [destinationCity, setDestinationCity] = useState({})
 
     return (
@@ -91,8 +119,18 @@ function DestinationCity() {
             <Autocomplete
                 id="destination-city"
                 onInputChange={async (event, value) => {
-                    const result = await FetchCity(value)
-                    setDestinationCity(result)
+                    const result = await FetchCity(value);
+                    if (result !== ""){
+                        setDestinationCity(result)
+                    }
+                }}
+                onChange={(event, value) => {
+                    console.log(value)
+                    if (value && typeof value === "object") {
+                        const result = FetchCityCoordinates(value);
+                        setDataFromDestinationCity(result)                       
+                    }
+
                 }}
                 options={Array.isArray(destinationCity) ? destinationCity: []}
                 // classes={classes}
@@ -147,6 +185,9 @@ function Search() {
 }
 
 function Map() {
+    const [dataFromSourceCity, setDataFromSourceCity] = useState({})
+    const [dataFromDestinationCity, setDataFromDestinationCity] = useState({})
+
     return (
         <div className={styles.map} id="map">
             <MapContainer center={[51.505, -0.09]} zoom={20} scrollWheelZoom={false} zoomControl={false} style={{ height: "100%", width: "100%"}}>
@@ -161,9 +202,10 @@ function Map() {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 /> */}
                 <LocationMarker />
-                <SourceCity />
-                <DestinationCity />
-                {/* <Routing sourceCity={sourceCity} destinationCity={destinationCity} /> */}
+
+                <SourceCity setDataFromSourceCity={setDataFromSourceCity}/>
+                <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
+                <Routing sourceCity={dataFromSourceCity} destinationCity={dataFromDestinationCity} />
                 { /*<Search /> */ }
             </MapContainer>
         </div>
