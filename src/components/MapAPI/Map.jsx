@@ -240,7 +240,7 @@ function Map() {
 
     return (
         <div className={styles.map} id="map">
-            <MapContainer center={[51.505, -0.09]} zoom={20} scrollWheelZoom={false} zoomControl={false} style={{ height: "100%", width: "100%"}}>
+            <MapContainer center={[51.505, -0.09]} zoom={20} scrollWheelZoom={true} zoomControl={true} style={{ height: "100%", width: "100%"}}>
                 {/* Less detailed version of the map. */}
                 <TileLayer
                     url="https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png"
@@ -255,7 +255,7 @@ function Map() {
                     <SourceCity setDataFromSourceCity={setDataFromSourceCity}/>
                     <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
                 </div>
-                
+
                 <Routing sourceCity={dataFromSourceCity} destinationCity={dataFromDestinationCity} />
                 { /*<Search /> */ }
             </MapContainer>
