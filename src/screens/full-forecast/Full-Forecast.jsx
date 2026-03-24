@@ -262,8 +262,8 @@ export default function FullForecast() {
               src={getLocalWeatherIcon(icon)}
               alt={currentDesc}
           />
-          <span className={styles.rowTemps}>{temps}</span>
         </div>
+        <span className={styles.rowTemps}>{temps}</span>
       </div>
     );
   }

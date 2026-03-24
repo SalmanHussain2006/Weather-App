@@ -392,7 +392,7 @@
   border-radius: clamp(14px, 2vw, 20px);
   padding: 0 clamp(12px, 3vw, 24px);
   display: grid;
-  grid-template-columns: clamp(62px, 9vw, 96px) 1fr auto;
+  grid-template-columns: clamp(62px, 9vw, 96px) 4fr auto 1fr;
   align-items: center;
   background: rgba(39, 97, 116, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.2);
