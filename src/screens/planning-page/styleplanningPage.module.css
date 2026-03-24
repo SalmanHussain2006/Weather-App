@@ -1,9 +1,10 @@
 .wrapper {
   position: relative;
   width: 100vw;
-  height: 100dvh;
+  height: 50dvh;
   min-height: 100vh;
   --font-scale: 1.15;
+  --top-zone-height: clamp(280px, 42dvh, 460px);
   border-radius: 0;
   overflow: hidden;
   font-family: Gabarito, sans-serif;
@@ -17,11 +18,13 @@
   z-index: 0;
 }
 
-.blueTint {
+.topOverlay {
   position: absolute;
-  inset: 0;
-  background: rgba(11, 101, 158, 0.61);
-  z-index: 1;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: var(--top-zone-height);
+  border-bottom-left-radius: 80px;
+  border-bottom-right-radius: 80px;
 }
 
 .backgroundGlow {
@@ -39,11 +42,14 @@
 .scrollContent {
   position: relative;
   z-index: 3;
-  height: 100%;
-  overflow-y: auto;
+  min-height: var(--top-zone-height);
+  height: auto;
+  overflow-y: visible;
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  border-bottom-left-radius: 100px;
+  border-bottom-right-radius: 60px;
 }
 
 .scrollContent::-webkit-scrollbar {
@@ -60,7 +66,11 @@
 }
 
 .topPage {
-  padding: clamp(20px, 4vh, 40px) 0 0;
+  min-height: var(--top-zone-height);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(18px, 3.5vh, 34px) 0 clamp(16px, 3vh, 26px);
 }
 
 
@@ -69,6 +79,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  min-height: 100%;
   gap: clamp(2px, 0.5vh, 6px);
 }
 
