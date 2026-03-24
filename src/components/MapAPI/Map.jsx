@@ -68,7 +68,7 @@ async function FetchCity(value) {
         }
     }).filter(f => f !== undefined)
 
-    // console.log(cities)   
+    console.log(cities) // first 5 top results from api
 
     return cities
 }
@@ -158,7 +158,7 @@ function SourceCity({ setDataFromSourceCity, currentLocationClick }) {
                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
                 renderInput={(params) => <SearchBar {...params} placeholder="Enter starting point..."/>}
             />
-            <PinPointIcon onClick={currentLocationClick} />
+            <PinPointIcon currentLocationClick={currentLocationClick} />
             {magnifyingIcon()}
         </div>
     )
@@ -241,18 +241,6 @@ function Search() {
     })
 }
 
-function SearchBars(setDataFromSourceCity, setDataFromDestinationCity, setLocateTrigger) {
-    return (
-        <div className={styles.searchPosition}>
-            <SourceCity
-                setDataFromSourceCity={setDataFromSourceCity}
-                currentLocationClick={() => setLocateTrigger((current) => current + 1)}
-            />
-            <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
-        </div>
-    );
-}
-
 function Map() {
     const [dataFromSourceCity, setDataFromSourceCity] = useState({})
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState({})
@@ -271,8 +259,13 @@ function Map() {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 /> */}
-                
-                <SearchBars setDataFromSourceCity={setDataFromSourceCity} setDataFromDestinationCity={setDataFromDestinationCity} setLocateTrigger={setLocateTrigger} />
+                <div className={styles.searchPosition}>
+                    <SourceCity
+                        setDataFromSourceCity={setDataFromSourceCity}
+                        currentLocationClick={() => setLocateTrigger((current) => current + 1)}
+                    />
+                    <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
+                </div>
 
                 <LocationMarker locateTrigger={locateTrigger} />
                 { /*<Routing sourceCity={dataFromSourceCity} destinationCity={dataFromDestinationCity} />*/ }
