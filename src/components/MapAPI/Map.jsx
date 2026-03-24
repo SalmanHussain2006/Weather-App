@@ -18,17 +18,22 @@ import "leaflet-control-geocoder/dist/Control.Geocoder.css"
 // import "leaflet-control-geocoder/dist/Control.Geocoder.js"
 import * as LCG from "leaflet-control-geocoder"
 
-function LocationMarker() {
+function LocationMarker({ locateTrigger }) {
     const [position, setPosition] = useState(null)
     const map = useMapEvents({
-    click() {
-        map.locate()
-    },
-    locationfound(e) {
-        setPosition(e.latlng)
-        map.flyTo(e.latlng, map.getZoom())
-    },
+        locationfound(e) {
+            setPosition(e.latlng)
+            map.flyTo(e.latlng, map.getZoom())
+        },
     })
+
+    useEffect(() => {
+        if (!locateTrigger) {
+            return
+        }
+
+        map.locate()
+    }, [locateTrigger, map])
 
     return position === null ? null : (
         <Marker position={position}>
@@ -114,20 +119,19 @@ function magnifyingIcon() {
     );
 }
 
-function pinPointIcon() {
+function PinPointIcon({ currentLocationClick }) {
     return (
-        <div className={styles.pinPointIconContainer}>
+        <button type="button" className={styles.pinPointIconContainer} onClick={currentLocationClick}>
             <div className={styles.pinPointIcon}>
-                <LocationMarker />
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#606060"/>
                 </svg>
             </div>
-        </div>
+        </button>
     );
 }
 
-function SourceCity({ setDataFromSourceCity }) {
+function SourceCity({ setDataFromSourceCity, currentLocationClick }) {
     const [sourceCity, setSourceCity] = useState([]);
 
     return (
@@ -154,7 +158,7 @@ function SourceCity({ setDataFromSourceCity }) {
                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
                 renderInput={(params) => <SearchBar {...params} placeholder="Enter starting point..."/>}
             />
-            {pinPointIcon()}
+            <PinPointIcon onClick={currentLocationClick} />
             {magnifyingIcon()}
         </div>
     )
@@ -193,6 +197,7 @@ function DestinationCity({setDataFromDestinationCity}) {
     )
 }
 
+/*
 function Routing({ sourceCity, destinationCity }) {
     const map = useMap();
     const routingControlRef = useRef(null);
@@ -201,6 +206,7 @@ function Routing({ sourceCity, destinationCity }) {
     useEffect(() => {
         if (sourceCity && destinationCity) {
             routingControlRef.current = L.Routing.control({
+                position: "bottomright",
                 waypoints: [
                     L.latLng(sourceCity.lat, sourceCity.lng),
                     L.latLng(destinationCity.lat, destinationCity.lng)
@@ -224,7 +230,8 @@ function Routing({ sourceCity, destinationCity }) {
     }, [sourceCity, destinationCity])
 
     return null
-}
+} 
+*/
 
 function Search() {
     const map = useMap();
@@ -234,9 +241,22 @@ function Search() {
     })
 }
 
+function SearchBars(setDataFromSourceCity, setDataFromDestinationCity, setLocateTrigger) {
+    return (
+        <div className={styles.searchPosition}>
+            <SourceCity
+                setDataFromSourceCity={setDataFromSourceCity}
+                currentLocationClick={() => setLocateTrigger((current) => current + 1)}
+            />
+            <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
+        </div>
+    );
+}
+
 function Map() {
     const [dataFromSourceCity, setDataFromSourceCity] = useState({})
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState({})
+    const [locateTrigger, setLocateTrigger] = useState(0)
 
     return (
         <div className={styles.map} id="map">
@@ -251,12 +271,11 @@ function Map() {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 /> */}
-                <div className={styles.searchPosition}>
-                    <SourceCity setDataFromSourceCity={setDataFromSourceCity}/>
-                    <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
-                </div>
+                
+                <SearchBars setDataFromSourceCity={setDataFromSourceCity} setDataFromDestinationCity={setDataFromDestinationCity} setLocateTrigger={setLocateTrigger} />
 
-                <Routing sourceCity={dataFromSourceCity} destinationCity={dataFromDestinationCity} />
+                <LocationMarker locateTrigger={locateTrigger} />
+                { /*<Routing sourceCity={dataFromSourceCity} destinationCity={dataFromDestinationCity} />*/ }
                 { /*<Search /> */ }
             </MapContainer>
         </div>
