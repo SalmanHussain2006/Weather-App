@@ -1,8 +1,12 @@
 import { useState, useRef, useEffect} from "react"
 import styles from "./Map.module.css"
 
+
 // Other Imports:
 import {Autocomplete, TextField} from "@mui/material"
+
+// Google Map Imports:
+import { GoogleMap, LoadScript, DirectionsRenderer, DirectionsService} from '@react-google-maps/api'
 
 // Leaflet Imports Below:
 import {MapContainer, TileLayer, useMap, Marker, Popup, useMapEvents} from 'react-leaflet'
@@ -196,7 +200,7 @@ function DestinationCity({setDataFromDestinationCity}) {
     )
 }
 
-/*
+
 function Routing({ sourceCity, destinationCity }) {
     const map = useMap();
     const routingControlRef = useRef(null);
@@ -210,7 +214,11 @@ function Routing({ sourceCity, destinationCity }) {
                     L.latLng(sourceCity.lat, sourceCity.lng),
                     L.latLng(destinationCity.lat, destinationCity.lng)
                 ],
-                router: new L.Routing.GraphHopper('d4c8899f-e393-42f4-80e5-15b50728ad04'
+                router: new L.Routing.GraphHopper('274e4312-b254-427b-952f-0ecf5bbe80c1',{
+                    urlParameters: {
+                        vehicle: 'car'
+                    }
+                }
                     // { serviceUrl: 'https://router.project-osrm.org/route/v1'}
                 ),
                 geocoder: L.Control.Geocoder.photon()
@@ -230,17 +238,8 @@ function Routing({ sourceCity, destinationCity }) {
 
     return null
 } 
-*/
 
-function Search() {
-    const map = useMap();
-
-    useEffect(() => {
-        L.Control.geocoder.addTo(map);
-    })
-}
-
-function SearchBars(setDataFromSourceCity, setDataFromDestinationCity, setLocateTrigger) {
+function SearchBars( {setDataFromSourceCity, setDataFromDestinationCity, setLocateTrigger} ) {
     return (
         <div className={styles.searchPosition}>
             <SourceCity
@@ -253,30 +252,34 @@ function SearchBars(setDataFromSourceCity, setDataFromDestinationCity, setLocate
 }
 
 function Map() {
+    const [directions, setDirections] = useState(null)
     const [dataFromSourceCity, setDataFromSourceCity] = useState({})
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState({})
     const [locateTrigger, setLocateTrigger] = useState(0)
 
     return (
         <div className={styles.map} id="map">
-            <MapContainer center={[51.505, -0.09]} zoom={20} scrollWheelZoom={true} zoomControl={true} style={{ height: "100%", width: "100%"}}>
-                {/* Less detailed version of the map. */}
-                <TileLayer
-                    url="https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://cartodb.com/attributions">CartoDB</a>'
-                />
-                {/* More detailed version of the map. */}
-                {/* <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                /> */}
-                
-                <SearchBars setDataFromSourceCity={setDataFromSourceCity} setDataFromDestinationCity={setDataFromDestinationCity} setLocateTrigger={setLocateTrigger} />
-
-                <LocationMarker locateTrigger={locateTrigger} />
-                { /*<Routing sourceCity={dataFromSourceCity} destinationCity={dataFromDestinationCity} />*/ }
-                { /*<Search /> */ }
-            </MapContainer>
+            <LoadScript googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
+                <GoogleMap
+                    mapContainerStyle={{ width: '100%', height: '100vh' }}
+                    options={{
+                        disableDefaultUI: true,
+                        clickableIcons: false,
+                    }}
+                    center={{ lat: 51.505, lng: -0.09 }}
+                    zoom={10}
+                >
+                    <DirectionsService
+                        options={{
+                            origin: { lat: dataFromSourceCity.lat, lng: dataFromSourceCity.lng },
+                            destination: { lat: dataFromDestinationCity.lat, lng: dataFromDestinationCity.lng},
+                            travelMode: 'DRIVING'
+                        }}
+                        callback={(result) => setDirections(result)}
+                    />
+                    <DirectionsRenderer directions={directions} />
+                </GoogleMap>
+            </LoadScript>
         </div>
     )
 }
