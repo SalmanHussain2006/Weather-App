@@ -151,6 +151,96 @@ function getHumidityDescription(humidity) {
   };
 }
 
+function getIceRisk(tempMin, currentTemp, humidity, rainMm) {
+  const minTemp = parseFloat(tempMin);
+  const nowTemp = parseFloat(currentTemp);
+  const humid = parseFloat(humidity) || 0;
+  const rain = parseFloat(rainMm) || 0;
+
+  let score = 0;
+
+  if (!Number.isNaN(minTemp)) {
+    if (minTemp <= -2) score += 60;
+    else if (minTemp <= 0) score += 45;
+    else if (minTemp <= 2) score += 25;
+    else if (minTemp <= 4) score += 10;
+  }
+
+  if (!Number.isNaN(nowTemp) && nowTemp <= 2) {
+    score += 20;
+  }
+
+  if (rain >= 3) score += 15;
+  else if (rain > 0) score += 8;
+
+  if (humid >= 85) score += 10;
+  else if (humid >= 70) score += 5;
+
+  return Math.min(100, Math.max(0, Math.round(score)));
+}
+
+function getIceRiskLabel(risk) {
+  if (risk < 20) return "VERY LOW";
+  if (risk < 40) return "LOW";
+  if (risk < 65) return "MODERATE";
+  if (risk < 85) return "HIGH";
+  return "VERY HIGH";
+}
+
+function getIceRiskDescription(risk) {
+  if (risk < 20) {
+    return {
+      main: "Minimal chance of icy spots",
+      detail: "Road temperatures are generally above freezing",
+    };
+  }
+  if (risk < 40) {
+    return {
+      main: "Low chance of isolated icy patches",
+      detail: "Watch bridges and shaded roads in early hours",
+    };
+  }
+  if (risk < 65) {
+    return {
+      main: "Moderate risk of slippery sections",
+      detail: "Reduce speed where surfaces remain damp and cold",
+    };
+  }
+  if (risk < 85) {
+    return {
+      main: "High likelihood of icy road segments",
+      detail: "Increase braking distance and avoid abrupt steering",
+    };
+  }
+  return {
+    main: "Very high risk of widespread icy conditions",
+    detail: "Delay non-essential travel until temperatures rise",
+  };
+}
+
+function getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc) {
+  const desc = String(currentDesc || "").toLowerCase();
+  const isNight = String(currentIcon || "").endsWith("n");
+
+  if (drivingRisk >= 80 || iceRisk >= 85) {
+    return "Delay non-essential trips until conditions improve.";
+  }
+
+  if (isNight && (drivingRisk >= 50 || iceRisk >= 40)) {
+    return "If possible, travel after sunrise for better visibility and grip.";
+  }
+
+  if (desc.includes("rain") || desc.includes("snow") || desc.includes("mist")) {
+    return "Leave earlier and allow extra stopping distance in wet conditions.";
+  }
+
+  if (isNight) {
+    return "Current conditions are manageable, but daytime travel offers clearer visibility.";
+  }
+
+  return "Conditions are favorable; standard travel times should be comfortable.";
+}
+
 function getRainfallValue(weather) {
   if (weather?.rainLast24Mm != null) return `${weather.rainLast24Mm} mm`;
   if (weather?.forecastRainNext24Mm != null) return `${weather.forecastRainNext24Mm} mm`;
@@ -248,6 +338,11 @@ export default function FullForecast() {
   console.log("Calculated driving risk:", drivingRisk);
   const drivingRiskDescription = getDrivingRiskDescription(drivingRisk);
   const humidity = weather?.humidity ?? 0;
+  const rainAmountMm = weather?.rainLast24Mm ?? weather?.forecastRainNext24Mm ?? 0;
+  const iceRisk = getIceRisk(weather?.tempMin, weather?.currentTemp, humidity, rainAmountMm);
+  const iceRiskLabel = getIceRiskLabel(iceRisk);
+  const iceRiskDescription = getIceRiskDescription(iceRisk);
+  const timeSuggestion = getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc);
   const humidityDescription = getHumidityDescription(humidity);
 
   function ForecastRow({ day, desc, icon, temps }) {
@@ -455,13 +550,13 @@ export default function FullForecast() {
                 <span style={{ color: topColour[4] }}>ICE RISK</span>
               </div>
               <p className={styles.riskValue} style={{ color: topColour[4] }}>
-                VERY LOW
+                {loading ? "--" : iceRiskLabel}
               </p>
               <p className={styles.riskDesc} style={{ color: topColour[4] }}>
-                Moderate temp. in last 24h
+                {loading ? "Estimating icy-surface risk" : iceRiskDescription.main}
               </p>
               <p className={styles.riskDescSmall} style={{ color: topColour[4] }}>
-                No icy patches on roads.
+                {loading ? "Checking temperature and moisture" : iceRiskDescription.detail}
               </p>
             </div>
 
@@ -515,7 +610,7 @@ export default function FullForecast() {
                 <span>TIME SUGGESTIONS</span>
               </div>
               <p className={styles.tipText}>
-                Aim to travel during daylight hours for better visibility
+                {loading ? "Preparing travel recommendation" : timeSuggestion}
               </p>
             </div>
 
