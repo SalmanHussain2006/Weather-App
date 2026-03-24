@@ -85,6 +85,72 @@ function getHumidityLabel(humidity) {
   return "HIGH";
 }
 
+// Derive driving risk (0 = safe/blue, 100 = dangerous/dark red)
+function getDrivingRisk(windKmh, visibilityKm) {
+  const wind = parseFloat(windKmh) || 0;
+  const vis = parseFloat(visibilityKm) || 10;
+
+  // Wind score: 0 risk at 0 km/h, max risk at 80+ km/h
+  const windScore = Math.min(100, (wind / 80) * 100);
+
+  // Visibility score: 0 risk at 10km+, max risk at 0km
+  const visScore = Math.min(100, ((10 - vis) / 10) * 100);
+
+  // Weighted average (you can tune these weights)
+  return Math.round(windScore * 0.5 + visScore * 0.5);
+}
+
+function getDrivingRiskLabel(risk) {
+  if (risk < 30) return "LOW";
+  if (risk < 60) return "MODERATE";
+  if (risk < 80) return "HIGH";
+  return "VERY HIGH";
+}
+
+function getDrivingRiskDescription(risk) {
+  if (risk < 30) {
+    return {
+      main: "Low likelihood of sudden hazards",
+      detail: "Surface conditions mostly dry or lightly damp",
+    };
+  }
+  if (risk < 60) {
+    return {
+      main: "Some weather-related hazards possible",
+      detail: "Stay alert for reduced visibility and damp roads",
+    };
+  }
+  if (risk < 80) {
+    return {
+      main: "Elevated chance of hazardous driving conditions",
+      detail: "Use extra caution and increase following distance",
+    };
+  }
+  return {
+    main: "High likelihood of significant road hazards",
+    detail: "Delay travel if possible and drive defensively",
+  };
+}
+
+function getHumidityDescription(humidity) {
+  if (humidity < 40) {
+    return {
+      main: "Dry air supports steady tyre grip",
+      detail: "Road surfaces are less likely to feel slick",
+    };
+  }
+  if (humidity < 70) {
+    return {
+      main: "Moderate moisture may affect road feel",
+      detail: "Expect occasional damp patches in shaded areas",
+    };
+  }
+  return {
+    main: "High moisture can reduce surface traction",
+    detail: "Drive smoothly and allow extra braking distance",
+  };
+}
+
 function getRainfallValue(weather) {
   if (weather?.rainLast24Mm != null) return `${weather.rainLast24Mm} mm`;
   if (weather?.forecastRainNext24Mm != null) return `${weather.forecastRainNext24Mm} mm`;
@@ -177,6 +243,12 @@ export default function FullForecast() {
   const weatherType = getWeatherType();
   const topColour = TopCOLORS[weatherType];
   const bottomColour = BottomCOLORS[weatherType];
+
+  const drivingRisk = getDrivingRisk(weather?.windKmh, weather?.visibilityKm);
+  console.log("Calculated driving risk:", drivingRisk);
+  const drivingRiskDescription = getDrivingRiskDescription(drivingRisk);
+  const humidity = weather?.humidity ?? 0;
+  const humidityDescription = getHumidityDescription(humidity);
 
   function ForecastRow({ day, desc, icon, temps }) {
     return (
@@ -406,14 +478,14 @@ export default function FullForecast() {
                 <span style={{ color: topColour[4] }}>DRIVING RISK</span>
               </div>
               <p className={styles.riskValue} style={{ color: topColour[4] }}>
-                LOW
+                {loading ? "--" : getDrivingRiskLabel(drivingRisk)}
               </p>
-              <GradientBar ellipse={ellipse} id="top-gradient" />
+              <GradientBar ellipse={ellipse} id="driving-gradient" value={drivingRisk} />
               <p className={styles.riskDesc} style={{ color: topColour[4] }}>
-                Low likelihood of sudden hazards
+                {loading ? "Checking road hazard trend" : drivingRiskDescription.main}
               </p>
               <p className={styles.riskDescSmall} style={{ color: topColour[4] }}>
-                Surface conditions mostly dry or lightly damp
+                {loading ? "Assessing wind and visibility" : drivingRiskDescription.detail}
               </p>
             </div>
           </div>
@@ -472,16 +544,22 @@ export default function FullForecast() {
                 {loading ? "LOW" : humidityLabel}
               </p>
 
-              <GradientBar ellipse={ellipse} id="bottom-gradient-2" />
+              <GradientBar ellipse={ellipse} id="humidity-gradient" value={humidity} />
 
               <p className={styles.cardDesc}>
-                Tyre grip remains stable in dry conditions
+                {loading ? "Analyzing moisture impact" : humidityDescription.main}
               </p>
 
               <p className={styles.cardDescSmall}>
-                {humidityPercent
-                  ? `Current humidity: ${humidityPercent}`
-                  : "Clearer visibility during driving"}
+                {loading
+                  ? "Reading humidity levels"
+                  : humidityPercent
+                  ? <>
+                      Current humidity: {humidityPercent}.
+                      <br />
+                      {humidityDescription.detail}
+                    </>
+                  : humidityDescription.detail}
               </p>
             </div>
           </div>
@@ -508,9 +586,13 @@ export default function FullForecast() {
 }
 
 
-function GradientBar({ ellipse, id }) {
+function GradientBar({ ellipse, id, value = 0 }) {
+  // Clamp value between 0 and 100, then convert to a left % position
+  const clampedValue = Math.min(100, Math.max(0, value));
+  const leftPercent = `calc(${clampedValue}% - 8px)`; // offset by half the ellipse width
+
   return (
-    <div className={styles.gradientBar}>
+    <div className={styles.gradientBar} style={{ position: "relative" }}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="100%"
@@ -538,7 +620,13 @@ function GradientBar({ ellipse, id }) {
         </defs>
       </svg>
 
-      <img src={ellipse} alt="" className={styles.ellipse} />
+      <img
+        src={ellipse}
+        alt=""
+        className={styles.ellipse}
+        style={{ position: 'absolute', left: leftPercent, top: '50%', transform: 'translateY(-50%)' }}
+      />
     </div>
   );
 }
+
