@@ -254,11 +254,42 @@ function getDateLabel() {
     day: "numeric",
   }).format(now);
 }
+function getGoogleStaticMapUrl(coords) {
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+
+  if (!coords || !apiKey) return "";
+
+  const { lat, lng } = coords;
+
+  return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
+}
 
 export default function FullForecast() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [userCoords, setUserCoords] = useState(null);
+
+  useEffect(() => {
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserCoords({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      (error) => {
+        console.log("Geolocation unavailable:", error);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 300000,
+      }
+    );
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -368,7 +399,14 @@ export default function FullForecast() {
     <div className={styles.wrapper}>
       <BlurredSection backgroundColour={topColour} />
 
-      <div className={styles.map}></div>
+      <div
+        className={styles.map}
+        style={{
+          backgroundImage: userCoords
+            ? `url(${getGoogleStaticMapUrl(userCoords)})`
+            : `url(../../assets/images/Map.png)`,
+        }}
+      ></div>
 
       <div
         style={{
