@@ -13,13 +13,12 @@ import {MapContainer, TileLayer, useMap, Marker, Popup, useMapEvents} from 'reac
 import L from "leaflet"
 
 // Leaflet Routing Machine Imports:
-import "leaflet-routing-machine"
-import "leaflet-routing-machine/dist/leaflet-routing-machine.css"
-import "lrm-graphhopper"
+// import "leaflet-routing-machine"
+// import "leaflet-routing-machine/dist/leaflet-routing-machine.css"
 
 
 // Geocoding Imports Below:
-import "leaflet-control-geocoder/dist/Control.Geocoder.css"
+// import "leaflet-control-geocoder/dist/Control.Geocoder.css"
 // import "leaflet-control-geocoder/dist/Control.Geocoder.js"
 import * as LCG from "leaflet-control-geocoder"
 
@@ -73,7 +72,7 @@ async function FetchCity(value) {
         }
     }).filter(f => f !== undefined)
 
-    // console.log(cities)   
+    console.log(cities) // first 5 top results from api
 
     return cities
 }
@@ -163,7 +162,7 @@ function SourceCity({ setDataFromSourceCity, currentLocationClick }) {
                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
                 renderInput={(params) => <SearchBar {...params} placeholder="Enter starting point..."/>}
             />
-            <PinPointIcon onClick={currentLocationClick} />
+            <PinPointIcon currentLocationClick={currentLocationClick} />
             {magnifyingIcon()}
         </div>
     )

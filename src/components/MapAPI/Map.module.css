@@ -59,6 +59,7 @@
 .searchBarContainer .MuiInputBase-input,
 .searchBarContainer input[type="text"],
 .searchBarContainer input {
+    width: 100%;
     border: none !important;
     outline: none !important;
     background: transparent !important;
