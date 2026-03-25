@@ -23,15 +23,15 @@
 }
 
 .sourceSearchBarContainer, .destinationSearchBarContainer {
-    position: relative;
-    width: auto !important;
+    position: absolute;
+    width: 100%;
     height: 48px;
     border-radius: 28px;
     background: #FFFFFF;
     z-index: 1000;
-    margin: 0px 10px;
+    margin: 10px;
     transition: height 0.3s ease;
-    bottom: 0%;
+    bottom: 0;
 
     display: grid;
     grid-template-columns: 48px auto 48px;
@@ -55,18 +55,10 @@
     background: transparent;
 }
 
-/* replaced mui input class with my own stuff hopefully */
-.searchBarContainer .MuiInputBase-input,
-.searchBarContainer input[type="text"],
-.searchBarContainer input {
-    width: 100%;
-    border: none !important;
-    outline: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
+.destinationSearchBarContainer:focus-within {
+    height: 30%;
+    align-items:flex-start;
+    grid-template-rows: 48px auto;
 }
 
 
