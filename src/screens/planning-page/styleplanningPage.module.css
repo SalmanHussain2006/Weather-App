@@ -33,7 +33,7 @@
   right: -20px;
   bottom: -20px;
   height: 320px;
-  background: linear-gradient(to bottom, rgba(111, 148, 167, 0.25), rgba(122, 182, 201, 0.55), rgba(135, 206, 235, 0.75));
+  background: transparent;
   filter: blur(28px);
   z-index: 2;
 }

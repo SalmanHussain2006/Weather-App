@@ -16,6 +16,24 @@ import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS } from "../../constants/theme";
 
+function hexToRgba(hex, alpha) {
+  const safeHex = hex?.replace("#", "") || "000000";
+  const normalized =
+    safeHex.length === 3
+      ? safeHex
+          .split("")
+          .map((char) => char + char)
+          .join("")
+      : safeHex;
+
+  const value = parseInt(normalized, 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 
 function getLocalWeatherIcon(iconCode = "01d") {
   const iconMap = {
@@ -107,16 +125,26 @@ export default function PlanningPage() {
 
   const currentIcon = weather?.currentIcon ?? "01d";
   const currentDesc = weather?.currentDesc ?? "weather";
+  const normalizedDesc = currentDesc.toLowerCase();
 
   const getWeatherType = () => {
-    if (currentDesc.includes("cloud")) return "cloudy";
-    if (currentDesc.includes("rain")) return "rainy";
-    if (currentDesc.includes("snow")) return "snowy";
+    if (normalizedDesc.includes("cloud")) return "cloudy";
+    if (normalizedDesc.includes("rain")) return "rainy";
+    if (normalizedDesc.includes("snow")) return "snowy";
     return "sunny";
   };
 
   const weatherType = getWeatherType();
-  const topColour = TopCOLORS[weatherType];
+  const topColour = TopCOLORS[weatherType] || TopCOLORS.sunny;
+
+  const topOverlayStyle = {
+    background: `linear-gradient(to bottom, ${hexToRgba(topColour[0], 0.95)} 0%, ${hexToRgba(topColour[1], 0.9)} 55%, ${hexToRgba(topColour[2], 0.85)} 100%)`,
+    zIndex: 1,
+  };
+
+  const backgroundGlowStyle = {
+    background: `linear-gradient(to bottom, ${hexToRgba(topColour[0], 0.2)}, ${hexToRgba(topColour[1], 0.45)}, ${hexToRgba(topColour[2], 0.7)})`,
+  };
 
   
 
@@ -127,13 +155,9 @@ export default function PlanningPage() {
 
       <div
         className={styles.topOverlay}
-        style={{
-          background: `${topColour[2]}`,
-          opacity: 0.7,
-          zIndex: 1,
-        }}
+        style={topOverlayStyle}
       >
-        <div className={styles.backgroundGlow}>
+        <div className={styles.backgroundGlow} style={backgroundGlowStyle}>
         </div>
         <div className={styles.indicator}>
             <img src={indicator} alt="indicator" />
