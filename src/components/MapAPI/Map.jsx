@@ -261,33 +261,73 @@ function onPlaceChanged() {
 function Map() {
     const [directions, setDirections] = useState(null)
     const [placeChange, setPlaceChange] = useState("")
-    const [searchResult, setSearchResult] = useState("")
+    const [searchResult1, setSearchResult1] = useState("")
+    const [searchResult2, setSearchResult2] = useState("")
     const placesLibrary = ['places']
 
     const [dataFromSourceCity, setDataFromSourceCity] = useState({})
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState({})
     // const [locateTrigger, setLocateTrigger] = useState(0)
 
-    const onLoad = (autocomplete) => {
-        setSearchResult(autocomplete)
+    useEffect(() => {
+        if (dataFromSourceCity.lat && dataFromSourceCity.lng){
+            console.log(dataFromSourceCity)
+            console.log(dataFromSourceCity.lat)
+            console.log(dataFromSourceCity.lng)
+        }
+    }, [dataFromSourceCity])
+
+    const onLoadForSourceCity = (autocomplete) => {
+        setSearchResult1(autocomplete)
     }
 
-    const onPlaceChanged = () => {
-        if (searchResult !== null){
-            const place = searchResult.getPlace()
+    const onLoadForDestinationCity = (autocomplete) => {
+        setSearchResult2(autocomplete)
+    }
+
+    const onPlaceChangedForSourceCity = () => {
+        if (searchResult1 !== null){
+            const place = searchResult1.getPlace()
             const name = place.name
             const status  = place.business_status
             const formattedAddress = place.formatted_address
-            // setDataFromSourceCity(place.geometry.location)
-            // console.log(dataFromSourceCity.lat)
-            
-            console.log(searchResult)
+            setDataFromSourceCity({ 
+                lat: place.geometry.location.lat(), 
+                lng: place.geometry.location.lng() 
+            })
+            console.log(searchResult1)
             console.log(place)
+            console.log(place.geometry.location.lat())
+            console.log(place.geometry.location.lng())
+
             console.log(`Name: ${name}`)
             console.log(`Business Status: ${status}`)
             console.log(`Formatted Address: ${formattedAddress}`)
         } else {
             alert("Please enter text")
+        }
+    }
+
+    const onPlaceChangedForDestinationCity = () => {
+        if (searchResult2 !== null) {
+            const place = searchResult2.getPlace()
+            const name = place.name
+            const status  = place.business_status
+            const formattedAddress = place.formatted_address
+            setDataFromDestinationCity({ 
+                lat: place.geometry.location.lat(), 
+                lng: place.geometry.location.lng() 
+            })
+            console.log(searchResult2)
+            console.log(place)
+            console.log(place.geometry.location.lat())
+            console.log(place.geometry.location.lng())
+
+            console.log(`Name: ${name}`)
+            console.log(`Business Status: ${status}`)
+            console.log(`Formatted Address: ${formattedAddress}`)
+        } else {
+            alert("Please enter text") 
         }
     }
 
@@ -303,7 +343,7 @@ function Map() {
                     center={{ lat: 51.505, lng: -0.09 }}
                     zoom={10}
                 >
-                    <DirectionsService
+                    {/* <DirectionsService
                         options={{
                             origin: { lat: dataFromSourceCity.lat, lng: dataFromSourceCity.lng },
                             destination: { lat: dataFromDestinationCity.lat, lng: dataFromDestinationCity.lng},
@@ -311,13 +351,21 @@ function Map() {
                         }}
                         callback={(result) => setDirections(result)}
                     />
-                    <DirectionsRenderer directions={directions} />
-                    <Autocomplete onPlaceChanged={onPlaceChanged} onLoad={onLoad} >
+                    <DirectionsRenderer directions={directions} /> */}
+                    <Autocomplete onPlaceChanged={onPlaceChangedForSourceCity} onLoad={onLoadForSourceCity} >
                         <input
                             id="autocomplete-input"
                             type="text"
                             placeholder="Begin Searching For A City..."
                             style={{zIndex: "100", width: "100%", padding: "0.5rem", position: "absolute", bottom: "10rem"}}
+                        />
+                    </Autocomplete>
+                    <Autocomplete onPlaceChanged={onPlaceChangedForDestinationCity} onLoad={onLoadForDestinationCity} >
+                        <input
+                            id="autocomplete-input"
+                            type="text"
+                            placeholder="Begin Searching For A City..."
+                            style={{zIndex: "100", width: "100%", padding: "0.5rem", position: "absolute", bottom: "7.5rem"}}
                         />
                     </Autocomplete>
                 </GoogleMap>
