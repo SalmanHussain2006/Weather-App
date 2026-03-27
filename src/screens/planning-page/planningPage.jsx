@@ -171,12 +171,12 @@ export default function PlanningPage({ isFullScreen, onToggleScreen }) {
   const topColour = TopCOLORS[weatherType] || TopCOLORS.sunny;
 
   const topOverlayStyle = {
-    background: `linear-gradient(to bottom, ${hexToRgba(topColour[0], 0.95)} 0%, ${hexToRgba(topColour[1], 0.9)} 55%, ${hexToRgba(topColour[2], 0.85)} 100%)`,
+    background: hexToRgba(topColour[2], 0.7),
     zIndex: 1,
   };
 
   const backgroundGlowStyle = {
-    background: `linear-gradient(to bottom, ${hexToRgba(topColour[0], 0.2)}, ${hexToRgba(topColour[1], 0.45)}, ${hexToRgba(topColour[2], 0.7)})`,
+    background: "linear-gradient(to bottom, rgba(111, 148, 167, 0.25), rgba(122, 182, 201, 0.55), rgba(135, 206, 235, 0.75))",
   };
 
   
