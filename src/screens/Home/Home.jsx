@@ -1,11 +1,10 @@
-
-import FullForecast from "../full-forecast/Full-Forecast";
 import styles from "./Home.module.css";
+import PlanningPage from "../planning-page/planningPage";
 
 export default function Home() {
   return (
     <div className={styles.homeContainer}>
-      <FullForecast />
+      <PlanningPage />
     </div>
   );
 }
