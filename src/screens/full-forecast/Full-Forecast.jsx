@@ -421,7 +421,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen }) {
             position: "absolute",
             inset: 0,
             background: `${topColour[2]}`,
-            opacity: 0.7,
+            opacity: 0.8,
             zIndex: 1,
           }}
         ></div>

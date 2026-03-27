@@ -171,7 +171,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen }) {
   const topColour = TopCOLORS[weatherType] || TopCOLORS.sunny;
 
   const topOverlayStyle = {
-    background: hexToRgba(topColour[2], 0.7),
+    background: hexToRgba(topColour[2], 0.8),
     zIndex: 1,
   };
 
