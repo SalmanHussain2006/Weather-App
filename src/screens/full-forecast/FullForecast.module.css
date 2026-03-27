@@ -1,0 +1,488 @@
+.wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100vh;
+  --font-scale: 1.15;
+  border-radius: 0;
+  overflow: hidden;
+  font-family: Gabarito, sans-serif;
+}
+
+/* shared background */
+.map {
+  position: absolute;
+  inset: 0;
+  background: url(../../assets/images/Map.png) center / cover no-repeat;
+  z-index: 0;
+}
+
+.blueTint {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 101, 158, 0.61);
+  z-index: 1;
+}
+
+.backgroundGlow {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  height: 320px;
+  background: linear-gradient(to bottom, rgba(111, 148, 167, 0.25), rgba(122, 182, 201, 0.55), rgba(135, 206, 235, 0.75));
+  filter: blur(28px);
+  z-index: 2;
+}
+
+/* scroll area */
+.scrollContent {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollContent::-webkit-scrollbar {
+  display: none;
+}
+
+/* sections flow naturally one after another */
+.topPage,
+.bottomPage {
+  position: relative;
+  min-height: auto;
+  box-sizing: border-box;
+  padding-bottom: clamp(12px, 2.2vh, 24px);
+}
+
+.topPage {
+  padding: clamp(20px, 4vh, 40px) 0 0;
+}
+
+
+/* ===== top weather block ===== */
+.topSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 0.5vh, 6px);
+}
+
+.weatherIcon {
+  width: clamp(90px, 12vw, 130px);
+  height: clamp(90px, 12vw, 130px);
+}
+
+.weatherIcon2 {
+  width: clamp(52px, 9vw, 64px);
+  height: clamp(52px, 9vw, 64px);
+}
+
+.temperature {
+  color: #fff;
+  font-size: calc(clamp(56px, 9vw, 108px) * var(--font-scale));
+  font-weight: 400;
+  margin: 0;
+  line-height: 1;
+}
+.temperature,
+.location,
+.temps {
+text-shadow:
+  -3px  0   0 rgba(0,0,0,0.18),
+   3px  0   0 rgba(0,0,0,0.18),
+   0   -3px 0 rgba(0,0,0,0.18),
+   0    3px 0 rgba(0,0,0,0.18),
+  -3px -3px 0 rgba(0,0,0,0.18),
+   3px -3px 0 rgba(0,0,0,0.18),
+  -3px  3px 0 rgba(0,0,0,0.18),
+   3px  3px 0 rgba(0,0,0,0.18);
+}
+
+.location {
+  color: #fff;
+  font-size: calc(clamp(34px, 5.8vw, 64px) * var(--font-scale));
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.temps {
+  color: #fff;
+  font-size: calc(clamp(16px, 2.8vw, 28px) * var(--font-scale));
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ===== hourly section ===== */
+.hourlySection {
+  margin: clamp(18px, 3.2vw, 34px) clamp(14px, 3.4vw, 34px) 0;
+  padding: clamp(14px, 3.2vw, 28px);
+  border-radius: clamp(14px, 2vw, 24px);
+  background: rgba(16, 64, 132, 0.3);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.hourlyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.today,
+.date {
+  color: #fff;
+  text-shadow: -2px 3px 1px rgba(0, 0, 0, 0.1);
+  font-family: "Century Gothic", sans-serif;
+  font-size: calc(clamp(21px, 3.5vw, 36px) * var(--font-scale));
+  font-weight: 700;
+}
+
+.hourlyCards {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2vw, 12px);
+}
+
+.hourCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: clamp(120px, 18vh, 190px);
+  gap: clamp(4px, 0.8vh, 8px);
+  padding: clamp(8px, 1.4vw, 12px) clamp(4px, 0.8vw, 8px);
+  border-radius: clamp(14px, 2vw, 24px);
+  background: rgba(39, 97, 116, 0.85);
+}
+
+.hourLabel {
+  color: #fff;
+  font-family: "Century Gothic", sans-serif;
+  font-size: calc(clamp(16px, 2.4vw, 26px) * var(--font-scale));
+  font-weight: 400;
+  margin: 0;
+}
+
+.hourTemp {
+  color: #fff;
+  font-family: "Century Gothic", sans-serif;
+  font-size: calc(clamp(22px, 3.4vw, 38px) * var(--font-scale));
+  font-weight: 400;
+  margin: 0;
+}
+
+.Icon1,
+.Icon2,
+.Icon3,
+.Icon4,
+.Icon5 {
+  height: clamp(60px, 7vw, 70px);
+  width: clamp(60px, 7vw, 70px);
+  object-fit: contain;
+}
+
+/* ===== stats row ===== */
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  margin: clamp(18px, 3.2vw, 34px) clamp(14px, 3.4vw, 34px) 0;
+  gap: clamp(8px, 1.8vw, 18px);
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(39, 97, 116, 0.7);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  min-height: clamp(80px, 12vh, 150px);
+  padding: clamp(8px, 1.2vw, 14px);
+  border-radius: clamp(12px, 2vw, 20px);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #d2d2d2;
+  font-size: calc(clamp(10px, 1.4vw, 14px) * var(--font-scale));
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.statIcon {
+  width: clamp(12px, 1.8vw, 20px);
+  height: clamp(12px, 1.8vw, 20px);
+}
+
+.statValue {
+  color: #fff;
+  font-size: calc(clamp(14px, 3vw, 28px) * var(--font-scale));
+  font-weight: 600;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statDesc {
+  color: #fff;
+  font-size: calc(clamp(10px, 2vw, 18px) * var(--font-scale));
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.statDescSmall {
+  color: #fff;
+  font-size: calc(clamp(12px, 2vw, 18px) * var(--font-scale));
+  font-weight: 200;
+  margin: clamp(4px, 0.8vh, 8px) 0 0;
+}
+
+.windIcon {
+  width: 16px;
+  height: 16px;
+  background: url(../../assets/images/image-10.png) center / contain no-repeat;
+}
+
+/* ===== risk row ===== */
+.riskRow {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(12px, 2.4vw, 24px);
+  padding: clamp(14px, 2.8vw, 28px) clamp(14px, 3.4vw, 34px) clamp(10px, 1.4vw, 14px);
+}
+
+.riskItem {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(39, 97, 116, 0.7);
+  min-height: clamp(130px, 18vh, 220px);
+  padding: clamp(10px, 1.8vw, 16px);
+  border-radius: clamp(14px, 2vw, 22px);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.riskLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #acacac;
+  font-size: calc(clamp(13px, 1.8vw, 19px) * var(--font-scale));
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.riskValue {
+  color: #fff;
+  font-size: calc(clamp(24px, 3.4vw, 38px) * var(--font-scale));
+  font-weight: 600;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+.riskDesc {
+  color: #fff;
+  font-size: calc(clamp(16px, 2.3vw, 26px) * var(--font-scale));
+  font-weight: 400;
+  margin: 8px 0 10px;
+}
+
+.riskDescSmall {
+  color: #fff;
+  font-size: calc(clamp(15px, 2.1vw, 23px) * var(--font-scale));
+  font-weight: 400;
+  margin: 6px 0 0;
+}
+
+/* ===== bottom cards ===== */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(12px, 2.4vw, 24px);
+  padding: clamp(14px, 2.8vw, 28px) clamp(14px, 3.4vw, 34px) clamp(10px, 1.4vw, 14px);
+}
+
+.card {
+  border-radius: clamp(14px, 2vw, 24px);
+  min-height: clamp(130px, 18vh, 220px);
+  padding: clamp(10px, 1.8vw, 16px) clamp(10px, 1.8vw, 16px) clamp(8px, 1.2vw, 12px);
+  background: rgba(39, 97, 116, 0.7);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.cardLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: calc(clamp(11px, 1.4vw, 15px) * var(--font-scale));
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cardValue {
+  color: #fff;
+  font-size: calc(clamp(22px, 3vw, 32px) * var(--font-scale));
+  font-weight: 700;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.cardDesc {
+  color: #fff;
+  font-size: calc(clamp(14px, 2.1vw, 22px) * var(--font-scale));
+  font-weight: 400;
+  margin: 6px 0 0;
+}
+
+.cardDescSmall {
+  color: #fff;
+  font-size: calc(clamp(13px, 1.9vw, 20px) * var(--font-scale));
+  font-weight: 300;
+  margin: 6px 0 0;
+  opacity: 0.95;
+}
+
+.tipText {
+  color: #fff;
+  font-size: calc(clamp(14px, 2.1vw, 22px) * var(--font-scale));
+  font-weight: 400;
+  margin: 6px 0 0;
+  line-height: 1.35;
+}
+
+.riskLabel span {
+  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+}
+
+.statLabel span {
+  font-size: calc(clamp(12px, 2vw, 20px) * var(--font-scale));
+}
+
+.cardLabel span {
+  font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
+}
+
+/* ===== reusable gradient bar ===== */
+.gradientBar {
+  position: relative;
+  margin: clamp(6px, 1vh, 10px) 0 0;
+}
+
+.ellipse {
+  position: absolute;
+  top: 50%;
+  left: 11%;
+  transform: translate(-50%, -50%);
+  width: clamp(12px, 1.8vw, 18px);
+  height: clamp(8px, 1.2vw, 13px);
+}
+
+/* ===== weekly list ===== */
+.weeklyList {
+  padding: clamp(16px, 3vw, 30px) clamp(12px, 2.8vw, 24px) clamp(80px, 16vh, 150px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vw, 18px);
+}
+
+.row {
+  min-height: clamp(52px, 7vh, 76px);
+  border-radius: clamp(14px, 2vw, 20px);
+  padding: 0 clamp(12px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: clamp(62px, 9vw, 96px) 4fr auto 1fr;
+  align-items: center;
+  background: rgba(39, 97, 116, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.rowDay {
+  color: #fff;
+  font-size: calc(clamp(18px, 3vw, 30px) * var(--font-scale));
+  font-weight: 500;
+}
+
+.rowDesc {
+  color: #fff;
+  font-size: calc(clamp(18px, 3vw, 30px) * var(--font-scale));
+  font-weight: 400;
+  text-align: center;
+}
+
+.rowRight {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 12px);
+}
+
+.rowTemps {
+  color: #fff;
+  font-size: calc(clamp(18px, 3vw, 30px) * var(--font-scale));
+  font-weight: 500;
+  min-width: clamp(50px, 7vw, 70px);
+  text-align: right;
+}
+
+.weatherRowIcon {
+  width: clamp(24px, 3.8vw, 36px);
+  height: clamp(24px, 3.8vw, 36px);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.iconCloudSun {
+  background-image: url(../../assets/images/sunny-cloudy.png);
+}
+
+.iconSun {
+  background-image: url(../../assets/images/day-sunny.png);
+}
+
+.iconStorm {
+  background-image: url(../../assets/images/WeatherIcon-1.png);
+}
+
+.iconCloud {
+  background-image: url(../../assets/images/day-cloudy.png);
+}
+
+.iconRain {
+  background-image: url(../../assets/images/WeatherIcon.png);
+}
+
+/* bottom indicator stays fixed to the phone */
+.indicator {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+}
+
+.indicator img {
+  display: block;
+}
+
+.svg_icon {
+  width: clamp(20px, 3.8vw, 24px);
+  height: clamp(20px, 3.8vw, 24px);
+}
