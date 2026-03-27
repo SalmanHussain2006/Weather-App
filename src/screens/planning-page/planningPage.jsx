@@ -11,6 +11,7 @@ import lightningRainIcon from "../../assets/images/lightning-rain.png";
 import nightIcon from "../../assets/images/night.png";
 import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
+import mapImage from "../../assets/images/Map.png";
 
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
@@ -73,12 +74,44 @@ function getTopWeatherIcon(iconCode = "01d") {
   return getLocalWeatherIcon(iconCode);
 }
 
+function getGoogleStaticMapUrl(coords) {
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+
+  if (!coords || !apiKey) return "";
+
+  const { lat, lng } = coords;
+
+  return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
+}
+
 
 
 export default function PlanningPage() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [userCoords, setUserCoords] = useState(null);
+
+  useEffect(() => {
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserCoords({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      (error) => {
+        console.log("Geolocation unavailable:", error);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 300000,
+      }
+    );
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -151,7 +184,14 @@ export default function PlanningPage() {
   return (
     <div className={styles.wrapper}>
 
-      <div className={styles.map}></div>
+      <div
+        className={styles.map}
+        style={{
+          backgroundImage: userCoords
+            ? `url(${getGoogleStaticMapUrl(userCoords)})`
+            : `url(${mapImage})`,
+        }}
+      ></div>
 
       <div
         className={styles.topOverlay}
