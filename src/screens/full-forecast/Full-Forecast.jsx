@@ -16,6 +16,7 @@ import lightningRainIcon from "../../assets/images/lightning-rain.png";
 import nightIcon from "../../assets/images/night.png";
 import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
+import mapImage from "../../assets/images/Map.png";
 
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import { useEffect, useState } from "react";
@@ -397,16 +398,17 @@ export default function FullForecast() {
 
   return (
     <div className={styles.wrapper}>
-      <BlurredSection backgroundColour={topColour} />
-
+      
       <div
         className={styles.map}
         style={{
           backgroundImage: userCoords
             ? `url(${getGoogleStaticMapUrl(userCoords)})`
-            : `url(../../assets/images/Map.png)`,
+            : `url(${mapImage})`,
         }}
       ></div>
+
+      <BlurredSection backgroundColour={topColour} />
 
       <div
         style={{
