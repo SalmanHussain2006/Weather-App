@@ -157,56 +157,56 @@ export default function PlanningPage() {
         className={styles.topOverlay}
         style={topOverlayStyle}
       >
-        <div className={styles.backgroundGlow} style={backgroundGlowStyle}>
+        <div className="content">
+          <div className={styles.backgroundGlow} style={backgroundGlowStyle}>
+          </div>
+          <div className={styles.scrollContent}>
+            <section className={styles.topPage} style={{ color: topColour[3] }}>
+              <div className={styles.topSection}>
+                <img
+                  className={styles.weatherIcon}
+                  src={getTopWeatherIcon(currentIcon)}
+                  alt={currentDesc}
+                />
+
+                <p className={styles.temperature} style={{ color: topColour[3] }}>
+                  {loading ? "--°" : currentTemp}
+                </p>
+
+                <p className={styles.location} style={{ color: topColour[3] }}>
+                  {loading ? "Loading..." : locationName}
+                </p>
+
+                <p className={styles.temps} style={{ color: topColour[3] }}>
+                  {loading ? "Max: --° Min: --°" : minMaxText}
+                </p>
+              </div>
+            </section>
+          </div>
+
+          {error && (
+            <div
+              style={{
+                position: "absolute",
+                top: 12,
+                left: 12,
+                right: 12,
+                zIndex: 20,
+                padding: "10px 12px",
+                borderRadius: "12px",
+                background: "rgba(180, 30, 30, 0.85)",
+                color: "#fff",
+                fontSize: "14px",
+              }}
+            >
+              {error}
+            </div>
+          )}
         </div>
         <div className={styles.indicator}>
             <img src={indicator} alt="indicator" />
         </div>
       </div>
-
-      <div className={styles.scrollContent}>
-        <section className={styles.topPage} style={{ color: topColour[3] }}>
-          <div className={styles.topSection}>
-            <img
-              className={styles.weatherIcon}
-              src={getTopWeatherIcon(currentIcon)}
-              alt={currentDesc}
-            />
-
-            <p className={styles.temperature} style={{ color: topColour[3] }}>
-              {loading ? "--°" : currentTemp}
-            </p>
-
-            <p className={styles.location} style={{ color: topColour[3] }}>
-              {loading ? "Loading..." : locationName}
-            </p>
-
-            <p className={styles.temps} style={{ color: topColour[3] }}>
-              {loading ? "Max: --° Min: --°" : minMaxText}
-            </p>
-          </div>
-        </section>
-      </div>
-
-      {error && (
-        <div
-          style={{
-            position: "absolute",
-            top: 12,
-            left: 12,
-            right: 12,
-            zIndex: 20,
-            padding: "10px 12px",
-            borderRadius: "12px",
-            background: "rgba(180, 30, 30, 0.85)",
-            color: "#fff",
-            fontSize: "14px",
-          }}
-        >
-          {error}
-        </div>
-      )}
-
       
     </div>
   );
