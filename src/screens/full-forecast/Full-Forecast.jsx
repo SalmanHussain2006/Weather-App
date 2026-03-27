@@ -2,7 +2,6 @@ import styles from "./FullForecast.module.css";
 import snow from "../../assets/icons/snow.svg";
 import eye from "../../assets/icons/eye-open.svg";
 import raindrop from "../../assets/icons/icon.svg";
-import indicator from "../../assets/icons/indicator.svg";
 import windy from "../../assets/icons/windy.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
@@ -19,6 +18,7 @@ import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
 
 import BlurredSection from "../../components/blurredSection/BlurredSection";
+import Indicator from "../../components/indicator/Indicator";
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
@@ -265,7 +265,7 @@ function getGoogleStaticMapUrl(coords) {
   return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
 }
 
-export default function FullForecast() {
+export default function FullForecast({ isFullScreen, onToggleScreen }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -398,7 +398,7 @@ export default function FullForecast() {
 
   return (
     <div className={styles.wrapper}>
-      
+      {/* Google Map Background - Replace with actual map if API key is available */}
       <div
         className={styles.map}
         style={{
@@ -408,9 +408,10 @@ export default function FullForecast() {
         }}
       ></div>
 
-      <div className={styles.indicator}>
-        <img src={indicator} alt="indicator" />
-      </div>
+      <Indicator
+        isFullScreen={isFullScreen}
+        onToggleScreen={onToggleScreen}
+      />
 
       <div className={styles.content}>
         <BlurredSection backgroundColour={topColour} />

@@ -1,6 +1,6 @@
 import styles from "./styleplanningPage.module.css";
 import snow from "../../assets/icons/snow.svg";
-import indicator from "../../assets/icons/indicator.svg";
+import Indicator from "../../components/indicator/Indicator";
 
 
 import daySunnyIcon from "../../assets/images/day-sunny.png";
@@ -86,7 +86,7 @@ function getGoogleStaticMapUrl(coords) {
 
 
 
-export default function PlanningPage() {
+export default function PlanningPage({ isFullScreen, onToggleScreen }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -183,7 +183,7 @@ export default function PlanningPage() {
 
   return (
     <div className={styles.wrapper}>
-
+      {/* Google Map Background - Replace with actual map if API key is available */}
       <div
         className={styles.map}
         style={{
@@ -243,9 +243,10 @@ export default function PlanningPage() {
             </div>
           )}
         </div>
-        <div className={styles.indicator}>
-            <img src={indicator} alt="indicator" />
-        </div>
+        <Indicator
+          isFullScreen={isFullScreen}
+          onToggleScreen={onToggleScreen}
+        />
       </div>
       
     </div>
