@@ -6,11 +6,11 @@ import styles from "./Map.module.css"
 // import {Autocomplete, TextField} from "@mui/material"
 
 // Google Map Imports:
-import { GoogleMap, LoadScript, Autocomplete} from '@react-google-maps/api'
+// import { GoogleMap, LoadScript, Autocomplete} from '@react-google-maps/api' 
 
 // Leaflet Imports Below:
-import {MapContainer, TileLayer, useMap, Marker, Popup, useMapEvents} from 'react-leaflet'
-import L from "leaflet"
+// import {MapContainer, TileLayer, useMap, Marker, Popup, useMapEvents} from 'react-leaflet'
+// import L from "leaflet"
 
 // Leaflet Routing Machine Imports:
 // import "leaflet-routing-machine"
@@ -20,8 +20,9 @@ import L from "leaflet"
 // Geocoding Imports Below:
 // import "leaflet-control-geocoder/dist/Control.Geocoder.css"
 // import "leaflet-control-geocoder/dist/Control.Geocoder.js"
-import * as LCG from "leaflet-control-geocoder"
-import { useMapsLibrary } from "@vis.gl/react-google-maps"
+// import * as LCG from "leaflet-control-geocoder"
+import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
+import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 
 const placesLibrary = ['places']
 
@@ -260,6 +261,7 @@ function Routing ({origin, destination}) {
 
     useEffect(() => {
         if (routesLibrary && map && origin && destination){
+            console.log("We have reached the Routing function!");
             const { Route } = routesLibrary;
             async function calculateRoute() {
                 const { routes } = await Route.computeRoutes({
@@ -286,114 +288,85 @@ function Routing ({origin, destination}) {
     return null
 }
 
+function PlacesSearch({onSourceChange, onDestinationChange}) {
+    const placesLibrary = useMapsLibrary('places');
+    const sourceRef = useRef(null);
+    const destinationRef = useRef(null);
+
+    useEffect(() => {
+        if (!placesLibrary) {return}
+
+        const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
+        sourceAuto.addListener('place_changed', () => {
+            const place = sourceAuto.getPlace();
+            console.log(place);
+            onSourceChange({
+                lat: place.geometry.location.lat(),
+                lng: place.geometry.location.lng()
+            })
+        })
+
+        const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
+        destinationAuto.addListener('place_changed', () => {
+            const place = destinationAuto.getPlace();
+            console.log(place);
+            onDestinationChange({
+                lat: place.geometry.location.lat(),
+                lng: place.geometry.location.lng()
+            })
+        })
+    }, [placesLibrary])
+
+    return (
+        <div style={{ position: 'absolute', bottom: '10rem', zIndex: '100', width: '100%' }}>
+            <input
+                ref={sourceRef}
+                id="source-city-input"
+                type="text"
+                placeholder="Source city..."
+                style={{ width: '100%', padding: '0.5rem' }}
+            />
+            <input 
+                ref={destinationRef}
+                id="destination-city-input"
+                type="text"
+                placeholder="Destination city..."
+                style={{ width: '100%', padding: '0.5rem' }}
+            />
+        </div>
+    )
+}
+
 function Map() {
-    const [searchResult1, setSearchResult1] = useState("")
-    const [searchResult2, setSearchResult2] = useState("")
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
     // const [locateTrigger, setLocateTrigger] = useState(0)
 
-    const onLoadForSourceCity = (autocomplete) => {
-        if (autocomplete !== undefined && autocomplete !== null){
-            setSearchResult1(autocomplete);    
-        }
-        return;
-    }
-
-    const onLoadForDestinationCity = (autocomplete) => {
-        if (autocomplete !== undefined && autocomplete !== null){
-            setSearchResult2(autocomplete);       
-        }
-        return;
-
-    }
-
-    const onPlaceChangedForSourceCity = () => {
-        if (searchResult1 !== undefined && searchResult1 !== null){
-            // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
-            // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
-            const place = searchResult1.getPlace()
-            const name = place.name
-            const status  = place.business_status
-            const formattedAddress = place.formatted_address
-            setDataFromSourceCity({
-                lat: place.geometry.location.lat(), 
-                lng: place.geometry.location.lng() 
-            })
-            console.log(searchResult1)
-            console.log(place)
-            console.log(place.geometry.location.lat())
-            console.log(place.geometry.location.lng())
-
-            console.log(`Name: ${name}`)
-            console.log(`Business Status: ${status}`)
-            console.log(`Formatted Address: ${formattedAddress}`)
-        } else {
-            alert("Please enter text")
-        }
-    }
-
-    const onPlaceChangedForDestinationCity = () => {
-        if (searchResult2 !== undefined && searchResult2 !== null) {
-            // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
-            // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
-            const place = searchResult2.getPlace()
-            const name = place.name
-            const status  = place.business_status
-            const formattedAddress = place.formatted_address
-            setDataFromDestinationCity({ 
-                lat: place.geometry.location.lat(), 
-                lng: place.geometry.location.lng() 
-            })
-            console.log(searchResult2)
-            console.log(place)
-            console.log(place.geometry.location.lat())
-            console.log(place.geometry.location.lng())
-
-            console.log(`Name: ${name}`)
-            console.log(`Business Status: ${status}`)
-            console.log(`Formatted Address: ${formattedAddress}`)
-        } else {
-            alert("Please enter text") 
-        }
-    }
+    // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
+    // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
 
     return (
         <div className={styles.map} id="map">
-            <LoadScript googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY} libraries={placesLibrary}>
+            <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
                 <GoogleMap
-                    mapContainerStyle={{ width: '100%', height: '100vh', position: "relative"}}
-                    options={{
-                        disableDefaultUI: true,
-                        clickableIcons: false,
-                    }}
-                    center={{ lat: 51.505, lng: -0.09 }}
-                    zoom={10}
-                >   
-                    <Autocomplete onPlaceChanged={onPlaceChangedForSourceCity} onLoad={onLoadForSourceCity} >
-                        <input
-                            id="source-city-input"
-                            type="text"
-                            placeholder="Begin Searching For A City..."
-                            style={{zIndex: "100", width: "100%", padding: "0.5rem", position: "absolute", bottom: "10rem"}}
-                        />
-                    </Autocomplete>
-                    <Autocomplete onPlaceChanged={onPlaceChangedForDestinationCity} onLoad={onLoadForDestinationCity} >
-                        <input
-                            id="destination-city-input"
-                            type="text"
-                            placeholder="Begin Searching For A City..."
-                            style={{zIndex: "100", width: "100%", padding: "0.5rem", position: "absolute", bottom: "7.5rem"}}
-                        />
-                    </Autocomplete>
-                    {dataFromSourceCity && dataFromSourceCity && dataFromDestinationCity && dataFromDestinationCity && (
-                        <Routing 
+                    style={{ width: '100%', height: '100vh' }}
+                    defaultCenter={{ lat: 51.505, lng: -0.09 }}
+                    defaultZoom={10}
+                    disableDefaultUI={true}
+                    clickableIcons={false}
+                >
+                    {dataFromSourceCity && dataFromDestinationCity && (
+                        <Routing
                             origin={dataFromSourceCity}
                             destination={dataFromDestinationCity}
                         />
                     )}
                 </GoogleMap>
-            </LoadScript>
+                <PlacesSearch
+                    onSourceChange={setDataFromSourceCity}
+                    onDestinationChange={setDataFromDestinationCity}
+                />
+            </APIProvider>
         </div>
     )
 }
