@@ -17,21 +17,23 @@
     bottom: 0;
     left: 0;
     width: 100%;
+    margin: 10px 0px;
+    height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
 .sourceSearchBarContainer, .destinationSearchBarContainer {
-    position: absolute;
-    width: 100%;
+    position: relative;
+    width: auto;
     height: 48px;
     border-radius: 28px;
     background: #FFFFFF;
     z-index: 1000;
-    margin: 10px;
+    margin: 0px 10px;
     transition: height 0.3s ease;
-    bottom: 0;
+    bottom: 0%;
 
     display: grid;
     grid-template-columns: 48px auto 48px;
@@ -44,6 +46,13 @@
     grid-template-columns: 48px auto 48px 48px;
 }
 
+.sourceSearchBarContainer:focus-within, .destinationSearchBarContainer:focus-within {
+    height: 15rem;
+    align-items:flex-start;
+    grid-template-rows: 48px auto;
+}
+
+
 .searchInput {
     width: 100%;
     height: 100%;
@@ -54,13 +63,6 @@
     border-radius: 20px;
     background: transparent;
 }
-
-.destinationSearchBarContainer:focus-within {
-    height: 30%;
-    align-items:flex-start;
-    grid-template-rows: 48px auto;
-}
-
 
 .map {
     position: absolute;
@@ -79,9 +81,13 @@
     align-items: center;
 }
 
-.pinPointIconContainer {
+.magnifyingIconContainer, .pinPointIconContainer {
     border: none;
     padding: 0;
     background: transparent;
     cursor: pointer;
+}
+
+:global(.pac-container) {
+    box-shadow: none !important;
 }
