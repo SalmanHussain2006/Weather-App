@@ -63,7 +63,7 @@
 .settingsButtonAnchor {
   position: absolute;
   top: clamp(12px, 2.2vh, 22px);
-  right: clamp(12px, 3.2vw, 24px);
+  left: clamp(12px, 3.2vw, 24px);
   z-index: 8;
 }
 
