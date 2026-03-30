@@ -50,6 +50,13 @@ const DEFAULT_NOTIFICATION_SETTINGS = {
 const DEFAULT_DISTANCE_UNIT = "Mile";
 const DEFAULT_PREVENT_AUTO_LOCK = true;
 
+const DEFAULT_OVERLAY_SETTINGS = {
+  rainIntensity: true,
+  snowAccumulation: true,
+  windSpeed: true,
+  windDirection: true,
+};
+
 export default function SettingsPanel() {
   const [currentPage, setCurrentPage] = useState("settings");
 
@@ -78,6 +85,11 @@ export default function SettingsPanel() {
     return saved ? JSON.parse(saved) : DEFAULT_PREVENT_AUTO_LOCK;
   });
 
+  const [overlaySettings, setOverlaySettings] = useState(() => {
+    const saved = localStorage.getItem("overlaySettings");
+    return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
+  });
+
   useEffect(() => {
     localStorage.setItem("selectedVehicle", JSON.stringify(selectedVehicle));
   }, [selectedVehicle]);
@@ -104,6 +116,13 @@ export default function SettingsPanel() {
     );
   }, [preventAutoLock]);
 
+  useEffect(() => {
+    localStorage.setItem(
+      "overlaySettings",
+      JSON.stringify(overlaySettings)
+    );
+  }, [overlaySettings]);
+
   const items = [
     {
       label: "Driving Mode",
@@ -111,7 +130,12 @@ export default function SettingsPanel() {
       color: "#22b8eb",
       subtitle: `Selected: ${selectedVehicle}`,
     },
-    { label: "Preferences", icon: tickIcon, className: "preferences", color: "#0aa33a" },
+    {
+      label: "Preferences",
+      icon: tickIcon,
+      className: "preferences",
+      color: "#0aa33a",
+    },
     { label: "Notifications", icon: notificationIcon, color: "#be63e8" },
     { label: "General", icon: settingsIcon, color: "#1bc9dc" },
     { label: "Help & FAQ", icon: questionIcon, color: "#4c74ea" },
@@ -156,7 +180,8 @@ export default function SettingsPanel() {
         setDistanceUnit={setDistanceUnit}
         preventAutoLock={preventAutoLock}
         setPreventAutoLock={setPreventAutoLock}
-        onOpenWidgets={() => setCurrentPage("widgets")}
+        overlaySettings={overlaySettings}
+        setOverlaySettings={setOverlaySettings}
       />
     );
   }

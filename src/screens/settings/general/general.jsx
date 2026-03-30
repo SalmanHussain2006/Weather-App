@@ -1,22 +1,50 @@
+import { useState } from "react";
 import "./general.css";
+import Overlays from "./overlays/overlays";
 
 export default function General({
   onBack,
-  onOpenWidgets,
+  onClose,
   distanceUnit,
   setDistanceUnit,
   preventAutoLock,
   setPreventAutoLock,
+  overlaySettings,
+  setOverlaySettings,
 }) {
+  const [showOverlaysPage, setShowOverlaysPage] = useState(false);
+
+  if (showOverlaysPage) {
+    return (
+      <Overlays
+        onBack={() => setShowOverlaysPage(false)}
+        overlaySettings={overlaySettings}
+        setOverlaySettings={setOverlaySettings}
+      />
+    );
+  }
+
   return (
     <div className="general-wrapper">
       <div className="general-panel">
         <div className="general-header">
-          <button className="general-icon-button" onClick={onBack} type="button">
+          <button
+            className="general-icon-button"
+            onClick={onBack}
+            type="button"
+            aria-label="Go back"
+          >
             ←
           </button>
+
           <h1 className="general-title">General</h1>
-          <button className="general-icon-button" type="button">
+
+          <button
+            className="general-icon-button"
+            onClick={onClose || onBack}
+            type="button"
+            aria-label="Close settings"
+          >
             ×
           </button>
         </div>
@@ -55,6 +83,8 @@ export default function General({
               type="button"
               className={`general-toggle ${preventAutoLock ? "on" : "off"}`}
               onClick={() => setPreventAutoLock((prev) => !prev)}
+              aria-pressed={preventAutoLock}
+              aria-label="Toggle prevent auto-lock"
             >
               <span className="general-toggle-knob" />
             </button>
@@ -63,10 +93,10 @@ export default function General({
           <button
             type="button"
             className="general-row general-button-row"
-            onClick={onOpenWidgets}
+            onClick={() => setShowOverlaysPage(true)}
           >
             <div className="general-text">
-              <div className="general-row-title">Widgets</div>
+              <div className="general-row-title">Overlays</div>
             </div>
           </button>
         </div>
