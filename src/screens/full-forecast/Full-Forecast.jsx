@@ -16,6 +16,7 @@ import nightIcon from "../../assets/images/night.png";
 import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
+import SettingsButton from "../../components/settingsButton/SettingsButton";
 
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import Indicator from "../../components/indicator/Indicator";
@@ -449,6 +450,8 @@ export default function FullForecast({ isFullScreen, onToggleScreen }) {
 
         <div className={styles.scrollContent}>
           <section className={styles.topPage} style={{ color: topColour[3] }}>
+            <SettingsButton className={styles.settingsButtonAnchor} />
+
             <div className={styles.topSection}>
               <img
                 className={styles.weatherIcon}

@@ -12,6 +12,7 @@ import nightIcon from "../../assets/images/night.png";
 import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
+import SettingsButton from "../../components/settingsButton/SettingsButton";
 
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
@@ -202,6 +203,8 @@ export default function PlanningPage({ isFullScreen, onToggleScreen }) {
           </div>
           <div className={styles.scrollContent}>
             <section className={styles.topPage} style={{ color: topColour[3] }}>
+              <SettingsButton className={styles.settingsButtonAnchor} />
+
               <div className={styles.topSection}>
                 <img
                   className={styles.weatherIcon}
