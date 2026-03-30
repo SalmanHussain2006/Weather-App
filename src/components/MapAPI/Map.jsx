@@ -1,225 +1,10 @@
 import { useState, useRef, useEffect} from "react"
 import styles from "./Map.module.css"
 
-
-// Other Imports:
-// import {Autocomplete, TextField} from "@mui/material"
-
-// Google Map Imports:
-// import { GoogleMap, LoadScript, Autocomplete} from '@react-google-maps/api' 
-
-// Leaflet Imports Below:
-// import {MapContainer, TileLayer, useMap, Marker, Popup, useMapEvents} from 'react-leaflet'
-// import L from "leaflet"
-
-// Leaflet Routing Machine Imports:
-// import "leaflet-routing-machine"
-// import "leaflet-routing-machine/dist/leaflet-routing-machine.css"
-
-
-// Geocoding Imports Below:
-// import "leaflet-control-geocoder/dist/Control.Geocoder.css"
-// import "leaflet-control-geocoder/dist/Control.Geocoder.js"
-// import * as LCG from "leaflet-control-geocoder"
 import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 
 const placesLibrary = ['places']
-
-// function LocationMarker({ locateTrigger }) {
-//     const [position, setPosition] = useState(null)
-//     const map = useMapEvents({
-//         locationfound(e) {
-//             setPosition(e.latlng)
-//             map.flyTo(e.latlng, map.getZoom())
-//         },
-//     })
-
-//     useEffect(() => {
-//         if (!locateTrigger) {
-//             return
-//         }
-
-//         map.locate()
-//     }, [locateTrigger, map])
-
-//     return position === null ? null : (
-//         <Marker position={position}>
-//             <Popup>You are here!</Popup>
-//         </Marker>
-//     )
-// }
-
-// async function FetchCity(value) {
-//     if (value === ""){
-//         return
-//     }
-
-//     const response = await fetch(`https://photon.komoot.io/api/?q=${value}&limit=5`);
-    
-//     if (response.status === 400) {
-//         console.log("Bad request from the server (Only for developers): https://photon.komoot.io/api/?q=&limit=5");
-//         return;
-//     }
-    
-//     const data = await response.json();
-//     const cities = data.features.map(f => {
-//         if (f.properties.osm_id && f.properties.name && f.properties.type && f.properties.country) {
-//             return {
-//                 osm_id: f.properties.osm_id,
-//                 lat: f.geometry.coordinates[0],
-//                 lng: f.geometry.coordinates[1],
-//                 city: f.properties.name,
-//                 type: f.properties.type,
-//                 country: f.properties.country
-//             }
-//         }
-//     }).filter(f => f !== undefined)
-
-//     console.log(cities) // first 5 top results from api
-
-//     return cities
-// }
-
-// function FetchCityCoordinates(value) {
-//     console.log(value)
-
-//     const cityCoordinates = {
-//         lat : value.lat,
-//         lng : value.lng
-//     }
-//     console.log(cityCoordinates);
-
-//     return cityCoordinates
-// }
-
-// function SearchBar({ inputProps, InputProps, placeholder, ...params }) {
-//   return (
-//     <div className={styles.searchBarContainer} ref={InputProps?.ref}>
-//         <div className={styles.searchBar}>
-//             <input className={styles.searchInput} {...inputProps} {...params} placeholder={placeholder} />
-//         </div>
-//     </div>
-//   );
-// }
-
-
-// function SourceCity({ setDataFromSourceCity, currentLocationClick }) {
-//     const [sourceCity, setSourceCity] = useState([]);
-
-//     return (
-//         <div className={styles.searchBarContainer} id="source-city-container">
-//             {threeLineIcon()}
-//             <Autocomplete
-//                 id="source-city"
-//                 onInputChange={async (event, value) => {
-//                     const result = await FetchCity(value);
-//                     if (result !== ""){
-//                         setSourceCity(result)
-//                     }
-//                 }}
-//                 onChange={(event, value) => {
-//                     console.log(value)
-//                     if (value && typeof value === "object"){
-//                         const result = FetchCityCoordinates(value);
-//                         setDataFromSourceCity(result)
-//                     }
-//                 }}
-//                 options={Array.isArray(sourceCity) ? sourceCity: []}
-//                 // classes={classes}
-//                 getOptionKey={(options) => options.osm_id}
-//                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
-//                 renderInput={(params) => <SearchBar {...params} placeholder="Enter starting point..."/>}
-//             />
-//             <PinPointIcon currentLocationClick={currentLocationClick} />
-//             {magnifyingIcon()}
-//         </div>
-//     )
-// }
-
-// function DestinationCity({setDataFromDestinationCity}) {
-//     const [destinationCity, setDestinationCity] = useState({})
-
-//     return (
-//         <div className={styles.destinationCity} id="destination-city-container">
-//             <Autocomplete
-//                 id="destination-city"
-//                 onInputChange={async (event, value) => {
-//                     const result = await FetchCity(value);
-//                     if (result !== ""){
-//                         setDestinationCity(result)
-//                     }
-//                 }}
-//                 onChange={(event, value) => {
-//                     console.log(value)
-//                     if (value && typeof value === "object") {
-//                         const result = FetchCityCoordinates(value);
-//                         setDataFromDestinationCity(result)                       
-//                     }
-
-//                 }}
-//                 options={Array.isArray(destinationCity) ? destinationCity: []}
-//                 // classes={classes}
-//                 getOptionKey={(options) => options.osm_id}
-//                 getOptionLabel={(option) => `${option.city}, ${option.country}`}
-//                 renderInput={(params) => <SearchBar {...params} placeholder="Enter destination..."/>}
-//             />
-//         </div>
-//     )
-// }
-
-
-// function Routing({ sourceCity, destinationCity }) {
-//     const map = useMap();
-//     const routingControlRef = useRef(null);
-//     console.log(sourceCity, destinationCity);
-
-//     useEffect(() => {
-//         if (sourceCity && destinationCity) {
-//             routingControlRef.current = L.Routing.control({
-//                 position: "bottomright",
-//                 waypoints: [
-//                     L.latLng(sourceCity.lat, sourceCity.lng),
-//                     L.latLng(destinationCity.lat, destinationCity.lng)
-//                 ],
-//                 router: new L.Routing.GraphHopper('274e4312-b254-427b-952f-0ecf5bbe80c1',{
-//                     urlParameters: {
-//                         vehicle: 'car'
-//                     }
-//                 }
-//                     // { serviceUrl: 'https://router.project-osrm.org/route/v1'}
-//                 ),
-//                 geocoder: L.Control.Geocoder.photon()
-//             }).addTo(map)
-//         }
-//         else{
-//             console.log("sourceCity or destinationCity is null!")
-//         }
-
-//         return () => {
-//             if (routingControlRef.current) {
-//                 routingControlRef.current.remove()
-//                 routingControlRef.current = null
-//             }
-//         }
-//     }, [sourceCity, destinationCity])
-
-//     return null
-// } 
-
-// function SearchBars( {setDataFromSourceCity, setDataFromDestinationCity, setLocateTrigger} ) {
-//     return (
-//         <div className={styles.searchPosition}>
-//             <SourceCity
-//                 setDataFromSourceCity={setDataFromSourceCity}
-//                 currentLocationClick={() => setLocateTrigger((current) => current + 1)}
-//             />
-//             <DestinationCity setDataFromDestinationCity={setDataFromDestinationCity}/>
-//         </div>
-//     );
-// }
-
-
 
 function ThreeLineIcon() {
     return (
@@ -285,12 +70,19 @@ function Routing ({origin, destination}) {
                     travelMode: 'DRIVING',
                     fields: ['path', 'distanceMeters', 'durationMillis', 'localizedValues']
                 })
-
                 const route = routes[0];
 
                 const polylines = route.createPolylines();
                 polylines.forEach(p => p.setMap(map));
                 polylinesRef.current = polylines;
+
+                // Useful Console.log value here to know what data we are working with:
+                console.log(routes[0]);
+                console.log(route.distanceMeters);
+                console.log(route.durationMillis);
+                console.log(route.localizedValues);
+                console.log(route.localizedValues.distance);
+                console.log(route.localizedValues.duration);
             }
 
             calculateRoute()
@@ -315,47 +107,97 @@ function GoToLocation({userLocation }) {
     return null
 }
 
-function PlacesSearch({onSourceChange, onDestinationChange, getUserLocation}) {
+function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation}) {
     const placesLibrary = useMapsLibrary('places');
     const sourceRef = useRef(null);
     const destinationRef = useRef(null);
+    const map = useMap();
+    let sourceLatLng = null;
+    let destinationLatLng = null;
+    let sourceListener = null;
+    let destinationListener = null;
 
     useEffect(() => {
-        if (!placesLibrary) {return}
+        if (!placesLibrary) return;
 
-        const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
-        sourceAuto.addListener('place_changed', () => {
-            const place = sourceAuto.getPlace();
-            console.log(place);
-            onSourceChange({
-                lat: place.geometry.location.lat(),
-                lng: place.geometry.location.lng()
-            })
-        })
+        if(sourceRef.current) {        
+            const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
+            sourceListener = sourceAuto.addListener('place_changed', () => {
+                const place = sourceAuto.getPlace();
+                sourceLatLng = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                }
+                console.log(place);
+                onSourceChange(sourceLatLng)
 
-        const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
-        destinationAuto.addListener('place_changed', () => {
-            const place = destinationAuto.getPlace();
-            console.log(place);
-            onDestinationChange({
-                lat: place.geometry.location.lat(),
-                lng: place.geometry.location.lng()
-            })
-        })
+                if (sourceLatLng && destinationLatLng){
+                    fitMapBounds(sourceLatLng, destinationLatLng, map);
+                }
+            }
+        )}
 
-        
+        if(destinationRef.current){
+            const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
+            destinationListener = destinationAuto.addListener('place_changed', () => {
+                const place = destinationAuto.getPlace();
+                destinationLatLng = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                }
+                console.log(place);
+                onDestinationChange(destinationLatLng)
 
-    }, [placesLibrary])
+                if(destinationLatLng && sourceLatLng){
+                    fitMapBounds(sourceLatLng, destinationLatLng, map)
+                }
+            }
+        )}
+
+        return () => {
+            if (sourceListener) sourceListener.remove();
+            if (destinationListener) destinationListener.remove();
+        }
+
+    }, [placesLibrary, map])
+
+
+    function fitMapBounds(sourceLatLng, destinationLatLng, map) {
+        const bounds = new google.maps.LatLngBounds();
+        bounds.extend(sourceLatLng);
+        bounds.extend(destinationLatLng);
+        map.fitBounds(bounds);
+    }
 
     return (
         <div className={styles.searchPosition}>
-            <SourceSearchBar sourceRef={sourceRef} getUserLocation={getUserLocation}/>
+            <SourceSearchBar sourceRef={sourceRef} userLocation={userLocation} getUserLocation={getUserLocation}/>
             <DestinationSearchBar destinationRef={destinationRef} />
         </div>
     )
 }
 
-function SourceSearchBar({ sourceRef, getUserLocation }) {
+function SourceSearchBar({ sourceRef, userLocation, getUserLocation }) {
+    const geocodingLib = useMapsLibrary("geocoding");
+    const map = useMap();
+
+    useEffect(() => {
+        if(!geocodingLib || !map || !userLocation) return;
+        console.log(geocodingLib);
+        const geocoder = new geocodingLib.Geocoder();
+        console.log(geocoder);
+
+        geocoder.geocode({location : userLocation})
+            .then(response => {
+                console.log(response);
+                if(sourceRef.current && response?.results?.length) {
+                    sourceRef.current.value = response.results[0].formatted_address;
+                    console.log(response.results[0].formatted_address);
+                }
+            }
+        )
+    }, [geocodingLib, map, userLocation])
+
     return (
         <div className={styles.sourceSearchBarContainer}> 
             <ThreeLineIcon />
@@ -427,17 +269,23 @@ function Map() {
                     disableDefaultUI={true}
                     clickableIcons={false}
                 >
-                    {dataFromSourceCity && dataFromDestinationCity && (
+                    {dataFromSourceCity && dataFromDestinationCity ? (
                         <Routing
                             origin={dataFromSourceCity}
                             destination={dataFromDestinationCity}
                         />
-                    )}
+                    ) : userLocation && dataFromDestinationCity ? (
+                        <Routing
+                            origin={userLocation}
+                            destination={dataFromDestinationCity}
+                        />
+                    ) : null}
                     <GoToLocation userLocation={userLocation} />
                 </GoogleMap>
                 <PlacesSearch
                     onSourceChange={setDataFromSourceCity}
                     onDestinationChange={setDataFromDestinationCity}
+                    userLocation={userLocation}
                     getUserLocation={getUserLocation}
                 />
             </APIProvider>
