@@ -60,3 +60,9 @@ body {
     transform: scale(1);
     pointer-events: auto;
 }
+
+.settingsOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+}

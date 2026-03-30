@@ -57,7 +57,7 @@ const DEFAULT_OVERLAY_SETTINGS = {
   windDirection: true,
 };
 
-export default function SettingsPanel() {
+export default function SettingsPanel({ onClose = () => {} }) {
   const [currentPage, setCurrentPage] = useState("settings");
 
   const [selectedVehicle, setSelectedVehicle] = useState(() => {
@@ -195,12 +195,12 @@ export default function SettingsPanel() {
   }
 
   return (
-    <div className="settings-wrapper">
-      <div className="settings-panel">
+    <div className="settings-wrapper" onClick={onClose}>
+      <div className="settings-panel" onClick={(event) => event.stopPropagation()}>
         <div className="settings-header">
-          <button className="icon-button">←</button>
+          <button className="icon-button" onClick={onClose}>←</button>
           <h1 className="settings-title">Settings</h1>
-          <button className="icon-button">×</button>
+          <button className="icon-button" onClick={onClose}>×</button>
         </div>
 
         <div className="settings-list">

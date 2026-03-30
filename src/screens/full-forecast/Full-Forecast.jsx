@@ -266,7 +266,7 @@ function getGoogleStaticMapUrl(coords) {
   return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
 }
 
-export default function FullForecast({ isFullScreen, onToggleScreen }) {
+export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSettings }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -450,7 +450,10 @@ export default function FullForecast({ isFullScreen, onToggleScreen }) {
 
         <div className={styles.scrollContent}>
           <section className={styles.topPage} style={{ color: topColour[3] }}>
-            <SettingsButton className={styles.settingsButtonAnchor} />
+            <SettingsButton
+              className={styles.settingsButtonAnchor}
+              onClick={onOpenSettings}
+            />
 
             <div className={styles.topSection}>
               <img

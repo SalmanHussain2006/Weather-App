@@ -3,9 +3,14 @@ import { useState } from "react";
 import mapImage from "../../assets/images/Map.png";
 import PlanningPage from "../planning-page/planningPage";
 import FullForecast from "../full-forecast/Full-Forecast";
+import SettingsPanel from "../settings/settings";
 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  const openSettings = () => setIsSettingsOpen(true);
+  const closeSettings = () => setIsSettingsOpen(false);
 
   return (
     <div className={styles.homeContainer}>
@@ -20,6 +25,7 @@ export default function Home() {
         <PlanningPage
           isFullScreen={false}
           onToggleScreen={setIsFullScreen}
+          onOpenSettings={openSettings}
         />
       </div>
 
@@ -29,8 +35,15 @@ export default function Home() {
         <FullForecast
           isFullScreen={true}
           onToggleScreen={setIsFullScreen}
+          onOpenSettings={openSettings}
         />
       </div>
+
+      {isSettingsOpen && (
+        <div className={styles.settingsOverlay}>
+          <SettingsPanel onClose={closeSettings} />
+        </div>
+      )}
     </div>
   );
 }

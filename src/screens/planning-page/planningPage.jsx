@@ -87,7 +87,7 @@ function getGoogleStaticMapUrl(coords) {
 
 
 
-export default function PlanningPage({ isFullScreen, onToggleScreen }) {
+export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSettings }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -203,7 +203,10 @@ export default function PlanningPage({ isFullScreen, onToggleScreen }) {
           </div>
           <div className={styles.scrollContent}>
             <section className={styles.topPage} style={{ color: topColour[3] }}>
-              <SettingsButton className={styles.settingsButtonAnchor} />
+              <SettingsButton
+                className={styles.settingsButtonAnchor}
+                onClick={onOpenSettings}
+              />
 
               <div className={styles.topSection}>
                 <img
