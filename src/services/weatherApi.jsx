@@ -3,14 +3,17 @@ const BASE = "https://api.openweathermap.org";
 
 async function fetchJson(url) {
   const res = await fetch(url);
+
   if (!res.ok) {
     throw new Error(`API request failed: ${res.status}`);
   }
+
   return res.json();
 }
 
 export async function getCoords(locationQuery) {
   const q = encodeURIComponent(locationQuery);
+
   return fetchJson(
     `${BASE}/geo/1.0/direct?q=${q}&limit=1&appid=${API_KEY}`
   );
@@ -48,17 +51,22 @@ export async function getWeatherBundle(locationQuery = "Mile End,GB") {
     forecast,
   };
 }
+
 function formatHour(unixSeconds, timezoneOffsetSeconds = 0) {
   const date = new Date((unixSeconds + timezoneOffsetSeconds) * 1000);
+
   return new Intl.DateTimeFormat("en-GB", {
     hour: "numeric",
     hour12: true,
     timeZone: "UTC",
-  }).format(date).replace(" ", "");
+  })
+    .format(date)
+    .replace(" ", "");
 }
 
 function formatDay(unixSeconds, timezoneOffsetSeconds = 0) {
   const date = new Date((unixSeconds + timezoneOffsetSeconds) * 1000);
+
   return new Intl.DateTimeFormat("en-GB", {
     weekday: "short",
     timeZone: "UTC",
@@ -74,20 +82,26 @@ function pickDailyRows(list) {
     if (!byDay.has(dayKey)) {
       byDay.set(dayKey, []);
     }
+
     byDay.get(dayKey).push(item);
   }
 
-  return Array.from(byDay.values()).slice(0, 5).map((entries, index) => {
-    const noonish =
-      entries.find((e) => e.dt_txt.includes("12:00:00")) || entries[0];
+  return Array.from(byDay.values())
+    .slice(0, 5)
+    .map((entries, index) => {
+      const noonish =
+        entries.find((entry) => entry.dt_txt.includes("12:00:00")) || entries[0];
 
-    return {
-      day: index === 0 ? "Today" : formatDay(noonish.dt),
-      desc: noonish.weather?.[0]?.description ?? "",
-      icon: noonish.weather?.[0]?.icon ?? "01d",
-      temps: `${Math.round(noonish.main.temp_min)}° | ${Math.round(noonish.main.temp_max)}°`,
-    };
-  });
+      const dayMin = Math.min(...entries.map((entry) => entry.main.temp_min));
+      const dayMax = Math.max(...entries.map((entry) => entry.main.temp_max));
+
+      return {
+        day: index === 0 ? "Today" : formatDay(noonish.dt),
+        desc: noonish.weather?.[0]?.description ?? "",
+        icon: noonish.weather?.[0]?.icon ?? "01d",
+        temps: `${Math.round(dayMin)}° | ${Math.round(dayMax)}°`,
+      };
+    });
 }
 
 export function normalizeWeather(bundle) {
