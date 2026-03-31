@@ -17,7 +17,7 @@ import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
 import SettingsButton from "../../components/settingsButton/SettingsButton";
-import IPLocation from "../../components/IPLocation/IPLocation";
+import { getIPLocationData } from "../../components/IPLocation/IPLocation";
 
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import Indicator from "../../components/indicator/Indicator";
@@ -299,6 +299,28 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
   useEffect(() => {
     let cancelled = false;
 
+    async function loadIPLocation() {
+      try {
+        const locationData = await getIPLocationData();
+
+        if (!cancelled && locationData.locationQuery) {
+          setLocationQuery(locationData.locationQuery);
+        }
+      } catch (ipError) {
+        console.warn("IP location lookup failed:", ipError);
+      }
+    }
+
+    loadIPLocation();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
     async function loadWeather() {
       try {
         setLoading(true);
@@ -371,7 +393,6 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
   const bottomColour = BottomCOLORS[weatherType];
 
   const drivingRisk = getDrivingRisk(weather?.windKmh, weather?.visibilityKm);
-  console.log("Calculated driving risk:", drivingRisk);
   const drivingRiskDescription = getDrivingRiskDescription(drivingRisk);
   const humidity = weather?.humidity ?? 0;
   const rainAmountMm = weather?.rainLast24Mm ?? weather?.forecastRainNext24Mm ?? 0;
