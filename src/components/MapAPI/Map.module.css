@@ -73,7 +73,7 @@
     z-index: 1;
 }
 
-.threeLineIconContainer, .magnifyingIconContainer, .pinPointIconContainer {
+.threeLineIconContainer, .magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
     display: flex;
     width: 48px;
     height: 48px;
@@ -81,11 +81,31 @@
     align-items: center;
 }
 
-.magnifyingIconContainer, .pinPointIconContainer {
+.magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
     border: none;
     padding: 0;
     background: transparent;
     cursor: pointer;
+}
+
+.routeDetailsContainer {
+    position: absolute;
+    bottom: 96px;
+    width: auto;
+    max-width: 100%;
+    margin: 10px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: #FFFFFF; 
+    opacity: 0.8;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.routeDetailText {
+    font-size: 18px;
 }
 
 :global(.pac-container) {

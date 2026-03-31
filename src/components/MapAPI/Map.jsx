@@ -4,17 +4,29 @@ import styles from "./Map.module.css"
 import { useMap, useMapsLibrary, APIProvider, AdvancedMarker } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 
-const placesLibrary = ['places']
+const placesLibrary = ["places"];
 
 function ThreeLineIcon() {
     return (
         <div className={styles.threeLineIconContainer}>
             <div className={styles.threeLineIcon}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="#606060"/>
+                    <path d="M 3 18 V 16 H 21 V 18 H 3 Z M 3 13 V 11 H 21 V 13 H 3 Z M 3 8 V 6 H 21 V 8 H 3 Z" fill="#606060"/>
                 </svg>
             </div>
         </div>
+    );
+}
+
+function BackArrowIcon({goBack}) {
+    return (
+        <button type="button" className={styles.backArrowIconContainer} onClick={goBack}>
+            <div className={styles.backArrowIcon}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M14.75 5.75L8.5 12L14.75 18.25" fill="#606060"/>
+                </svg>
+            </div>
+        </button>
     );
 }
 
@@ -30,7 +42,7 @@ function MagnifyingIcon() {
     );
 }
 
-function PinPointIconTMP({ getUserLocation }) { /* has the get user function */
+function PinPointIcon({getUserLocation}) { /* has the get user function */
     return (
         <button type="button" className={styles.pinPointIconContainer} onClick={getUserLocation}>
             <div className={styles.pinPointIcon}>
@@ -42,7 +54,7 @@ function PinPointIconTMP({ getUserLocation }) { /* has the get user function */
     );
 }
 
-function PinPointIcon() { /* clearly doesnt have a get user function here */
+/*function PinPointIcon() {  
     return (
         <button type="button" className={styles.pinPointIconContainer}>
             <div className={styles.pinPointIcon}>
@@ -52,9 +64,22 @@ function PinPointIcon() { /* clearly doesnt have a get user function here */
             </div>
         </button>
     );
+}*/
+
+function RouteDetails({distance, duration}) {
+    return (
+        <div className={styles.routeDetailsContainer}>
+            <div className={styles.routeDetailText}>
+                Distance: {distance}
+            </div>
+            <div className={styles.routeDetailText}>
+                Duration: {duration}
+            </div>
+        </div>     
+    )
 }
 
-function Routing ({origin, destination}) {
+function Routing ({origin, destination, onRouteDetailsChange}) {
     const map = useMap();
     const routesLibrary = useMapsLibrary("routes");
     const polylinesRef = useRef([]);
@@ -78,8 +103,8 @@ function Routing ({origin, destination}) {
                 const { routes } = await Route.computeRoutes({
                     origin: origin,
                     destination: destination,
-                    travelMode: 'DRIVING',
-                    fields: ['path', 'distanceMeters', 'durationMillis', 'localizedValues']
+                    travelMode: "DRIVING",
+                    fields: ["path", "distanceMeters", "durationMillis", "localizedValues"]
                 })
 
                 if (cancelledRequest) return;
@@ -96,17 +121,23 @@ function Routing ({origin, destination}) {
                 console.log(route.localizedValues);
                 console.log(route.localizedValues.distance);
                 console.log(route.localizedValues.duration);
+                onRouteDetailsChange({
+                    distance: route.localizedValues.distance?.text ?? route.localizedValues.distance,
+                    duration: route.localizedValues.duration?.text ?? route.localizedValues.duration
+                });
             }
 
             calculateRoute()
+        } else {
+            onRouteDetailsChange(null);
         }
 
     return () => {
         cancelledRequest = true;
         polylinesRef.current.forEach(p => p.setMap(null));
         polylinesRef.current = [];
-        
-    }}, [map, routesLibrary, origin, destination])
+        onRouteDetailsChange(null);
+    }}, [map, routesLibrary, origin, destination, onRouteDetailsChange])
 
     return null
 }
@@ -123,55 +154,106 @@ function GoToLocation({userLocation }) {
     return null
 }
 
-function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation, hasGeocodedRef}) {
-    const placesLibrary = useMapsLibrary('places');
+function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation, onClearRoute, hasGeocodedRef}) {
+    const placesLibrary = useMapsLibrary("places");
+    const markerLibrary = useMapsLibrary("marker");
     const sourceRef = useRef(null);
     const destinationRef = useRef(null);
-    const map = useMap();
+    const destinationMarkerRef = useRef(null);
     const sourceLatLngRef = useRef(null);
     const destinationLatLngRef = useRef(null);
+    const [showSourceSearchBar, setShowSourceSearchBar] = useState(false); 
+    const map = useMap();
+
+    function goBackToDestinationSearchBar() {
+        clearRoute();
+        setShowSourceSearchBar(false);
+    }
+
+    function clearRoute() {
+        sourceLatLngRef.current = null;
+        destinationLatLngRef.current = null;
+        onClearRoute(); 
+        if (sourceRef.current) {
+            sourceRef.current.value = "";
+        }
+        if (destinationRef.current) {
+            destinationRef.current.value = "";
+        }
+        if (destinationMarkerRef.current) {
+            destinationMarkerRef.current.map = null;
+            destinationMarkerRef.current = null;
+        }
+    }
 
     useEffect(() => {
-        if (!placesLibrary) return;
+        if (!placesLibrary || !map) return;
 
-        const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
-        const sourceListener = sourceAuto.addListener('place_changed', () => {
-            const place = sourceAuto.getPlace();
-            if (!place?.geometry) return;
+        let sourceListener = null;
+        let destinationListener = null;
 
-            sourceLatLngRef.current = {
-                lat: place.geometry.location.lat(),
-                lng: place.geometry.location.lng()
-            }
-            onSourceChange(sourceLatLngRef.current);
+        if (showSourceSearchBar && sourceRef.current) {
+            const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
+            sourceListener = sourceAuto.addListener("place_changed", () => {
+                const place = sourceAuto.getPlace();
+                if (!place?.geometry) return;
 
-            if (sourceLatLngRef.current && destinationLatLngRef.current) {
-                fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
-            }
-        })
+                sourceLatLngRef.current = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                };
+                onSourceChange(sourceLatLngRef.current);
 
-        const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
-        const destinationListener = destinationAuto.addListener('place_changed', () => {
-            const place = destinationAuto.getPlace();
-            if (!place?.geometry) return;
-
-            destinationLatLngRef.current = {
-                lat: place.geometry.location.lat(),
-                lng: place.geometry.location.lng()
-            }
-            onDestinationChange(destinationLatLngRef.current)
-
-            if (sourceLatLngRef.current && destinationLatLngRef.current) {
-                fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
-            }
-        })
-
-        return () => {
-            sourceListener.remove();
-            destinationListener.remove();
+                if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                    fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
+                }
+            });
         }
 
-    }, [placesLibrary, map])
+        if (!showSourceSearchBar && destinationRef.current) {
+            const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
+            destinationListener = destinationAuto.addListener("place_changed", () => {
+                const place = destinationAuto.getPlace();
+                if (!place?.geometry) return;
+
+                destinationLatLngRef.current = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                };
+
+                if (destinationMarkerRef.current) {
+                    destinationMarkerRef.current.map = null;
+                }
+
+                onDestinationChange(destinationLatLngRef.current);
+                setShowSourceSearchBar(true);
+
+                if (markerLibrary) {
+                    const { AdvancedMarkerElement } = markerLibrary;
+                    const destinationPinPoint = document.createElement("img");
+                    destinationPinPoint.src = new URL("./../../assets/images/icon_endpointer.png", import.meta.url).href;
+                    destinationPinPoint.style.width = "30px";
+                    destinationPinPoint.style.height = "auto";
+                    destinationMarkerRef.current = new AdvancedMarkerElement({
+                        map,
+                        position: destinationLatLngRef.current,
+                        title: "Destination here!",
+                        content: destinationPinPoint
+                    });
+                }
+
+                if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                    fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
+                }
+            });
+        }
+
+        return () => {
+            if (sourceListener) sourceListener.remove();
+            if (destinationListener) destinationListener.remove();
+        }
+
+    }, [placesLibrary, markerLibrary, map, onDestinationChange, onSourceChange, showSourceSearchBar])
 
 
     function fitMapBounds(sourceLatLng, destinationLatLng, map) {
@@ -192,21 +274,26 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
 
     return (
         <div className={styles.searchPosition}>
-            <SourceSearchBar 
-                sourceRef={sourceRef} 
-                userLocation={userLocation} 
-                getUserLocation={getUserLocation}
-                onUserLocationAsSource={onUserLocationAsSource}    
-                hasGeocodedRef={hasGeocodedRef}
-            />
-            <DestinationSearchBar destinationRef={destinationRef} />
+            {showSourceSearchBar ? (
+                <SourceSearchBar
+                    sourceRef={sourceRef} 
+                    userLocation={userLocation} 
+                    getUserLocation={getUserLocation}
+                    onUserLocationAsSource={onUserLocationAsSource}
+                    hasGeocodedRef={hasGeocodedRef}
+                    goBack={goBackToDestinationSearchBar}
+                />
+            ) : (
+                <DestinationSearchBar destinationRef={destinationRef} />
+            )}
         </div>
     )
 }
 
-function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource, hasGeocodedRef}) {
+function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource, hasGeocodedRef, goBack }) {
     const geocodingLib = useMapsLibrary("geocoding");
     const map = useMap();
+
 
     useEffect(() => {
         if (!geocodingLib || !map || !userLocation) return;
@@ -228,14 +315,14 @@ function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocat
 
     return (
         <div className={styles.sourceSearchBarContainer}> 
-            <ThreeLineIcon />
+            <BackArrowIcon goBack={goBack}/>
             <input className={styles.searchInput}
                 ref={sourceRef}
                 id="source-city-input"
                 type="text"
                 placeholder="Entering starting point..."
             />
-            <PinPointIconTMP getUserLocation={getUserLocation} />
+            <PinPointIcon getUserLocation={getUserLocation} />
             <MagnifyingIcon />
         </div>
     );
@@ -264,6 +351,7 @@ function Map() {
     const [trackingStatus, setTrackingStatus] = useState(null);
     const lastLiveUpdateTime = useRef(0);
     const hasGeocodedRef = useRef(false);
+    const [routeDetails, setRouteDetails] = useState(null)
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
@@ -348,25 +436,34 @@ function Map() {
         setTrackingStatus('idle');
     }
 
+    function clearRoute() {
+        setDataFromSourceCity(null);
+        setDataFromDestinationCity(null);
+        setRouteDetails(null);
+    }
+
     return (
         <div className={styles.map} id="map">
             <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
                 <GoogleMap
-                    style={{ width: '100%', height: '100vh' }}
+                    style={{ width: "100%", height: "100vh" }}
                     defaultCenter={{ lat: 51.505, lng: -0.09 }}
                     defaultZoom={10}
                     disableDefaultUI={true}
                     clickableIcons={false}
+                    mapId={"DEMO_MAP_ID"}
                 >
                     {dataFromSourceCity && dataFromDestinationCity ? (
                         <Routing
                             origin={dataFromSourceCity}
                             destination={dataFromDestinationCity}
+                            onRouteDetailsChange={setRouteDetails}
                         />
                     ) : userLocation && dataFromDestinationCity ? (
                         <Routing
                             origin={userLocation}
                             destination={dataFromDestinationCity}
+                            onRouteDetailsChange={setRouteDetails}
                         />
                     ) : null}
                     {/* {userLocation && (
@@ -376,12 +473,19 @@ function Map() {
                     )} */}
                     <GoToLocation userLocation={userLocation} />
                 </GoogleMap>
+                {routeDetails ? (
+                    <RouteDetails 
+                        distance={routeDetails.distance}
+                        duration={routeDetails.duration} 
+                    />
+                ) : null}
                 <PlacesSearch
                     onSourceChange={setDataFromSourceCity}
                     onDestinationChange={setDataFromDestinationCity}
                     userLocation={userLocation}
                     getUserLocation={getUserLocation}
                     hasGeocodedRef={hasGeocodedRef}
+                    onClearRoute={clearRoute}
                 />
             </APIProvider>
         </div>
