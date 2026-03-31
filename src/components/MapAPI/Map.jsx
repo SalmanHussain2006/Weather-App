@@ -4,7 +4,7 @@ import styles from "./Map.module.css"
 import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 
-const placesLibrary = ['places']
+const placesLibrary = ["places"];
 
 function ThreeLineIcon() {
     return (
@@ -54,6 +54,19 @@ function PinPointIcon() { /* clearly doesnt have a get user function here */
     );
 }
 
+function RouteDetails({distance, duration}) {
+    return (
+        <div className={styles.routeDetailsContainer}>
+            <div className={styles.routeDetailText}>
+                Distance: {distance}
+            </div>
+            <div className={styles.routeDetailText}>
+                Duration: {duration}
+            </div>
+        </div>     
+    )
+}
+
 function Routing ({origin, destination}) {
     const map = useMap();
     const routesLibrary = useMapsLibrary("routes");
@@ -72,8 +85,8 @@ function Routing ({origin, destination}) {
                 const { routes } = await Route.computeRoutes({
                     origin: origin,
                     destination: destination,
-                    travelMode: 'DRIVING',
-                    fields: ['path', 'distanceMeters', 'durationMillis', 'localizedValues']
+                    travelMode: "DRIVING",
+                    fields: ["path", ["distanceMeters", "durationMillis"], "localizedValues"]
                 })
 
                 if (cancelledRequest) return;
@@ -90,6 +103,8 @@ function Routing ({origin, destination}) {
                 console.log(route.localizedValues);
                 console.log(route.localizedValues.distance);
                 console.log(route.localizedValues.duration);
+
+                <RouteDetails distance={route.localizedValues.distance} duration={route.localizedValues.duration} />
             }
 
             calculateRoute()
@@ -118,9 +133,11 @@ function GoToLocation({userLocation }) {
 }
 
 function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation}) {
-    const placesLibrary = useMapsLibrary('places');
+    const placesLibrary = useMapsLibrary("places");
+    const markerLibrary = useMapsLibrary("marker");
     const sourceRef = useRef(null);
     const destinationRef = useRef(null);
+    const destinationMarkerRef = useRef(null);
     const map = useMap();
     const sourceLatLngRef = useRef(null);
     const destinationLatLngRef = useRef(null);
@@ -129,7 +146,7 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
         if (!placesLibrary) return;
 
         const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
-        const sourceListener = sourceAuto.addListener('place_changed', () => {
+        const sourceListener = sourceAuto.addListener("place_changed", () => {
             const place = sourceAuto.getPlace();
             if (!place?.geometry) return;
 
@@ -145,7 +162,7 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
         })
 
         const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
-        const destinationListener = destinationAuto.addListener('place_changed', () => {
+        const destinationListener = destinationAuto.addListener("place_changed", () => {
             const place = destinationAuto.getPlace();
             if (!place?.geometry) return;
 
@@ -153,7 +170,24 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
                 lat: place.geometry.location.lat(),
                 lng: place.geometry.location.lng()
             }
+
+            if (destinationMarkerRef.current) {
+                destinationMarkerRef.current.setMap(null);
+            }
+
             onDestinationChange(destinationLatLngRef.current)
+
+            const { AdvancedMarkerElement } = markerLibrary;
+            const destinationPinPoint = document.createElement("img");
+            destinationPinPoint.src = new URL("./../../assets/images/icon_endpointer.png", import.meta.url).href;
+            destinationPinPoint.style.width = "30px";
+            destinationPinPoint.style.height = "auto";
+            destinationMarkerRef.current = new AdvancedMarkerElement({
+                map, 
+                position: destinationLatLngRef.current,
+                title: "Destination here!",
+                content: destinationPinPoint
+            });
 
             if (sourceLatLngRef.current && destinationLatLngRef.current) {
                 fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
@@ -286,11 +320,12 @@ function Map() {
         <div className={styles.map} id="map">
             <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
                 <GoogleMap
-                    style={{ width: '100%', height: '100vh' }}
+                    style={{ width: "100%", height: "100vh" }}
                     defaultCenter={{ lat: 51.505, lng: -0.09 }}
                     defaultZoom={10}
                     disableDefaultUI={true}
                     clickableIcons={false}
+                    mapId={"DEMO_MAP_ID"}
                 >
                     {dataFromSourceCity && dataFromDestinationCity ? (
                         <Routing

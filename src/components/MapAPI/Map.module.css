@@ -88,6 +88,22 @@
     cursor: pointer;
 }
 
+.routeDetailsContainer {
+    position: absolute;
+    z-index: 1000000;
+    margin: auto;
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.routeDetailText {
+    font-size: 18px;
+}
+
 :global(.pac-container) {
     box-shadow: none !important;
 }
