@@ -485,7 +485,7 @@ function Map() {
                     mapId={"DEMO_MAP_ID"}
                     gestureHandling="greedy"
                     scrollwheel={true}
-                    zoomControl={true}
+                    zoomControl={false}
                     disableDoubleClickZoom={false}
                 >
                     {dataFromSourceCity && dataFromDestinationCity ? (
