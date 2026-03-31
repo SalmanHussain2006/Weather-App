@@ -479,7 +479,7 @@ function Map() {
                 <GoogleMap
                     style={{ width: "100%", height: "100%" }}
                     defaultCenter={mapCenter}
-                    defaultZoom={13}
+                    defaultZoom={14}
                     disableDefaultUI={true}
                     clickableIcons={false}
                     mapId={"DEMO_MAP_ID"}
