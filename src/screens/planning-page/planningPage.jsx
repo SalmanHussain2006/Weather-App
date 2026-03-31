@@ -13,6 +13,7 @@ import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
 import SettingsButton from "../../components/settingsButton/SettingsButton";
+import IPLocation from "../../components/IPLocation/IPLocation";
 
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
@@ -93,6 +94,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [userCoords, setUserCoords] = useState(null);
+  const [locationQuery, setLocationQuery] = useState(DEFAULT_LOCATION);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -123,7 +125,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
         setLoading(true);
         setError("");
 
-        const bundle = await getWeatherBundle(DEFAULT_LOCATION);
+        const bundle = await getWeatherBundle(locationQuery);
         const data = normalizeWeather(bundle);
         console.log("Normalized weather data:", data);
 
@@ -146,7 +148,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locationQuery]);
 
   const currentTemp =
     weather?.currentTemp != null ? `${weather.currentTemp}°` : "14°";
@@ -228,6 +230,8 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
                   {loading ? "Max: --° Min: --°" : minMaxText}
                 </p>
               </div>
+
+
             </section>
           </div>
 

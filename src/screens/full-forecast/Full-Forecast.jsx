@@ -17,6 +17,7 @@ import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
 import SettingsButton from "../../components/settingsButton/SettingsButton";
+import IPLocation from "../../components/IPLocation/IPLocation";
 
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import Indicator from "../../components/indicator/Indicator";
@@ -272,6 +273,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [userCoords, setUserCoords] = useState(null);
+  const [locationQuery, setLocationQuery] = useState(DEFAULT_LOCATION);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -302,7 +304,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
         setLoading(true);
         setError("");
 
-        const bundle = await getWeatherBundle(DEFAULT_LOCATION);
+        const bundle = await getWeatherBundle(locationQuery);
         const data = normalizeWeather(bundle);
         console.log("Normalized weather data:", data);
 
@@ -325,7 +327,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locationQuery]);
 
   const hourlyData =
     weather?.hourly?.length > 0 ? weather.hourly.slice(0, 5) : fallbackHourly;
@@ -475,6 +477,8 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
                 {loading ? "Max: --° Min: --°" : minMaxText}
               </p>
             </div>
+
+            
 
             <div
               className={styles.hourlySection}
