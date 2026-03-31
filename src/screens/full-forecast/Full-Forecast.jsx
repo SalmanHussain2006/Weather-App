@@ -33,7 +33,7 @@ const fallbackHourly = [
   { time: "7PM", temp: 12, icon: "02n", desc: "night clouds" },
   { time: "8PM", temp: 10, icon: "01n", desc: "clear night" },
 ];
-
+// Error happens here for Salman and Zaccariah
 const fallbackDaily = [
   { day: "Today", desc: "Cloudy and Sunny", icon: "02d", temps: "3° | 9°" },
   { day: "Tue", desc: "Sunny", icon: "01d", temps: "1° | 7°" },
@@ -135,6 +135,7 @@ function getDrivingRiskDescription(risk) {
     detail: "Delay travel if possible and drive defensively",
   };
 }
+
 
 function getHumidityDescription(humidity) {
   if (humidity < 40) {
