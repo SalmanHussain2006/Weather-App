@@ -4,9 +4,7 @@ import mapImage from "../../assets/images/Map.png";
 import PlanningPage from "../planning-page/planningPage";
 import FullForecast from "../full-forecast/Full-Forecast";
 import SettingsPanel from "../settings/settings";
-import Settings from '../settings/settings';
-import FullForecastTop from '../full-forecast-top/fullForecastTop';
-import FullForecastBottom from "../full-forecast-bottom/fullForecastBottom";
+
 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -46,15 +44,6 @@ export default function Home() {
         isOpen={isSettingsOpen}
         onClose={closeSettings}
       />
-            <PlanningPage />
     </div>
   );
-  // return (
-  //       <div className={styles.homeContainer}>
-  //           <Settings />
-  //           <FullForecastTop />
-  //           <FullForecastBottom />
-  //           <PlanningPage />
-  //       </div>
-  //   );
 }
