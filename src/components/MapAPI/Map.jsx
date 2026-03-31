@@ -3,6 +3,7 @@ import styles from "./Map.module.css"
 
 import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
+import { getIPLocationData } from "../IPLocation/IPLocation";
 
 const placesLibrary = ["places"];
 
@@ -373,12 +374,21 @@ function Map() {
     const lastLiveUpdateTime = useRef(0);
     const hasGeocodedRef = useRef(false);
     const [routeDetails, setRouteDetails] = useState(null)
+    const [mapCenter, setMapCenter] = useState({ lat: 51.505, lng: -0.09 })
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
 
     useEffect(() => {
         trackRealTimeMovement();
+
+        getIPLocationData()
+            .then((data) => {
+                if (data.lat && data.lon) {
+                    setMapCenter({ lat: data.lat, lng: data.lon });
+                }
+            })
+            .catch(() => {});
 
         return () => {
             stopRealTimeMovementTrack();
@@ -468,8 +478,8 @@ function Map() {
             <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
                 <GoogleMap
                     style={{ width: "100%", height: "100%" }}
-                    defaultCenter={{ lat: 51.505, lng: -0.09 }}
-                    defaultZoom={10}
+                    defaultCenter={mapCenter}
+                    defaultZoom={13}
                     disableDefaultUI={true}
                     clickableIcons={false}
                     mapId={"DEMO_MAP_ID"}
