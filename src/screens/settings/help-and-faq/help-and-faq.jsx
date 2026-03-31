@@ -1,6 +1,9 @@
 import "./help-and-faq.css";
 
-export default function HelpFaq({ onBack }) {
+export default function HelpFaq({ 
+  onBack,
+  onClose 
+}) {
   const faqItems = [
     {
       question: "How does Driving Mode work?",
@@ -37,7 +40,7 @@ export default function HelpFaq({ onBack }) {
             ←
           </button>
           <h1 className="help-title">Help & FAQ</h1>
-          <button className="help-icon-button" type="button">
+          <button className="help-icon-button" onClick={onClose} type="button">
             ×
           </button>
         </div>

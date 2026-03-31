@@ -1,6 +1,9 @@
 import "./about.css";
 
-export default function About({ onBack }) {
+export default function About({ 
+  onBack,
+  onClose
+}) {
   return (
     <div className="about-wrapper">
       <div className="about-panel">
@@ -9,7 +12,7 @@ export default function About({ onBack }) {
             ←
           </button>
           <h1 className="about-title">About</h1>
-          <button className="about-icon-button" type="button">
+          <button className="about-icon-button" onClick={onClose} type="button">
             ×
           </button>
         </div>

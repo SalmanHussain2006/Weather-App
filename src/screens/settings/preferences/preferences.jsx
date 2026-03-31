@@ -9,7 +9,13 @@ import badWeatherIcon from "../../../assets/icons/bad_weather_icon.png";
 
 import ReportDetail from "./details";
 
-export default function Preferences({ onBack, reportSettings, setReportSettings }) {
+export default function Preferences({ 
+  onBack,
+  onClose,
+  reportSettings, 
+  setReportSettings 
+
+}) {
   const [activeReport, setActiveReport] = useState(null);
 
   const reportItems = [
@@ -96,6 +102,7 @@ export default function Preferences({ onBack, reportSettings, setReportSettings 
         settings={reportSettings[activeReport]}
         onToggle={handleToggle}
         onBack={() => setActiveReport(null)}
+        onClose={onClose}
       />
     );
   }
@@ -108,7 +115,9 @@ export default function Preferences({ onBack, reportSettings, setReportSettings 
               ←
             </button>
             <h1 className="preferences-title">Preferences</h1>
-            <button className="preferences-icon-button">×</button>
+            <button className="preferences-icon-button" onClick={onClose} type="button">
+              ×
+            </button>
           </div>
 
           <div className="preferences-intro">

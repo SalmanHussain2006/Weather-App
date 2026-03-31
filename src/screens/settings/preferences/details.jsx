@@ -5,6 +5,7 @@ export default function Details({
   settings,
   onToggle,
   onBack,
+  onClose
 }) {
   return (
     <div className="details-wrapper">
@@ -14,7 +15,7 @@ export default function Details({
             ←
           </button>
           <h1 className="details-title">{title}</h1>
-          <button className="details-icon-button" type="button">
+          <button className="details-icon-button" onClick={onClose} type="button">
             ×
           </button>
         </div>

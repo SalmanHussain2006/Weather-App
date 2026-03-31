@@ -2,6 +2,7 @@ import "./notifications.css";
 
 export default function Notifications({
   onBack,
+  onClose,
   notificationSettings,
   setNotificationSettings,
 }) {
@@ -47,7 +48,7 @@ export default function Notifications({
             ←
           </button>
           <h1 className="notifications-title">Notifications</h1>
-          <button className="notifications-icon-button" type="button">
+          <button className="notifications-icon-button" onClick={onClose} type="button">
             ×
           </button>
         </div>

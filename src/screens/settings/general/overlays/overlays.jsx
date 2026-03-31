@@ -25,6 +25,7 @@ const items = [
 
 export default function Overlays({
   onBack,
+  onClose,
   overlaySettings = {},
   setOverlaySettings,
 }) {
@@ -54,7 +55,7 @@ export default function Overlays({
 
           <button
             className="widgets-icon-button"
-            onClick={onBack}
+            onClick={onClose}
             type="button"
             aria-label="Close overlays"
           >

@@ -6,6 +6,7 @@ import motorcycleIcon from "../../../assets/icons/motorbike_icon.png";
 
 export default function DrivingMode({
   onBack,
+  onClose,
   selectedVehicle,
   onSelectVehicle,
 }) {
@@ -33,7 +34,9 @@ export default function DrivingMode({
         <div className="driving-header">
           <button className="driving-icon-button" onClick={onBack}>←</button>
           <h1 className="driving-title">Vehicle type</h1>
-          <button className="driving-icon-button">×</button>
+          <button className="driving-icon-button" onClick={onClose} type="button">
+            ×
+          </button>
         </div>
 
         <div className="driving-list">

@@ -1,35 +1,34 @@
 .widgets-wrapper {
-  position: absolute;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
   border-radius: 0;
   overflow: hidden;
-  inset: 0;
-  z-index: 50;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   font-family: Gabarito, sans-serif;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .widgets-panel {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  height: clamp(420px, 72dvh, 760px);
-  max-height: calc(100dvh - clamp(110px, 24dvh, 220px));
+  height: clamp(500px, 95vh, 2200px);
+  max-height: calc(82dvh - 40px);
   background: #efeff2;
   border-radius: 15px 15px 0 0;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   border-top: 1px solid rgb(214, 214, 219);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
   pointer-events: auto;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
 }
 
 .widgets-header {
-  height: 70px;
+  height: 110px;
   background: #ffffff;
   display: flex;
   align-items: center;
@@ -40,11 +39,11 @@
 }
 
 .widgets-icon-button {
-  width: 40px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   border: none;
   background: transparent;
-  font-size: 28px;
+  font-size: 38px;
   cursor: pointer;
   color: #3c3c43;
   display: flex;
@@ -56,7 +55,7 @@
 .widgets-title {
   flex: 1;
   margin-left: 18px;
-  font-size: 26px;
+  font-size: 50px;
   font-weight: 600;
   color: #1d1d1f;
 }
@@ -71,14 +70,13 @@
 }
 
 .widgets-row {
-  min-height: 92px;
-  background: #ffffff;
-  border-top: 1px solid #d6d6db;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 0 22px;
+  background-color: #ffffff;
+  gap: 22px;
+  min-height: 159px;
+  padding: 0 18px 0 8px;
+  border: 1px solid #d6d6db;
   box-sizing: border-box;
 }
 
@@ -90,14 +88,14 @@
 }
 
 .widgets-row-title {
-  font-size: 20px;
+  font-size: 42px;
   font-weight: 600;
   color: #111214;
   line-height: 1.2;
 }
 
 .widgets-row-subtitle {
-  font-size: 15px;
+  font-size: 35px;
   font-weight: 500;
   color: #666a70;
   line-height: 1.35;
@@ -105,10 +103,10 @@
 }
 
 .widgets-toggle {
-  width: 56px;
-  height: 26px;
+  width: 146px;
+  height: 76px;
   border: none;
-  border-radius: 999px;
+  border-radius: 90px;
   position: relative;
   cursor: pointer;
   padding: 0;
@@ -116,7 +114,8 @@
 }
 
 .widgets-toggle.on {
-  background: #4daeff;
+  background: #3b82f6;
+
 }
 
 .widgets-toggle.off {
@@ -127,8 +126,8 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 20px;
-  height: 20px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
@@ -136,5 +135,5 @@
 }
 
 .widgets-toggle.on .widgets-toggle-knob {
-  left: 33px;
+  left: calc(100% - 68px - 4px);
 }

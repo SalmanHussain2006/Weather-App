@@ -9,7 +9,7 @@ export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  const openSettings = () => setIsSettingsOpen(true);
+  const toggleSettings = () => setIsSettingsOpen((prev) => !prev);
   const closeSettings = () => setIsSettingsOpen(false);
 
   return (
@@ -25,7 +25,7 @@ export default function Home() {
         <PlanningPage
           isFullScreen={false}
           onToggleScreen={setIsFullScreen}
-          onOpenSettings={openSettings}
+          onOpenSettings={toggleSettings}
         />
       </div>
 
@@ -33,17 +33,16 @@ export default function Home() {
         className={`${styles.screenLayer} ${isFullScreen ? styles.fullForecastVisible : styles.fullForecastHidden}`}
       >
         <FullForecast
-          isFullScreen={true}
+          isFullScreen={isFullScreen}
           onToggleScreen={setIsFullScreen}
-          onOpenSettings={openSettings}
+          onOpenSettings={toggleSettings}
         />
       </div>
 
-      {isSettingsOpen && (
-        <div className={styles.settingsOverlay}>
-          <SettingsPanel onClose={closeSettings} />
-        </div>
-      )}
+      <SettingsPanel
+        isOpen={isSettingsOpen}
+        onClose={closeSettings}
+      />
     </div>
   );
 }

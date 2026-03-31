@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./settings.css";
 
 import driveIcon from "../../assets/icons/drive_icon.png";
@@ -57,8 +57,16 @@ const DEFAULT_OVERLAY_SETTINGS = {
   windDirection: true,
 };
 
-export default function SettingsPanel({ onClose = () => {} }) {
+export default function SettingsPanel({
+  isOpen = false,
+  onClose = () => {},
+}) {
+  const [shouldRender, setShouldRender] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [currentPage, setCurrentPage] = useState("settings");
+
+  const openTimerRef = useRef(null);
+  const closeTimerRef = useRef(null);
 
   const [selectedVehicle, setSelectedVehicle] = useState(() => {
     const saved = localStorage.getItem("selectedVehicle");
@@ -89,6 +97,41 @@ export default function SettingsPanel({ onClose = () => {} }) {
     const saved = localStorage.getItem("overlaySettings");
     return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
   });
+
+  useEffect(() => {
+    clearTimeout(openTimerRef.current);
+    clearTimeout(closeTimerRef.current);
+
+    if (isOpen) {
+      setShouldRender(true);
+      setIsVisible(false);
+
+      openTimerRef.current = setTimeout(() => {
+        setIsVisible(true);
+      }, 10);
+
+      return;
+    }
+
+    setIsVisible(false);
+
+    closeTimerRef.current = setTimeout(() => {
+      setShouldRender(false);
+      setCurrentPage("settings");
+    }, 320);
+
+    return () => {
+      clearTimeout(openTimerRef.current);
+      clearTimeout(closeTimerRef.current);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(openTimerRef.current);
+      clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("selectedVehicle", JSON.stringify(selectedVehicle));
@@ -123,6 +166,8 @@ export default function SettingsPanel({ onClose = () => {} }) {
     );
   }, [overlaySettings]);
 
+  if (!shouldRender) return null;
+
   const items = [
     {
       label: "Driving Mode",
@@ -142,65 +187,109 @@ export default function SettingsPanel({ onClose = () => {} }) {
     { label: "About", icon: infoIcon, color: "#1ab5df" },
   ];
 
+  const wrapperClassName = `settings-wrapper ${isVisible ? "open" : "closing"}`;
+
   if (currentPage === "driving-mode") {
     return (
-      <DrivingMode
-        onBack={() => setCurrentPage("settings")}
-        selectedVehicle={selectedVehicle}
-        onSelectVehicle={setSelectedVehicle}
-      />
+      <div className={wrapperClassName} onClick={onClose}>
+        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+          <DrivingMode
+            onBack={() => setCurrentPage("settings")}
+            onClose={onClose}
+            selectedVehicle={selectedVehicle}
+            onSelectVehicle={setSelectedVehicle}
+          />
+        </div>
+      </div>
     );
   }
 
   if (currentPage === "preferences") {
     return (
-      <Preferences
-        onBack={() => setCurrentPage("settings")}
-        reportSettings={reportSettings}
-        setReportSettings={setReportSettings}
-      />
+      <div className={wrapperClassName} onClick={onClose}>
+        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+          <Preferences
+            onBack={() => setCurrentPage("settings")}
+            onClose={onClose}
+            reportSettings={reportSettings}
+            setReportSettings={setReportSettings}
+          />
+        </div>
+      </div>
     );
   }
 
   if (currentPage === "notifications") {
     return (
-      <Notification
-        onBack={() => setCurrentPage("settings")}
-        notificationSettings={notificationSettings}
-        setNotificationSettings={setNotificationSettings}
-      />
+      <div className={wrapperClassName} onClick={onClose}>
+        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+          <Notification
+            onBack={() => setCurrentPage("settings")}
+            onClose={onClose}
+            notificationSettings={notificationSettings}
+            setNotificationSettings={setNotificationSettings}
+          />
+        </div>
+      </div>
     );
   }
 
   if (currentPage === "general") {
     return (
-      <General
-        onBack={() => setCurrentPage("settings")}
-        distanceUnit={distanceUnit}
-        setDistanceUnit={setDistanceUnit}
-        preventAutoLock={preventAutoLock}
-        setPreventAutoLock={setPreventAutoLock}
-        overlaySettings={overlaySettings}
-        setOverlaySettings={setOverlaySettings}
-      />
+      <div className={wrapperClassName} onClick={onClose}>
+        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+          <General
+            onBack={() => setCurrentPage("settings")}
+            onClose={onClose}
+            distanceUnit={distanceUnit}
+            setDistanceUnit={setDistanceUnit}
+            preventAutoLock={preventAutoLock}
+            setPreventAutoLock={setPreventAutoLock}
+            overlaySettings={overlaySettings}
+            setOverlaySettings={setOverlaySettings}
+          />
+        </div>
+      </div>
     );
   }
 
   if (currentPage === "help-faq") {
-    return <HelpFaq onBack={() => setCurrentPage("settings")} />;
+    return (
+      <div className={wrapperClassName} onClick={onClose}>
+        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+          <HelpFaq 
+          onBack={() => setCurrentPage("settings")} 
+          onClose={onClose}
+          />
+        </div>
+      </div>
+    );
   }
 
   if (currentPage === "about") {
-    return <About onBack={() => setCurrentPage("settings")} />;
+    return (
+      <div className={wrapperClassName} onClick={onClose}>
+        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+          <About 
+          onBack={() => setCurrentPage("settings")}
+          onClose={onClose}
+          />
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="settings-wrapper" onClick={onClose}>
-      <div className="settings-panel" onClick={(event) => event.stopPropagation()}>
+    <div className={wrapperClassName} onClick={onClose}>
+      <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
         <div className="settings-header">
-          <button className="icon-button" onClick={onClose}>←</button>
+          <button className="icon-button" onClick={onClose} type="button">
+            ←
+          </button>
           <h1 className="settings-title">Settings</h1>
-          <button className="icon-button" onClick={onClose}>×</button>
+          <button className="icon-button" onClick={onClose} type="button">
+            ×
+          </button>
         </div>
 
         <div className="settings-list">
@@ -209,29 +298,12 @@ export default function SettingsPanel({ onClose = () => {} }) {
               key={item.label}
               className={`settings-row ${index === 0 ? "first" : ""}`}
               onClick={() => {
-                if (item.label === "Driving Mode") {
-                  setCurrentPage("driving-mode");
-                }
-
-                if (item.label === "Preferences") {
-                  setCurrentPage("preferences");
-                }
-
-                if (item.label === "Notifications") {
-                  setCurrentPage("notifications");
-                }
-
-                if (item.label === "General") {
-                  setCurrentPage("general");
-                }
-
-                if (item.label === "Help & FAQ") {
-                  setCurrentPage("help-faq");
-                }
-
-                if (item.label === "About") {
-                  setCurrentPage("about");
-                }
+                if (item.label === "Driving Mode") setCurrentPage("driving-mode");
+                if (item.label === "Preferences") setCurrentPage("preferences");
+                if (item.label === "Notifications") setCurrentPage("notifications");
+                if (item.label === "General") setCurrentPage("general");
+                if (item.label === "Help & FAQ") setCurrentPage("help-faq");
+                if (item.label === "About") setCurrentPage("about");
               }}
             >
               <div

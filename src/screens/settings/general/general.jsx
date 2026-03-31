@@ -18,6 +18,7 @@ export default function General({
     return (
       <Overlays
         onBack={() => setShowOverlaysPage(false)}
+        onClose={onClose}
         overlaySettings={overlaySettings}
         setOverlaySettings={setOverlaySettings}
       />
@@ -41,7 +42,7 @@ export default function General({
 
           <button
             className="general-icon-button"
-            onClick={onClose || onBack}
+            onClick={onClose}
             type="button"
             aria-label="Close settings"
           >
