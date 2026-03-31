@@ -13,7 +13,7 @@ import nightCloudyIcon from "../../assets/images/night-cloudy.png";
 import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
 import SettingsButton from "../../components/settingsButton/SettingsButton";
-import IPLocation from "../../components/IPLocation/IPLocation";
+import { getIPLocationData } from "../../components/IPLocation/IPLocation";
 
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
@@ -120,6 +120,28 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
   useEffect(() => {
     let cancelled = false;
 
+    async function loadIPLocation() {
+      try {
+        const locationData = await getIPLocationData();
+
+        if (!cancelled && locationData.locationQuery) {
+          setLocationQuery(locationData.locationQuery);
+        }
+      } catch (ipError) {
+        console.warn("IP location lookup failed:", ipError);
+      }
+    }
+
+    loadIPLocation();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
     async function loadWeather() {
       try {
         setLoading(true);
@@ -127,7 +149,6 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
 
         const bundle = await getWeatherBundle(locationQuery);
         const data = normalizeWeather(bundle);
-        console.log("Normalized weather data:", data);
 
         if (!cancelled) {
           setWeather(data);
