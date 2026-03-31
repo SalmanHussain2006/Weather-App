@@ -4,6 +4,7 @@ import mapImage from "../../assets/images/Map.png";
 import PlanningPage from "../planning-page/planningPage";
 import FullForecast from "../full-forecast/Full-Forecast";
 import SettingsPanel from "../settings/settings";
+import Map from "../../components/MapAPI/Map";
 
 
 export default function Home() {
@@ -15,10 +16,13 @@ export default function Home() {
 
   return (
     <div className={styles.homeContainer}>
-      <div
+      {/* <div
         className={styles.mapLayer}
         style={{ backgroundImage: `url(${mapImage})` }}
-      ></div>
+      ></div> */}
+      
+
+      <Map />
 
       <div
         className={`${styles.screenLayer} ${isFullScreen ? styles.planningHidden : styles.planningVisible}`}
@@ -45,5 +49,6 @@ export default function Home() {
         onClose={closeSettings}
       />
     </div>
+    
   );
 }

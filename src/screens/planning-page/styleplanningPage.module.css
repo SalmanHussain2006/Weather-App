@@ -3,6 +3,7 @@
   width: 100vw;
   height: 50dvh;
   min-height: 100vh;
+  pointer-events: none;
   --font-scale: 1.15;
   --top-zone-height: clamp(280px, 42dvh, 460px);
   border-radius: 0;
@@ -22,6 +23,7 @@
   height: var(--top-zone-height);
   border-bottom-left-radius: 80px;
   border-bottom-right-radius: 80px;
+  pointer-events: auto;
 }
 
 .backgroundGlow {

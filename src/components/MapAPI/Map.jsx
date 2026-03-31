@@ -467,12 +467,16 @@ function Map() {
         <div className={styles.map} id="map">
             <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
                 <GoogleMap
-                    style={{ width: "100%", height: "100vh" }}
+                    style={{ width: "100%", height: "100%" }}
                     defaultCenter={{ lat: 51.505, lng: -0.09 }}
                     defaultZoom={10}
                     disableDefaultUI={true}
                     clickableIcons={false}
                     mapId={"DEMO_MAP_ID"}
+                    gestureHandling="greedy"
+                    scrollwheel={true}
+                    zoomControl={true}
+                    disableDoubleClickZoom={false}
                 >
                     {dataFromSourceCity && dataFromDestinationCity ? (
                         <Routing
