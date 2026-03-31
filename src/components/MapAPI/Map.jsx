@@ -60,18 +60,25 @@ function Routing ({origin, destination}) {
     const polylinesRef = useRef([])
 
     useEffect(() => {
+        let cancelledRequest = false;
+
         if (routesLibrary && map && origin && destination){
             console.log("We have reached the Routing function!");
             const { Route } = routesLibrary;
+
             async function calculateRoute() {
+                console.log(origin);
+                console.log(destination);
                 const { routes } = await Route.computeRoutes({
                     origin: origin,
                     destination: destination,
                     travelMode: 'DRIVING',
                     fields: ['path', 'distanceMeters', 'durationMillis', 'localizedValues']
                 })
-                const route = routes[0];
 
+                if (cancelledRequest) return;
+
+                const route = routes[0];
                 const polylines = route.createPolylines();
                 polylines.forEach(p => p.setMap(map));
                 polylinesRef.current = polylines;
@@ -89,7 +96,10 @@ function Routing ({origin, destination}) {
         }
 
     return () => {
+        cancelledRequest = true;
         polylinesRef.current.forEach(p => p.setMap(null));
+        polylinesRef.current = [];
+        
     }}, [map, routesLibrary, origin, destination])
 
     return null
@@ -112,51 +122,47 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
     const sourceRef = useRef(null);
     const destinationRef = useRef(null);
     const map = useMap();
-    let sourceLatLng = null;
-    let destinationLatLng = null;
-    let sourceListener = null;
-    let destinationListener = null;
+    const sourceLatLngRef = useRef(null);
+    const destinationLatLngRef = useRef(null);
 
     useEffect(() => {
         if (!placesLibrary) return;
 
-        if(sourceRef.current) {        
-            const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
-            sourceListener = sourceAuto.addListener('place_changed', () => {
-                const place = sourceAuto.getPlace();
-                sourceLatLng = {
-                    lat: place.geometry.location.lat(),
-                    lng: place.geometry.location.lng()
-                }
-                console.log(place);
-                onSourceChange(sourceLatLng)
+        const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
+        const sourceListener = sourceAuto.addListener('place_changed', () => {
+            const place = sourceAuto.getPlace();
+            if (!place?.geometry) return;
 
-                if (sourceLatLng && destinationLatLng){
-                    fitMapBounds(sourceLatLng, destinationLatLng, map);
-                }
+            sourceLatLngRef.current = {
+                lat: place.geometry.location.lat(),
+                lng: place.geometry.location.lng()
             }
-        )}
+            onSourceChange(sourceLatLngRef.current);
 
-        if(destinationRef.current){
-            const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
-            destinationListener = destinationAuto.addListener('place_changed', () => {
-                const place = destinationAuto.getPlace();
-                destinationLatLng = {
-                    lat: place.geometry.location.lat(),
-                    lng: place.geometry.location.lng()
-                }
-                console.log(place);
-                onDestinationChange(destinationLatLng)
-
-                if(destinationLatLng && sourceLatLng){
-                    fitMapBounds(sourceLatLng, destinationLatLng, map)
-                }
+            if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
             }
-        )}
+        })
+
+        const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
+        const destinationListener = destinationAuto.addListener('place_changed', () => {
+            const place = destinationAuto.getPlace();
+            if (!place?.geometry) return;
+
+            destinationLatLngRef.current = {
+                lat: place.geometry.location.lat(),
+                lng: place.geometry.location.lng()
+            }
+            onDestinationChange(destinationLatLngRef.current)
+
+            if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
+            }
+        })
 
         return () => {
-            if (sourceListener) sourceListener.remove();
-            if (destinationListener) destinationListener.remove();
+            sourceListener.remove();
+            destinationListener.remove();
         }
 
     }, [placesLibrary, map])
@@ -169,15 +175,29 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
         map.fitBounds(bounds);
     }
 
+    function onUserLocationAsSource(latLng) {
+        sourceLatLngRef.current = latLng;
+        onSourceChange(latLng);
+
+        if (sourceLatLngRef.current && destinationLatLngRef.current) {
+            fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
+        }
+    }
+
     return (
         <div className={styles.searchPosition}>
-            <SourceSearchBar sourceRef={sourceRef} userLocation={userLocation} getUserLocation={getUserLocation}/>
+            <SourceSearchBar 
+                sourceRef={sourceRef} 
+                userLocation={userLocation} 
+                getUserLocation={getUserLocation}
+                onUserLocationAsSource={onUserLocationAsSource}    
+            />
             <DestinationSearchBar destinationRef={destinationRef} />
         </div>
     )
 }
 
-function SourceSearchBar({ sourceRef, userLocation, getUserLocation }) {
+function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource }) {
     const geocodingLib = useMapsLibrary("geocoding");
     const map = useMap();
 
@@ -193,6 +213,7 @@ function SourceSearchBar({ sourceRef, userLocation, getUserLocation }) {
                 if(sourceRef.current && response?.results?.length) {
                     sourceRef.current.value = response.results[0].formatted_address;
                     console.log(response.results[0].formatted_address);
+                    onUserLocationAsSource(userLocation);
                 }
             }
         )
@@ -250,6 +271,8 @@ function Map() {
                     lat: userPosition.lat,
                     lng: userPosition.lng
                 })
+
+                // setDataFromDestinationCity(null);
 
             }, (error) => {
                 console.error("Error getting user location:",error);
