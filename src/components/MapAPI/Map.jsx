@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect} from "react"
 import styles from "./Map.module.css"
 
-import { useMap, useMapsLibrary, APIProvider, AdvancedMarker } from "@vis.gl/react-google-maps"
+import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 
 const placesLibrary = ["places"];
@@ -143,13 +143,34 @@ function Routing ({origin, destination, onRouteDetailsChange}) {
 }
 
 function GoToLocation({userLocation }) {
+    const markerLibrary = useMapsLibrary("marker");
     const map = useMap();
+    const userMarkerRef = useRef(null);
 
     useEffect(() => {
+        if (userMarkerRef.current) {
+            userMarkerRef.current.map = null;
+        }
+
         if (map && userLocation) {
             map.panTo(userLocation);
             map.setZoom(20);
-    }  }, [map, userLocation])
+        }
+
+        if (markerLibrary) {
+            const { AdvancedMarkerElement } = markerLibrary;
+            const userPinPoint = document.createElement("img");
+            userPinPoint.src = new URL("./../../assets/images/icon_userpointer.png", import.meta.url).href;
+            userPinPoint.style.width = "50px";
+            userPinPoint.style.height = "auto";
+            userMarkerRef.current = new AdvancedMarkerElement({
+                map,
+                position: userLocation,
+                title: "Your Location!",
+                content: userPinPoint
+            });
+        }
+    }, [map, userLocation])
 
     return null
 }
@@ -232,7 +253,7 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
                     const { AdvancedMarkerElement } = markerLibrary;
                     const destinationPinPoint = document.createElement("img");
                     destinationPinPoint.src = new URL("./../../assets/images/icon_endpointer.png", import.meta.url).href;
-                    destinationPinPoint.style.width = "30px";
+                    destinationPinPoint.style.width = "40px";
                     destinationPinPoint.style.height = "auto";
                     destinationMarkerRef.current = new AdvancedMarkerElement({
                         map,
