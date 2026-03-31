@@ -23,6 +23,7 @@ import Indicator from "../../components/indicator/Indicator";
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
+import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
 const fallbackHourly = [
   { time: "Now", temp: 14, icon: "01d", desc: "clear sky" },
@@ -301,7 +302,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
         setLoading(true);
         setError("");
 
-        const bundle = await getWeatherBundle("Mile End,GB");
+        const bundle = await getWeatherBundle(DEFAULT_LOCATION);
         const data = normalizeWeather(bundle);
         console.log("Normalized weather data:", data);
 

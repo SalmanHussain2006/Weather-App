@@ -17,6 +17,7 @@ import SettingsButton from "../../components/settingsButton/SettingsButton";
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS } from "../../constants/theme";
+import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
 function hexToRgba(hex, alpha) {
   const safeHex = hex?.replace("#", "") || "000000";
@@ -122,7 +123,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
         setLoading(true);
         setError("");
 
-        const bundle = await getWeatherBundle("Mile End,GB");
+        const bundle = await getWeatherBundle(DEFAULT_LOCATION);
         const data = normalizeWeather(bundle);
         console.log("Normalized weather data:", data);
 
