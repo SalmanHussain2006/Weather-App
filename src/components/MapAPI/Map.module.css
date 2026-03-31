@@ -1,0 +1,113 @@
+.sourceCity {
+    z-index: 1000;
+    position: relative;
+    width: 100%;
+    bottom: 0%;
+}
+
+.destinationCity {
+    z-index: 1000;
+    position: relative;
+    width: 100%;
+    bottom: 0%;
+}
+
+.searchPosition {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 10px 0px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sourceSearchBarContainer, .destinationSearchBarContainer {
+    position: relative;
+    width: auto;
+    height: 48px;
+    border-radius: 28px;
+    background: #FFFFFF;
+    z-index: 1000;
+    margin: 0px 10px;
+    transition: height 0.3s ease;
+    bottom: 0%;
+
+    display: grid;
+    grid-template-columns: 48px auto 48px;
+    grid-template-rows: 100%;
+    align-items: center;
+    gap: 4px;
+}
+
+.sourceSearchBarContainer {
+    grid-template-columns: 48px auto 48px 48px;
+}
+
+.sourceSearchBarContainer:focus-within, .destinationSearchBarContainer:focus-within {
+    height: 15rem;
+    align-items:flex-start;
+    grid-template-rows: 48px auto;
+}
+
+
+.searchInput {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    padding: 12px;
+    border-radius: 20px;
+    background: transparent;
+}
+
+.map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.threeLineIconContainer, .magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    align-items: center;
+}
+
+.magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.routeDetailsContainer {
+    position: absolute;
+    bottom: 96px;
+    width: auto;
+    max-width: 100%;
+    margin: 10px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: #FFFFFF; 
+    opacity: 0.8;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.routeDetailText {
+    font-size: 18px;
+}
+
+:global(.pac-container) {
+    box-shadow: none !important;
+}

@@ -1,5 +1,16 @@
-import Home from "./screens/Home/Home";
+// import Home from "./screens/Home/Home"
+// import End_Location from "./screens/End-Location/End_Location"
+import RouteMakerPage from "./screens/RouteMakerPage/routeMakerPage"
+import EndLocation from "./screens/End-Location/End_Location"
+// import "leaflet/dist/leaflet.css"
+import { useState, useEffect } from "react"
 
-export default function App() {
-  return <Home />;
+function App() {
+  return (
+    <>
+    <RouteMakerPage />
+    </>
+  );
 }
+
+export default App;
