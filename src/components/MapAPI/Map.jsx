@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect} from "react"
 import styles from "./Map.module.css"
 
-import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
+import { useMap, useMapsLibrary, APIProvider, AdvancedMarker } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 
 const placesLibrary = ['places']
@@ -57,16 +57,22 @@ function PinPointIcon() { /* clearly doesnt have a get user function here */
 function Routing ({origin, destination}) {
     const map = useMap();
     const routesLibrary = useMapsLibrary("routes");
-    const polylinesRef = useRef([])
+    const polylinesRef = useRef([]);
+    const lastRouteRecalcRef = useRef(0);
 
     useEffect(() => {
         let cancelledRequest = false;
+        polylinesRef.current = []
 
         if (routesLibrary && map && origin && destination){
             console.log("We have reached the Routing function!");
             const { Route } = routesLibrary;
 
             async function calculateRoute() {
+                const now = Date.now();
+                if (now - lastRouteRecalcRef.current < 30000) return;
+                lastRouteRecalcRef.current = now
+
                 console.log(origin);
                 console.log(destination);
                 const { routes } = await Route.computeRoutes({
@@ -117,7 +123,7 @@ function GoToLocation({userLocation }) {
     return null
 }
 
-function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation}) {
+function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation, hasGeocodedRef}) {
     const placesLibrary = useMapsLibrary('places');
     const sourceRef = useRef(null);
     const destinationRef = useRef(null);
@@ -191,29 +197,30 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
                 userLocation={userLocation} 
                 getUserLocation={getUserLocation}
                 onUserLocationAsSource={onUserLocationAsSource}    
+                hasGeocodedRef={hasGeocodedRef}
             />
             <DestinationSearchBar destinationRef={destinationRef} />
         </div>
     )
 }
 
-function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource }) {
+function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource, hasGeocodedRef}) {
     const geocodingLib = useMapsLibrary("geocoding");
     const map = useMap();
 
     useEffect(() => {
-        if(!geocodingLib || !map || !userLocation) return;
-        console.log(geocodingLib);
+        if (!geocodingLib || !map || !userLocation) return;
+        if (hasGeocodedRef.current) return;
         const geocoder = new geocodingLib.Geocoder();
         console.log(geocoder);
 
         geocoder.geocode({location : userLocation})
             .then(response => {
-                console.log(response);
                 if(sourceRef.current && response?.results?.length) {
                     sourceRef.current.value = response.results[0].formatted_address;
                     console.log(response.results[0].formatted_address);
                     onUserLocationAsSource(userLocation);
+                    hasGeocodedRef.current = true;
                 }
             }
         )
@@ -253,12 +260,30 @@ function Map() {
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
     const [userLocation, setUserLocation] = useState(null)
+    const [watchID, setWatchID] = useState(null);
+    const [trackingStatus, setTrackingStatus] = useState(null);
+    const lastLiveUpdateTime = useRef(0);
+    const hasGeocodedRef = useRef(false);
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
 
+    useEffect(() => {
+        trackRealTimeMovement();
+
+        return () => {
+            stopRealTimeMovementTrack();
+        }
+    }, [])
+
     function getUserLocation() {
+        hasGeocodedRef.current = false;
         if ("geolocation" in navigator) {
+            if (watchID) {
+                navigator.geolocation.clearWatch(watchID);
+                setWatchID(null);
+            }
+
             navigator.geolocation.getCurrentPosition( (position) => {
                 const userPosition = {
                     lat: position.coords.latitude,
@@ -282,6 +307,47 @@ function Map() {
         }
     }
 
+    function trackRealTimeMovement() {
+        if (!("geolocation" in navigator)) {
+            setTrackingStatus('denied');
+            return;
+        }
+
+        if (watchID) return;
+
+        const ID = navigator.geolocation.watchPosition( 
+            (position) => {
+                const now = Date.now();
+                const isTooSoon = now - lastLiveUpdateTime.current < 5000;
+
+                if (isTooSoon) return;
+
+                lastLiveUpdateTime.current = now;
+                setUserLocation({
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                })
+                setTrackingStatus('tracking');
+        }, (error) => {
+            console.log(error);
+            setTrackingStatus('denied');
+        },
+        {
+            enableHighAccuracy: true,
+            maximumAge: 10000,
+            timeout: 5000
+        })
+
+        setWatchID(ID);
+    }
+
+    function stopRealTimeMovementTrack() {
+        if (!watchID) return;
+        navigator.geolocation.clearWatch(watchID);
+        setWatchID(null);
+        setTrackingStatus('idle');
+    }
+
     return (
         <div className={styles.map} id="map">
             <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
@@ -303,6 +369,11 @@ function Map() {
                             destination={dataFromDestinationCity}
                         />
                     ) : null}
+                    {/* {userLocation && (
+                        <AdvancedMarker
+                            position={userLocation}
+                        />
+                    )} */}
                     <GoToLocation userLocation={userLocation} />
                 </GoogleMap>
                 <PlacesSearch
@@ -310,6 +381,7 @@ function Map() {
                     onDestinationChange={setDataFromDestinationCity}
                     userLocation={userLocation}
                     getUserLocation={getUserLocation}
+                    hasGeocodedRef={hasGeocodedRef}
                 />
             </APIProvider>
         </div>
