@@ -91,10 +91,15 @@
 .routeDetailsContainer {
     position: absolute;
     z-index: 1000000;
-    margin: auto;
-    width: 100%;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.8);
+    bottom: 96px;
+    width: auto;
+    max-width: 100%;
+    margin: 10px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: #FFFFFF; 
+    opacity: 0.8;
+
     display: flex;
     justify-content: center;
     gap: 20px;

@@ -67,7 +67,7 @@ function RouteDetails({distance, duration}) {
     )
 }
 
-function Routing ({origin, destination}) {
+function Routing ({origin, destination, onRouteDetailsChange}) {
     const map = useMap();
     const routesLibrary = useMapsLibrary("routes");
     const polylinesRef = useRef([])
@@ -86,7 +86,7 @@ function Routing ({origin, destination}) {
                     origin: origin,
                     destination: destination,
                     travelMode: "DRIVING",
-                    fields: ["path", ["distanceMeters", "durationMillis"], "localizedValues"]
+                    fields: ["path", "distanceMeters", "durationMillis", "localizedValues"]
                 })
 
                 if (cancelledRequest) return;
@@ -103,19 +103,24 @@ function Routing ({origin, destination}) {
                 console.log(route.localizedValues);
                 console.log(route.localizedValues.distance);
                 console.log(route.localizedValues.duration);
-
-                <RouteDetails distance={route.localizedValues.distance} duration={route.localizedValues.duration} />
+                onRouteDetailsChange({
+                    distance: route.localizedValues.distance?.text ?? route.localizedValues.distance,
+                    duration: route.localizedValues.duration?.text ?? route.localizedValues.duration
+                });
             }
 
             calculateRoute()
+        } else {
+            onRouteDetailsChange(null);
         }
 
     return () => {
         cancelledRequest = true;
         polylinesRef.current.forEach(p => p.setMap(null));
         polylinesRef.current = [];
+        onRouteDetailsChange(null);
         
-    }}, [map, routesLibrary, origin, destination])
+    }}, [map, routesLibrary, origin, destination, onRouteDetailsChange])
 
     return null
 }
@@ -138,9 +143,9 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
     const sourceRef = useRef(null);
     const destinationRef = useRef(null);
     const destinationMarkerRef = useRef(null);
-    const map = useMap();
     const sourceLatLngRef = useRef(null);
     const destinationLatLngRef = useRef(null);
+    const map = useMap();
 
     useEffect(() => {
         if (!placesLibrary) return;
@@ -220,13 +225,13 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
 
     return (
         <div className={styles.searchPosition}>
-            <SourceSearchBar 
+            <DestinationSearchBar destinationRef={destinationRef} />
+            <SourceSearchBar
                 sourceRef={sourceRef} 
                 userLocation={userLocation} 
                 getUserLocation={getUserLocation}
                 onUserLocationAsSource={onUserLocationAsSource}    
             />
-            <DestinationSearchBar destinationRef={destinationRef} />
         </div>
     )
 }
@@ -234,6 +239,7 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
 function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource }) {
     const geocodingLib = useMapsLibrary("geocoding");
     const map = useMap();
+
 
     useEffect(() => {
         if(!geocodingLib || !map || !userLocation) return;
@@ -287,6 +293,7 @@ function Map() {
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
     const [userLocation, setUserLocation] = useState(null)
+    const [routeDetails, setRouteDetails] = useState(null)
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
@@ -331,15 +338,23 @@ function Map() {
                         <Routing
                             origin={dataFromSourceCity}
                             destination={dataFromDestinationCity}
+                            onRouteDetailsChange={setRouteDetails}
                         />
                     ) : userLocation && dataFromDestinationCity ? (
                         <Routing
                             origin={userLocation}
                             destination={dataFromDestinationCity}
+                            onRouteDetailsChange={setRouteDetails}
                         />
                     ) : null}
                     <GoToLocation userLocation={userLocation} />
                 </GoogleMap>
+                {routeDetails ? (
+                    <RouteDetails 
+                        distance={routeDetails.distance}
+                        duration={routeDetails.duration} 
+                    />
+                ) : null}
                 <PlacesSearch
                     onSourceChange={setDataFromSourceCity}
                     onDestinationChange={setDataFromDestinationCity}
