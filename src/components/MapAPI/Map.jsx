@@ -11,10 +11,22 @@ function ThreeLineIcon() {
         <div className={styles.threeLineIconContainer}>
             <div className={styles.threeLineIcon}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="#606060"/>
+                    <path d="M 3 18 V 16 H 21 V 18 H 3 Z M 3 13 V 11 H 21 V 13 H 3 Z M 3 8 V 6 H 21 V 8 H 3 Z" fill="#606060"/>
                 </svg>
             </div>
         </div>
+    );
+}
+
+function BackArrowIcon({goBack}) {
+    return (
+        <button type="button" className={styles.backArrowIconContainer} onClick={goBack}>
+            <div className={styles.backArrowIcon}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M14.75 5.75L8.5 12L14.75 18.25" fill="#606060"/>
+                </svg>
+            </div>
+        </button>
     );
 }
 
@@ -30,7 +42,7 @@ function MagnifyingIcon() {
     );
 }
 
-function PinPointIconTMP({ getUserLocation }) { /* has the get user function */
+function PinPointIcon({getUserLocation}) { /* has the get user function */
     return (
         <button type="button" className={styles.pinPointIconContainer} onClick={getUserLocation}>
             <div className={styles.pinPointIcon}>
@@ -42,7 +54,7 @@ function PinPointIconTMP({ getUserLocation }) { /* has the get user function */
     );
 }
 
-function PinPointIcon() { /* clearly doesnt have a get user function here */
+/*function PinPointIcon() {  
     return (
         <button type="button" className={styles.pinPointIconContainer}>
             <div className={styles.pinPointIcon}>
@@ -52,7 +64,7 @@ function PinPointIcon() { /* clearly doesnt have a get user function here */
             </div>
         </button>
     );
-}
+}*/
 
 function RouteDetails({distance, duration}) {
     return (
@@ -119,7 +131,6 @@ function Routing ({origin, destination, onRouteDetailsChange}) {
         polylinesRef.current.forEach(p => p.setMap(null));
         polylinesRef.current = [];
         onRouteDetailsChange(null);
-        
     }}, [map, routesLibrary, origin, destination, onRouteDetailsChange])
 
     return null
@@ -137,7 +148,7 @@ function GoToLocation({userLocation }) {
     return null
 }
 
-function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation}) {
+function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation, onClearRoute}) {
     const placesLibrary = useMapsLibrary("places");
     const markerLibrary = useMapsLibrary("marker");
     const sourceRef = useRef(null);
@@ -145,66 +156,98 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
     const destinationMarkerRef = useRef(null);
     const sourceLatLngRef = useRef(null);
     const destinationLatLngRef = useRef(null);
+    const [showSourceSearchBar, setShowSourceSearchBar] = useState(false); 
     const map = useMap();
 
+    function goBackToDestinationSearchBar() {
+        clearRoute();
+        setShowSourceSearchBar(false);
+    }
+
+    function clearRoute() {
+        sourceLatLngRef.current = null;
+        destinationLatLngRef.current = null;
+        onClearRoute(); 
+        if (sourceRef.current) {
+            sourceRef.current.value = "";
+        }
+        if (destinationRef.current) {
+            destinationRef.current.value = "";
+        }
+        if (destinationMarkerRef.current) {
+            destinationMarkerRef.current.map = null;
+            destinationMarkerRef.current = null;
+        }
+    }
+
     useEffect(() => {
-        if (!placesLibrary) return;
+        if (!placesLibrary || !map) return;
 
-        const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
-        const sourceListener = sourceAuto.addListener("place_changed", () => {
-            const place = sourceAuto.getPlace();
-            if (!place?.geometry) return;
+        let sourceListener = null;
+        let destinationListener = null;
 
-            sourceLatLngRef.current = {
-                lat: place.geometry.location.lat(),
-                lng: place.geometry.location.lng()
-            }
-            onSourceChange(sourceLatLngRef.current);
+        if (showSourceSearchBar && sourceRef.current) {
+            const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
+            sourceListener = sourceAuto.addListener("place_changed", () => {
+                const place = sourceAuto.getPlace();
+                if (!place?.geometry) return;
 
-            if (sourceLatLngRef.current && destinationLatLngRef.current) {
-                fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
-            }
-        })
+                sourceLatLngRef.current = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                };
+                onSourceChange(sourceLatLngRef.current);
 
-        const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
-        const destinationListener = destinationAuto.addListener("place_changed", () => {
-            const place = destinationAuto.getPlace();
-            if (!place?.geometry) return;
-
-            destinationLatLngRef.current = {
-                lat: place.geometry.location.lat(),
-                lng: place.geometry.location.lng()
-            }
-
-            if (destinationMarkerRef.current) {
-                destinationMarkerRef.current.setMap(null);
-            }
-
-            onDestinationChange(destinationLatLngRef.current)
-
-            const { AdvancedMarkerElement } = markerLibrary;
-            const destinationPinPoint = document.createElement("img");
-            destinationPinPoint.src = new URL("./../../assets/images/icon_endpointer.png", import.meta.url).href;
-            destinationPinPoint.style.width = "30px";
-            destinationPinPoint.style.height = "auto";
-            destinationMarkerRef.current = new AdvancedMarkerElement({
-                map, 
-                position: destinationLatLngRef.current,
-                title: "Destination here!",
-                content: destinationPinPoint
+                if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                    fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
+                }
             });
-
-            if (sourceLatLngRef.current && destinationLatLngRef.current) {
-                fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
-            }
-        })
-
-        return () => {
-            sourceListener.remove();
-            destinationListener.remove();
         }
 
-    }, [placesLibrary, map])
+        if (!showSourceSearchBar && destinationRef.current) {
+            const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
+            destinationListener = destinationAuto.addListener("place_changed", () => {
+                const place = destinationAuto.getPlace();
+                if (!place?.geometry) return;
+
+                destinationLatLngRef.current = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                };
+
+                if (destinationMarkerRef.current) {
+                    destinationMarkerRef.current.map = null;
+                }
+
+                onDestinationChange(destinationLatLngRef.current);
+                setShowSourceSearchBar(true);
+
+                if (markerLibrary) {
+                    const { AdvancedMarkerElement } = markerLibrary;
+                    const destinationPinPoint = document.createElement("img");
+                    destinationPinPoint.src = new URL("./../../assets/images/icon_endpointer.png", import.meta.url).href;
+                    destinationPinPoint.style.width = "30px";
+                    destinationPinPoint.style.height = "auto";
+                    destinationMarkerRef.current = new AdvancedMarkerElement({
+                        map,
+                        position: destinationLatLngRef.current,
+                        title: "Destination here!",
+                        content: destinationPinPoint
+                    });
+                }
+
+                if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                    fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
+                }
+            });
+        }
+
+        return () => {
+            if (sourceListener) sourceListener.remove();
+            if (destinationListener) destinationListener.remove();
+        }
+
+    }, [placesLibrary, markerLibrary, map, onDestinationChange, onSourceChange, showSourceSearchBar])
 
 
     function fitMapBounds(sourceLatLng, destinationLatLng, map) {
@@ -225,18 +268,22 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
 
     return (
         <div className={styles.searchPosition}>
-            <DestinationSearchBar destinationRef={destinationRef} />
-            <SourceSearchBar
-                sourceRef={sourceRef} 
-                userLocation={userLocation} 
-                getUserLocation={getUserLocation}
-                onUserLocationAsSource={onUserLocationAsSource}    
-            />
+            {showSourceSearchBar ? (
+                <SourceSearchBar
+                    sourceRef={sourceRef} 
+                    userLocation={userLocation} 
+                    getUserLocation={getUserLocation}
+                    onUserLocationAsSource={onUserLocationAsSource}
+                    goBack={goBackToDestinationSearchBar}
+                />
+            ) : (
+                <DestinationSearchBar destinationRef={destinationRef} />
+            )}
         </div>
     )
 }
 
-function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource }) {
+function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource, goBack }) {
     const geocodingLib = useMapsLibrary("geocoding");
     const map = useMap();
 
@@ -261,14 +308,14 @@ function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocat
 
     return (
         <div className={styles.sourceSearchBarContainer}> 
-            <ThreeLineIcon />
+            <BackArrowIcon goBack={goBack}/>
             <input className={styles.searchInput}
                 ref={sourceRef}
                 id="source-city-input"
                 type="text"
                 placeholder="Entering starting point..."
             />
-            <PinPointIconTMP getUserLocation={getUserLocation} />
+            <PinPointIcon getUserLocation={getUserLocation} />
             <MagnifyingIcon />
         </div>
     );
@@ -323,6 +370,12 @@ function Map() {
         }
     }
 
+    function clearRoute() {
+        setDataFromSourceCity(null);
+        setDataFromDestinationCity(null);
+        setRouteDetails(null);
+    }
+
     return (
         <div className={styles.map} id="map">
             <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
@@ -360,6 +413,7 @@ function Map() {
                     onDestinationChange={setDataFromDestinationCity}
                     userLocation={userLocation}
                     getUserLocation={getUserLocation}
+                    onClearRoute={clearRoute}
                 />
             </APIProvider>
         </div>

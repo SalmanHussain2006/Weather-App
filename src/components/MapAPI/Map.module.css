@@ -73,7 +73,7 @@
     z-index: 1;
 }
 
-.threeLineIconContainer, .magnifyingIconContainer, .pinPointIconContainer {
+.threeLineIconContainer, .magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
     display: flex;
     width: 48px;
     height: 48px;
@@ -81,7 +81,7 @@
     align-items: center;
 }
 
-.magnifyingIconContainer, .pinPointIconContainer {
+.magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
     border: none;
     padding: 0;
     background: transparent;
@@ -90,7 +90,6 @@
 
 .routeDetailsContainer {
     position: absolute;
-    z-index: 1000000;
     bottom: 96px;
     width: auto;
     max-width: 100%;
