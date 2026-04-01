@@ -43,7 +43,17 @@ export default function Notifications({
       const nextValue = !prev[key];
 
       if (key === "drivingAlerts") {
-        showToast(nextValue ? "Driving alerts enabled" : "Driving alerts disabled");
+        showToast(
+          nextValue ? "Driving alerts enabled" : "Driving alerts disabled"
+        );
+      }
+
+      if (key === "weatherAlerts") {
+        showToast(
+          nextValue
+            ? "Severe weather alerts enabled"
+            : "Severe weather alerts disabled"
+        );
       }
 
       return {
@@ -65,7 +75,11 @@ export default function Notifications({
             ←
           </button>
           <h1 className="notifications-title">Notifications</h1>
-          <button className="notifications-icon-button" onClick={onClose} type="button">
+          <button
+            className="notifications-icon-button"
+            onClick={onClose}
+            type="button"
+          >
             ×
           </button>
         </div>

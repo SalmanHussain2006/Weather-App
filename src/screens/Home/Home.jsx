@@ -19,7 +19,6 @@ const DEFAULT_NOTIFICATION_SETTINGS = {
   weatherAlerts: true,
 };
 
-// Main home page component displaying everything from map to weather info to settings panel. 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -62,7 +61,9 @@ export default function Home() {
       <Map overlaySettings={overlaySettings} distanceUnit={distanceUnit} />
 
       <div
-        className={`${styles.screenLayer} ${isFullScreen ? styles.planningHidden : styles.planningVisible}`}
+        className={`${styles.screenLayer} ${
+          isFullScreen ? styles.planningHidden : styles.planningVisible
+        }`}
       >
         <PlanningPage
           isFullScreen={false}
@@ -72,7 +73,9 @@ export default function Home() {
       </div>
 
       <div
-        className={`${styles.screenLayer} ${isFullScreen ? styles.fullForecastVisible : styles.fullForecastHidden}`}
+        className={`${styles.screenLayer} ${
+          isFullScreen ? styles.fullForecastVisible : styles.fullForecastHidden
+        }`}
       >
         <FullForecast
           isFullScreen={isFullScreen}

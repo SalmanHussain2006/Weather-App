@@ -24,7 +24,6 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
-// fallback data if API calls fail or return empty somehow
 const fallbackHourly = [
   { time: "Now", temp: 14, icon: "01d", desc: "clear sky" },
   { time: "5PM", temp: 14, icon: "02d", desc: "few clouds" },
@@ -43,33 +42,24 @@ const fallbackDaily = [
   { day: "Sun", desc: "Rainy", icon: "10d", temps: "2° | 9°" },
 ];
 
-// function to get all weather icons we have made
 function getLocalWeatherIcon(iconCode = "01d") {
   const iconMap = {
     "01d": daySunnyIcon,
     "01n": nightIcon,
-
     "02d": sunnyCloudyIcon,
     "02n": nightCloudyIcon,
-
     "03d": dayCloudyIcon,
     "03n": nightCloudyIcon,
-
     "04d": dayCloudyIcon,
     "04n": nightCloudyIcon,
-
     "09d": heavyRainIcon,
     "09n": heavyRainIcon,
-
     "10d": heavyRainIcon,
     "10n": heavyRainIcon,
-
     "11d": lightningRainIcon,
     "11n": lightningRainIcon,
-
     "13d": snow,
     "13n": snow,
-
     "50d": dayCloudyIcon,
     "50n": nightCloudyIcon,
   };
@@ -77,7 +67,6 @@ function getLocalWeatherIcon(iconCode = "01d") {
   return iconMap[iconCode] || daySunnyIcon;
 }
 
-// gets weather icon for main top display
 function getTopWeatherIcon(iconCode = "01d") {
   if (iconCode === "01d") return largeSunIcon;
   return getLocalWeatherIcon(iconCode);
@@ -90,7 +79,6 @@ function getHumidityLabel(humidity) {
   return "HIGH";
 }
 
-// Derive driving risk (0 = safe/blue, 100 = dangerous/dark red)
 function getDrivingRisk(windKmh, visibilityKm) {
   const wind = parseFloat(windKmh) || 0;
   const vis = parseFloat(visibilityKm) || 10;
@@ -256,6 +244,39 @@ function getDateLabel() {
   }).format(now);
 }
 
+function getSevereWeatherType(weather) {
+  const desc = String(weather?.currentDesc || "").toLowerCase();
+  const windKmh = parseFloat(weather?.windKmh) || 0;
+  const visibilityKm = parseFloat(weather?.visibilityKm) || 10;
+  const rainMm =
+    parseFloat(weather?.rainLast24Mm ?? weather?.forecastRainNext24Mm) || 0;
+  const tempMin = parseFloat(weather?.tempMin);
+  const currentTemp = parseFloat(weather?.currentTemp);
+
+  if (desc.includes("thunder")) return "Thunderstorm";
+  if (desc.includes("snow") && (visibilityKm <= 3 || windKmh >= 35)) return "Snow";
+  if ((desc.includes("rain") || rainMm >= 8) && (rainMm >= 8 || visibilityKm <= 3)) {
+    return "Rain";
+  }
+  if (desc.includes("mist") || desc.includes("fog") || visibilityKm <= 2) {
+    return "Fog";
+  }
+  if (windKmh >= 50) return "Wind";
+  if (
+    (!Number.isNaN(tempMin) && tempMin <= 0) ||
+    (!Number.isNaN(currentTemp) && currentTemp <= 0 && visibilityKm <= 5)
+  ) {
+    return "Ice";
+  }
+
+  return null;
+}
+
+function getSevereWeatherMessage(weatherType) {
+  if (!weatherType) return "";
+  return `${weatherType} is severe in your location.`;
+}
+
 export default function FullForecast({
   isFullScreen,
   onToggleScreen,
@@ -270,6 +291,7 @@ export default function FullForecast({
   const [toastMessage, setToastMessage] = useState("");
 
   const lastDrivingAlertLevelRef = useRef(null);
+  const lastWeatherAlertTypeRef = useRef(null);
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
@@ -288,8 +310,8 @@ export default function FullForecast({
           lng: position.coords.longitude,
         });
       },
-      (error) => {
-        console.log("Geolocation unavailable:", error);
+      (geoError) => {
+        console.log("Geolocation unavailable:", geoError);
       },
       {
         enableHighAccuracy: true,
@@ -419,8 +441,6 @@ export default function FullForecast({
   useEffect(() => {
     if (!notificationSettings?.drivingAlerts) {
       lastDrivingAlertLevelRef.current = null;
-      setToastMessage("");
-      clearTimeout(toastTimerRef.current);
       return;
     }
 
@@ -439,24 +459,53 @@ export default function FullForecast({
         "Driving risk is high! Exercise caution, especially on exposed roads.";
     }
 
-    if (nextLevel && lastDrivingAlertLevelRef.current !== nextLevel) {
-      setToastMessage(nextMessage);
-      lastDrivingAlertLevelRef.current = nextLevel;
-
-      clearTimeout(toastTimerRef.current);
-      toastTimerRef.current = setTimeout(() => {
-        setToastMessage("");
-      }, 3000);
-
+    if (!nextLevel) {
+      lastDrivingAlertLevelRef.current = null;
       return;
     }
 
-    if (!nextLevel) {
-      lastDrivingAlertLevelRef.current = null;
-      setToastMessage("");
-      clearTimeout(toastTimerRef.current);
+    if (lastDrivingAlertLevelRef.current === nextLevel) {
+      return;
     }
+
+    lastDrivingAlertLevelRef.current = nextLevel;
+
+    clearTimeout(toastTimerRef.current);
+    setToastMessage(nextMessage);
+
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage("");
+    }, 3000);
   }, [drivingRisk, notificationSettings, loading, weather]);
+
+  useEffect(() => {
+    if (!notificationSettings?.weatherAlerts) {
+      lastWeatherAlertTypeRef.current = null;
+      return;
+    }
+
+    if (loading || !weather) return;
+
+    const severeWeatherType = "Rain";
+
+    if (!severeWeatherType) {
+      lastWeatherAlertTypeRef.current = null;
+      return;
+    }
+
+    if (lastWeatherAlertTypeRef.current === severeWeatherType) {
+      return;
+    }
+
+    lastWeatherAlertTypeRef.current = severeWeatherType;
+
+    clearTimeout(toastTimerRef.current);
+    setToastMessage(getSevereWeatherMessage(severeWeatherType));
+
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage("");
+    }, 3000);
+  }, [weather, loading, notificationSettings]);
 
   function ForecastRow({ day, desc, icon, temps }) {
     return (
