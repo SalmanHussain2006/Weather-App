@@ -12,6 +12,7 @@ import DrivingMode from "./driving-mode/driving-mode";
 import Preferences from "./preferences/preferences";
 import Notification from "./notifications/notifications";
 import General from "./general/general";
+import useKeepScreenOn from "./general/useKeepScreenOn";
 import HelpFaq from "./help-and-faq/help-and-faq";
 import About from "./about/about";
 
@@ -42,8 +43,6 @@ const DEFAULT_REPORT_SETTINGS = {
 
 const DEFAULT_NOTIFICATION_SETTINGS = {
   drivingAlerts: true,
-  trafficAlerts: true,
-  hazardAlerts: true,
   weatherAlerts: true,
 };
 
@@ -57,16 +56,21 @@ const DEFAULT_OVERLAY_SETTINGS = {
   windDirection: true,
 };
 
+const PAGE_TRANSITION_MS = 320;
+
 export default function SettingsPanel({
   isOpen = false,
   onClose = () => {},
 }) {
   const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [currentPage, setCurrentPage] = useState("settings");
+
+  const [pageStack, setPageStack] = useState(["settings"]);
+  const [transition, setTransition] = useState(null);
 
   const openTimerRef = useRef(null);
   const closeTimerRef = useRef(null);
+  const pageTimerRef = useRef(null);
 
   const [selectedVehicle, setSelectedVehicle] = useState(() => {
     const saved = localStorage.getItem("selectedVehicle");
@@ -93,6 +97,8 @@ export default function SettingsPanel({
     return saved ? JSON.parse(saved) : DEFAULT_PREVENT_AUTO_LOCK;
   });
 
+  useKeepScreenOn(preventAutoLock);
+
   const [overlaySettings, setOverlaySettings] = useState(() => {
     const saved = localStorage.getItem("overlaySettings");
     return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
@@ -117,7 +123,8 @@ export default function SettingsPanel({
 
     closeTimerRef.current = setTimeout(() => {
       setShouldRender(false);
-      setCurrentPage("settings");
+      setPageStack(["settings"]);
+      setTransition(null);
     }, 320);
 
     return () => {
@@ -130,6 +137,7 @@ export default function SettingsPanel({
     return () => {
       clearTimeout(openTimerRef.current);
       clearTimeout(closeTimerRef.current);
+      clearTimeout(pageTimerRef.current);
     };
   }, []);
 
@@ -153,93 +161,85 @@ export default function SettingsPanel({
   }, [distanceUnit]);
 
   useEffect(() => {
-    localStorage.setItem(
-      "preventAutoLock",
-      JSON.stringify(preventAutoLock)
-    );
+    localStorage.setItem("preventAutoLock", JSON.stringify(preventAutoLock));
   }, [preventAutoLock]);
 
   useEffect(() => {
-    localStorage.setItem(
-      "overlaySettings",
-      JSON.stringify(overlaySettings)
-    );
+    localStorage.setItem("overlaySettings", JSON.stringify(overlaySettings));
   }, [overlaySettings]);
 
   if (!shouldRender) return null;
 
-  const items = [
-    {
-      label: "Driving Mode",
-      icon: driveIcon,
-      color: "#22b8eb",
-      subtitle: `Selected: ${selectedVehicle}`,
-    },
-    {
-      label: "Preferences",
-      icon: tickIcon,
-      className: "preferences",
-      color: "#0aa33a",
-    },
-    { label: "Notifications", icon: notificationIcon, color: "#be63e8" },
-    { label: "General", icon: settingsIcon, color: "#1bc9dc" },
-    { label: "Help & FAQ", icon: questionIcon, color: "#4c74ea" },
-    { label: "About", icon: infoIcon, color: "#1ab5df" },
-  ];
+  const currentPage = pageStack[pageStack.length - 1];
 
-  const wrapperClassName = `settings-wrapper ${isVisible ? "open" : "closing"}`;
+  function navigateTo(nextPage) {
+    if (transition || nextPage === currentPage) return;
 
-  if (currentPage === "driving-mode") {
-    return (
-      <div className={wrapperClassName} onClick={onClose}>
-        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+    setTransition({
+      from: currentPage,
+      to: nextPage,
+      direction: "forward",
+    });
+
+    pageTimerRef.current = setTimeout(() => {
+      setPageStack((prev) => [...prev, nextPage]);
+      setTransition(null);
+    }, PAGE_TRANSITION_MS);
+  }
+
+  function goBack() {
+    if (transition || pageStack.length <= 1) return;
+
+    const previousPage = pageStack[pageStack.length - 2];
+
+    setTransition({
+      from: currentPage,
+      to: previousPage,
+      direction: "back",
+    });
+
+    pageTimerRef.current = setTimeout(() => {
+      setPageStack((prev) => prev.slice(0, -1));
+      setTransition(null);
+    }, PAGE_TRANSITION_MS);
+  }
+
+  function renderPage(page) {
+    switch (page) {
+      case "driving-mode":
+        return (
           <DrivingMode
-            onBack={() => setCurrentPage("settings")}
+            onBack={goBack}
             onClose={onClose}
             selectedVehicle={selectedVehicle}
             onSelectVehicle={setSelectedVehicle}
           />
-        </div>
-      </div>
-    );
-  }
+        );
 
-  if (currentPage === "preferences") {
-    return (
-      <div className={wrapperClassName} onClick={onClose}>
-        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+      case "preferences":
+        return (
           <Preferences
-            onBack={() => setCurrentPage("settings")}
+            onBack={goBack}
             onClose={onClose}
-            reportSettings={reportSettings}
-            setReportSettings={setReportSettings}
+            overlaySettings={overlaySettings}
+            setOverlaySettings={setOverlaySettings}
           />
-        </div>
-      </div>
-    );
-  }
+        );
 
-  if (currentPage === "notifications") {
-    return (
-      <div className={wrapperClassName} onClick={onClose}>
-        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+      case "notifications":
+        return (
           <Notification
-            onBack={() => setCurrentPage("settings")}
+            onBack={goBack}
             onClose={onClose}
             notificationSettings={notificationSettings}
             setNotificationSettings={setNotificationSettings}
           />
-        </div>
-      </div>
-    );
-  }
+        );
 
-  if (currentPage === "general") {
-    return (
-      <div className={wrapperClassName} onClick={onClose}>
-        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
+      case "general":
+        return (
           <General
-            onBack={() => setCurrentPage("settings")}
+            onBack={goBack}
             onClose={onClose}
             distanceUnit={distanceUnit}
             setDistanceUnit={setDistanceUnit}
@@ -248,81 +248,158 @@ export default function SettingsPanel({
             overlaySettings={overlaySettings}
             setOverlaySettings={setOverlaySettings}
           />
-        </div>
-      </div>
-    );
+        );
+
+      case "help-faq":
+        return (
+          <HelpFaq
+            onBack={goBack}
+            onClose={onClose}
+          />
+        );
+
+      case "about":
+        return (
+          <About
+            onBack={goBack}
+            onClose={onClose}
+          />
+        );
+
+      default:
+        return (
+          <SettingsHome
+            selectedVehicle={selectedVehicle}
+            onNavigate={navigateTo}
+            onClose={onClose}
+          />
+        );
+    }
   }
 
-  if (currentPage === "help-faq") {
-    return (
-      <div className={wrapperClassName} onClick={onClose}>
-        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
-          <HelpFaq 
-          onBack={() => setCurrentPage("settings")} 
-          onClose={onClose}
-          />
-        </div>
-      </div>
-    );
+  function getPageClass(role) {
+    if (!transition) {
+      return "settings-page settings-page-active";
+    }
+
+    const isForward = transition.direction === "forward";
+
+    if (role === "from") {
+      return `settings-page ${
+        isForward
+          ? "settings-page-exit-left"
+          : "settings-page-exit-right"
+      }`;
+    }
+
+    return `settings-page ${
+      isForward
+        ? "settings-page-enter-right"
+        : "settings-page-enter-left"
+    }`;
   }
 
-  if (currentPage === "about") {
-    return (
-      <div className={wrapperClassName} onClick={onClose}>
-        <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
-          <About 
-          onBack={() => setCurrentPage("settings")}
-          onClose={onClose}
-          />
-        </div>
-      </div>
-    );
-  }
+  const wrapperClassName = `settings-wrapper ${isVisible ? "open" : "closing"}`;
 
   return (
     <div className={wrapperClassName} onClick={onClose}>
       <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="settings-header">
-          <button className="icon-button" onClick={onClose} type="button">
-            ←
-          </button>
-          <h1 className="settings-title">Settings</h1>
-          <button className="icon-button" onClick={onClose} type="button">
-            ×
-          </button>
-        </div>
-
-        <div className="settings-list">
-          {items.map((item, index) => (
-            <div
-              key={item.label}
-              className={`settings-row ${index === 0 ? "first" : ""}`}
-              onClick={() => {
-                if (item.label === "Driving Mode") setCurrentPage("driving-mode");
-                if (item.label === "Preferences") setCurrentPage("preferences");
-                if (item.label === "Notifications") setCurrentPage("notifications");
-                if (item.label === "General") setCurrentPage("general");
-                if (item.label === "Help & FAQ") setCurrentPage("help-faq");
-                if (item.label === "About") setCurrentPage("about");
-              }}
-            >
-              <div
-                className="settings-circle"
-                style={{ background: item.color }}
-              >
-                <img src={item.icon} alt={item.label} className={item.className} />
+        <div className="settings-page-viewport">
+          {transition ? (
+            <>
+              <div className={getPageClass("from")}>
+                {renderPage(transition.from)}
               </div>
 
-              <div className="settings-text">
-                <span className="settings-label">{item.label}</span>
-                {item.subtitle && (
-                  <span className="settings-subtitle">{item.subtitle}</span>
-                )}
+              <div className={getPageClass("to")}>
+                {renderPage(transition.to)}
               </div>
+            </>
+          ) : (
+            <div className="settings-page settings-page-active">
+              {renderPage(currentPage)}
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>
+  );
+}
+
+function SettingsHome({ selectedVehicle, onNavigate, onClose }) {
+  const items = [
+    {
+      label: "Driving Mode",
+      icon: driveIcon,
+      color: "#22b8eb",
+      subtitle: `Selected: ${selectedVehicle}`,
+      page: "driving-mode",
+    },
+    {
+      label: "Preferences",
+      icon: tickIcon,
+      className: "preferences",
+      color: "#0aa33a",
+      page: "preferences",
+    },
+    {
+      label: "Notifications",
+      icon: notificationIcon,
+      color: "#be63e8",
+      page: "notifications",
+    },
+    {
+      label: "General",
+      icon: settingsIcon,
+      color: "#1bc9dc",
+      page: "general",
+    },
+    {
+      label: "Help & FAQ",
+      icon: questionIcon,
+      color: "#4c74ea",
+      page: "help-faq",
+    },
+    {
+      label: "About",
+      icon: infoIcon,
+      color: "#1ab5df",
+      page: "about",
+    },
+  ];
+
+  return (
+    <>
+      <div className="settings-header">
+        <h1 className="settings-title">Settings</h1>
+        <button className="icon-button" onClick={onClose} type="button">
+          ×
+        </button>
+      </div>
+
+      <div className="settings-list">
+        {items.map((item, index) => (
+          <div
+            key={item.label}
+            className={`settings-row ${index === 0 ? "first" : ""}`}
+            onClick={() => onNavigate(item.page)}
+          >
+            <div
+              className="settings-circle"
+              style={{ background: item.color }}
+            >
+              <img src={item.icon} alt={item.label} className={item.className} />
+            </div>
+
+            <div className="settings-text">
+              <span className="settings-label">{item.label}</span>
+              {item.subtitle && (
+                <span className="settings-subtitle">{item.subtitle}</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

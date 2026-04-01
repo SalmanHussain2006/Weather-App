@@ -1,6 +1,4 @@
-import { useState } from "react";
 import "./general.css";
-import Overlays from "./overlays/overlays";
 
 export default function General({
   onBack,
@@ -9,22 +7,7 @@ export default function General({
   setDistanceUnit,
   preventAutoLock,
   setPreventAutoLock,
-  overlaySettings,
-  setOverlaySettings,
 }) {
-  const [showOverlaysPage, setShowOverlaysPage] = useState(false);
-
-  if (showOverlaysPage) {
-    return (
-      <Overlays
-        onBack={() => setShowOverlaysPage(false)}
-        onClose={onClose}
-        overlaySettings={overlaySettings}
-        setOverlaySettings={setOverlaySettings}
-      />
-    );
-  }
-
   return (
     <div className="general-wrapper">
       <div className="general-panel">
@@ -77,7 +60,7 @@ export default function General({
 
           <div className="general-row">
             <div className="general-text">
-              <div className="general-row-title">Prevent auto-lock</div>
+              <div className="general-row-title">Stay awake while using app</div>
             </div>
 
             <button
@@ -90,16 +73,6 @@ export default function General({
               <span className="general-toggle-knob" />
             </button>
           </div>
-
-          <button
-            type="button"
-            className="general-row general-button-row"
-            onClick={() => setShowOverlaysPage(true)}
-          >
-            <div className="general-text">
-              <div className="general-row-title">Overlays</div>
-            </div>
-          </button>
         </div>
       </div>
     </div>

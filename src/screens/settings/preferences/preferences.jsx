@@ -1,156 +1,89 @@
-import { useState } from "react";
 import "./preferences.css";
 
-import cameraIcon from "../../../assets/icons/camera_icon.png";
-import levelCrossingIcon from "../../../assets/icons/level_crossing_icon.png";
-import trafficIcon from "../../../assets/icons/traffic_icon.png";
-import hazardsIcon from "../../../assets/icons/hazard_icon.png";
-import badWeatherIcon from "../../../assets/icons/bad_weather_icon.png";
+const items = [
+  {
+    key: "rainIntensity",
+    title: "Rain intensity",
+    subtitle: "Show rainfall intensity as a map overlay",
+  },
+  {
+    key: "snowAccumulation",
+    title: "Snow accumulation",
+    subtitle: "Show snow buildup as a map overlay",
+  },
+  {
+    key: "windSpeed",
+    title: "Wind speed",
+    subtitle: "Show wind speed as a map overlay",
+  },
+  {
+    key: "windDirection",
+    title: "Wind direction",
+    subtitle: "Show wind direction as a map overlay",
+  },
+];
 
-import ReportDetail from "./details";
-
-export default function Preferences({ 
+export default function Preferences({
   onBack,
   onClose,
-  reportSettings, 
-  setReportSettings 
-
+  overlaySettings = {},
+  setOverlaySettings,
 }) {
-  const [activeReport, setActiveReport] = useState(null);
+  const handleToggle = (key) => {
+    if (!setOverlaySettings) return;
 
-  const reportItems = [
-    {
-      title: "Cameras",
-      icon: cameraIcon,
-      details: "",
-      settings: {
-        showOnMap: true,
-        alertWhileDriving: false,
-      },
-    },
-    {
-      title: "Level crossing",
-      icon: levelCrossingIcon,
-      details: "Show on map, Alert while driving",
-      settings: {
-        showOnMap: true,
-        alertWhileDriving: true,
-      },
-    },
-    {
-      title: "Traffic",
-      icon: trafficIcon,
-      details: "Show on map",
-      settings: {
-        showOnMap: true,
-        alertWhileDriving: false,
-      },
-    },
-    {
-      title: "Hazards",
-      icon: hazardsIcon,
-      details: "Show on map, Alert while driving",
-      settings: {
-        showOnMap: true,
-        alertWhileDriving: true,
-      },
-    },
-    {
-      title: "Bad weather",
-      icon: badWeatherIcon,
-      details: "Alert while driving",
-      settings: {
-        showOnMap: false,
-        alertWhileDriving: true,
-      },
-    },
-  ];
-
-  const activeItem = reportItems.find((item) => item.title === activeReport);
-
-  const handleToggle = (field) => {
-    setReportSettings((prev) => ({
+    setOverlaySettings((prev) => ({
       ...prev,
-      [activeReport]: {
-        ...prev[activeReport],
-        [field]: !prev[activeReport][field],
-      },
+      [key]: !prev[key],
     }));
   };
 
-  const getDetailsText = (title) => {
-    const settings = reportSettings[title];
-    if (!settings) return "";
-
-    const parts = [];
-
-    if (settings.showOnMap) {
-      parts.push("Show on map");
-    }
-
-    if (settings.alertWhileDriving) {
-      parts.push("Alert while driving");
-    }
-
-    return parts.join(", ");
-  };
-
-  if (activeReport && activeItem) {
-    return (
-      <ReportDetail
-        title={activeItem.title}
-        settings={reportSettings[activeReport]}
-        onToggle={handleToggle}
-        onBack={() => setActiveReport(null)}
-        onClose={onClose}
-      />
-    );
-  }
-
   return (
-    <div className="preferences-wrapper">
-        <div className="preferences-panel">
-          <div className="preferences-header">
-            <button className="preferences-icon-button" onClick={onBack}>
-              ←
-            </button>
-            <h1 className="preferences-title">Preferences</h1>
-            <button className="preferences-icon-button" onClick={onClose} type="button">
-              ×
-            </button>
-          </div>
+    <div className="widgets-wrapper">
+      <div className="widgets-panel">
+        <div className="widgets-header">
+          <button
+            className="widgets-icon-button"
+            onClick={onBack}
+            type="button"
+            aria-label="Go back"
+          >
+            ←
+          </button>
 
-          <div className="preferences-intro">
-            Customise the info you see while driving
-          </div>
+          <h1 className="widgets-title">Preferences</h1>
 
-          <div className="preferences-list">
-            {reportItems.map((item) => (
-              <div
-                key={item.title}
-                className="preferences-row"
-                onClick={() => setActiveReport(item.title)}
-              >
-                <div className="preferences-icon-wrap">
-                  <img
-                    src={item.icon}
-                    alt={item.title}
-                    className="preferences-row-icon"
-                  />
-                </div>
-
-                <div className="preferences-text">
-                  <div className="preferences-row-title">{item.title}</div>
-                  {getDetailsText(item.title) && (
-                    <div className="preferences-row-subtitle">
-                      {getDetailsText(item.title)}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          <button
+            className="widgets-icon-button"
+            onClick={onClose}
+            type="button"
+            aria-label="Close overlays"
+          >
+            ×
+          </button>
         </div>
+
+        <div className="widgets-list">
+          {items.map((item) => (
+            <div key={item.key} className="widgets-row">
+              <div className="widgets-text">
+                <div className="widgets-row-title">{item.title}</div>
+                <div className="widgets-row-subtitle">{item.subtitle}</div>
+              </div>
+
+              <button
+                type="button"
+                className={`widgets-toggle ${overlaySettings[item.key] ? "on" : "off"}`}
+                onClick={() => handleToggle(item.key)}
+                aria-pressed={!!overlaySettings[item.key]}
+                aria-label={`Toggle ${item.title}`}
+              >
+                <span className="widgets-toggle-knob" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
