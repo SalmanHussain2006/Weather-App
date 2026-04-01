@@ -3,7 +3,10 @@ import styles from "./Map.module.css"
 
 import { useMap, useMapsLibrary, APIProvider } from "@vis.gl/react-google-maps"
 import { Map as GoogleMap } from "@vis.gl/react-google-maps";
-import { getIPLocationData } from "../IPLocation/IPLocation";
+import { getIPLocationData } from "../IPLocation/IPLocation"
+import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi"
+import { TopCOLORS } from "../../constants/theme"
+import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
 const placesLibrary = ["places"];
 const weatherTypes = ["PR0", "PAS0", "WND", "WS10"] // rain intensity, snow, wind direction, wind speed
@@ -56,17 +59,15 @@ function PinPointIcon({getUserLocation}) { /* has the get user function */
     );
 }
 
-/*function PinPointIcon() {  
-    return (
-        <button type="button" className={styles.pinPointIconContainer}>
-            <div className={styles.pinPointIcon}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#606060"/>
-                </svg>
-            </div>
-        </button>
-    );
-}*/
+// This function gets the colour theme based on the weather condition
+function getWeatherThemeColour(currentDesc = "") {
+    const desc = currentDesc.toLowerCase();
+    let weatherType = "sunny";
+    if (desc.includes("cloud")) weatherType = "cloudy";
+    else if (desc.includes("rain")) weatherType = "rainy";
+    else if (desc.includes("snow")) weatherType = "snowy";
+    return TopCOLORS[weatherType][1];
+}
 
 function RouteDetails({distance, duration}) {
     return (
@@ -420,9 +421,22 @@ function Map() {
     const [routeDetails, setRouteDetails] = useState(null)
     const [ipLocation, setIpLocation] = useState(null)
     const [showPlacesSearch, setShowPlacesSearch] = useState(false)
+    const [buttonColour, setButtonColour] = useState(TopCOLORS["sunny"][2])
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
+
+    useEffect(() => {
+        let cancelled = false;
+        getWeatherBundle(DEFAULT_LOCATION)
+            .then((bundle) => {
+                if (cancelled) return;
+                const data = normalizeWeather(bundle);
+                setButtonColour(getWeatherThemeColour(data.currentDesc));
+            })
+            .catch(() => {});
+        return () => { cancelled = true; };
+    }, [])
 
     useEffect(() => {
         trackRealTimeMovement();
@@ -573,6 +587,7 @@ function Map() {
                 ) : (
                     <button
                         className={styles.startPlanningButton}
+                        style={{ background: buttonColour }}
                         onClick={() => setShowPlacesSearch(true)}
                     >
                         Start Planning
