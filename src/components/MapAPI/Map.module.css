@@ -103,7 +103,7 @@
 
 .routeDetailsContainer {
     position: absolute;
-    bottom: clamp(40px, 6%, 60px);
+    bottom: clamp(60px, 6%, 120px);
     width: calc(100% - 20px);
     height: auto;
     margin: 0 10px;
@@ -120,7 +120,9 @@
 }
 
 .routeDetailText {
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 20px;
+    color: #111111;
 }
 
 /* start planning button */
