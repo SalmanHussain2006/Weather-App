@@ -375,6 +375,7 @@ function Map() {
     const hasGeocodedRef = useRef(false);
     const [routeDetails, setRouteDetails] = useState(null)
     const [mapCenter, setMapCenter] = useState({ lat: 51.505, lng: -0.09 })
+    const [showPlacesSearch, setShowPlacesSearch] = useState(false)
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
@@ -509,19 +510,28 @@ function Map() {
                     <GoToLocation userLocation={userLocation} />
                 </GoogleMap>
                 {routeDetails ? (
-                    <RouteDetails 
+                    <RouteDetails
                         distance={routeDetails.distance}
-                        duration={routeDetails.duration} 
+                        duration={routeDetails.duration}
                     />
                 ) : null}
-                <PlacesSearch
-                    onSourceChange={setDataFromSourceCity}
-                    onDestinationChange={setDataFromDestinationCity}
-                    userLocation={userLocation}
-                    getUserLocation={getUserLocation}
-                    hasGeocodedRef={hasGeocodedRef}
-                    onClearRoute={clearRoute}
-                />
+                {showPlacesSearch ? (
+                    <PlacesSearch
+                        onSourceChange={setDataFromSourceCity}
+                        onDestinationChange={setDataFromDestinationCity}
+                        userLocation={userLocation}
+                        getUserLocation={getUserLocation}
+                        hasGeocodedRef={hasGeocodedRef}
+                        onClearRoute={clearRoute}
+                    />
+                ) : (
+                    <button
+                        className={styles.startPlanningButton}
+                        onClick={() => setShowPlacesSearch(true)}
+                    >
+                        Start Planning
+                    </button>
+                )}
             </APIProvider>
         </div>
     )
