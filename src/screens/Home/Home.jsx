@@ -1,12 +1,11 @@
 import styles from "./Home.module.css";
 import { useState } from "react";
-import mapImage from "../../assets/images/Map.png";
 import PlanningPage from "../planning-page/planningPage";
 import FullForecast from "../full-forecast/Full-Forecast";
 import SettingsPanel from "../settings/settings";
 import Map from "../../components/MapAPI/Map";
 
-
+// Main home page component displaying everything from map to weather info to settings panel. 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -16,12 +15,6 @@ export default function Home() {
 
   return (
     <div className={styles.homeContainer}>
-      {/* <div
-        className={styles.mapLayer}
-        style={{ backgroundImage: `url(${mapImage})` }}
-      ></div> */}
-      
-
       <Map />
 
       <div

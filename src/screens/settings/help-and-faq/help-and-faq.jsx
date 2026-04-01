@@ -24,11 +24,6 @@ export default function HelpFaq({
       question: "How is Driving Risk calculated?",
       answer:
       "Driving Risk is estimated using live and recent weather conditions such as rain, wind, visibility, temperature, and possible road surface hazards.",
-    },
-    {
-      question: "How is Driving Risk calculated?",
-      answer:
-      "Driving Risk is estimated using live and recent weather conditions such as rain, wind, visibility, temperature, and possible road surface hazards.",
     }
   ];
 

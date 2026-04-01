@@ -26,6 +26,7 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
+// fallback data if API calls fail or return empty somehow
 const fallbackHourly = [
   { time: "Now", temp: 14, icon: "01d", desc: "clear sky" },
   { time: "5PM", temp: 14, icon: "02d", desc: "few clouds" },
@@ -33,7 +34,7 @@ const fallbackHourly = [
   { time: "7PM", temp: 12, icon: "02n", desc: "night clouds" },
   { time: "8PM", temp: 10, icon: "01n", desc: "clear night" },
 ];
-// Error happens here for Salman and Zaccariah
+
 const fallbackDaily = [
   { day: "Today", desc: "Cloudy and Sunny", icon: "02d", temps: "3° | 9°" },
   { day: "Tue", desc: "Sunny", icon: "01d", temps: "1° | 7°" },
@@ -44,6 +45,15 @@ const fallbackDaily = [
   { day: "Sun", desc: "Rainy", icon: "10d", temps: "2° | 9°" },
 ];
 
+// simple alert function to show alerts for risky driving conditions 
+// in a real app, it would be more user-friendly and not a javascript alert function
+// but this is a demonstrating concept and we cannot display custom notification banners
+function displayAlert(message) {
+  alert(message);
+  return; 
+}
+
+// function to get all weather icons we have made
 function getLocalWeatherIcon(iconCode = "01d") {
   const iconMap = {
     "01d": daySunnyIcon,
@@ -77,15 +87,23 @@ function getLocalWeatherIcon(iconCode = "01d") {
   return iconMap[iconCode] || daySunnyIcon;
 }
 
+// gets weather icon for main top display (weather icon, temperature and location)
 function getTopWeatherIcon(iconCode = "01d") {
   if (iconCode === "01d") return largeSunIcon;
   return getLocalWeatherIcon(iconCode);
 }
 
+// returns text label for humidity levels 
 function getHumidityLabel(humidity) {
-  if (humidity == null) return "LOW";
-  if (humidity < 40) return "LOW";
-  if (humidity < 70) return "MODERATE";
+  if (humidity == null) {
+    return "LOW";
+  }
+  if (humidity < 40) {
+    return "LOW";
+  }
+  if (humidity < 70) {
+    return "MODERATE";
+  }
   return "HIGH";
 }
 
@@ -100,17 +118,28 @@ function getDrivingRisk(windKmh, visibilityKm) {
   // Visibility score: 0 risk at 10km+, max risk at 0km
   const visScore = Math.min(100, ((10 - vis) / 10) * 100);
 
-  // Weighted average (you can tune these weights)
+  // Weighted average (you can tune these 0.5 weights)
   return Math.round(windScore * 0.5 + visScore * 0.5);
 }
 
+// returns text for driving risk label and displays alert when high/too high
 function getDrivingRiskLabel(risk) {
-  if (risk < 30) return "LOW";
-  if (risk < 60) return "MODERATE";
-  if (risk < 80) return "HIGH";
+  if (risk < 30) {
+    return "LOW";
+  }
+  if (risk < 60) {
+    return "MODERATE";
+  }
+  if (risk < 80) {
+    displayAlert("Driving risk is high! Exercise caution, especially on exposed roads.");
+    return "HIGH";
+  }
+  
+  displayAlert("Driving risk is very high! Consider delaying travel or taking extra precautions."); 
   return "VERY HIGH";
 }
 
+// returns description text for driving risk widget based on risk levels
 function getDrivingRiskDescription(risk) {
   if (risk < 30) {
     return {
@@ -136,7 +165,7 @@ function getDrivingRiskDescription(risk) {
   };
 }
 
-
+// returns description text for humidity label based on humidity level
 function getHumidityDescription(humidity) {
   if (humidity < 40) {
     return {
@@ -156,6 +185,7 @@ function getHumidityDescription(humidity) {
   };
 }
 
+// returns ice risk score based on temperature, humidity and rainfall levels 
 function getIceRisk(tempMin, currentTemp, humidity, rainMm) {
   const minTemp = parseFloat(tempMin);
   const nowTemp = parseFloat(currentTemp);
@@ -184,6 +214,7 @@ function getIceRisk(tempMin, currentTemp, humidity, rainMm) {
   return Math.min(100, Math.max(0, Math.round(score)));
 }
 
+// returns text label for ice risk widget based on ice risk level
 function getIceRiskLabel(risk) {
   if (risk < 20) return "VERY LOW";
   if (risk < 40) return "LOW";
@@ -192,6 +223,7 @@ function getIceRiskLabel(risk) {
   return "VERY HIGH";
 }
 
+// returns desciption text for ice risk widget based on ice risk levels
 function getIceRiskDescription(risk) {
   if (risk < 20) {
     return {
@@ -223,6 +255,7 @@ function getIceRiskDescription(risk) {
   };
 }
 
+// returns time-based travel suggestions based on general driving risks 
 function getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc) {
   const desc = String(currentDesc || "").toLowerCase();
   const isNight = String(currentIcon || "").endsWith("n");
@@ -246,12 +279,14 @@ function getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc) {
   return "Conditions are favorable; standard travel times should be comfortable.";
 }
 
+// returns rainfall values based on weather api
 function getRainfallValue(weather) {
   if (weather?.rainLast24Mm != null) return `${weather.rainLast24Mm} mm`;
   if (weather?.forecastRainNext24Mm != null) return `${weather.forecastRainNext24Mm} mm`;
   return "0 mm";
 }
 
+// returns date label for today
 function getDateLabel() {
   const now = new Date();
   return new Intl.DateTimeFormat("en-GB", {
@@ -259,6 +294,8 @@ function getDateLabel() {
     day: "numeric",
   }).format(now);
 }
+
+// returns google maps static api url for given coordinates
 function getGoogleStaticMapUrl(coords) {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
@@ -269,6 +306,7 @@ function getGoogleStaticMapUrl(coords) {
   return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
 }
 
+// main component combining all elements and functions above to display fully functioning forecast screen
 export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSettings }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -403,6 +441,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
   const timeSuggestion = getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc);
   const humidityDescription = getHumidityDescription(humidity);
 
+  // displays forecast row for each day on 5 day forecast section
   function ForecastRow({ day, desc, icon, temps }) {
     return (
       <div className={styles.row} style={{ background: bottomColour[1] }}>
@@ -424,7 +463,6 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
 
   return (
     <div className={styles.wrapper}>
-      {/* Google Map Background - Replace with actual map if API key is available */}
 
       <Indicator
         isFullScreen={isFullScreen}

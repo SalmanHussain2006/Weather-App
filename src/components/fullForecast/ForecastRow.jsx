@@ -1,5 +1,5 @@
 {/*
-    This component renders a single row in the full forecast screen, displaying the day, weather 
+    this component renders a single row in the full forecast screen so it displays the day, weather 
     description, icon, and temperatures. Its a single reusable row in the weekly/hourly forecast list.
 */}
 import styles from "../../screens/full-forecast/FullForecast.module.css";

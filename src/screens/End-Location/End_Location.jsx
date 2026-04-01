@@ -1,8 +1,6 @@
 import styles from "./End_Location.module.css"
 import indicatorToggle from "../../assets/icons/Indicator.svg"
 import sunImage from "../../assets/images/large_sun.png"
-// import map from "../../assets/images/Map.png"
-import { useState, useRef, useEffect} from "react"
 import Map from "../../components/MapAPI/Map"
 
 // Renders general location of user from the API
@@ -15,8 +13,7 @@ function LocationDisplay() {
     )
 }
 
-// Renders todays temperature based on user's location and weather forecasts.
-// This will rely on an API to fetch the temperature info.
+// Renders todays temperature based on user's location and weather forecasts
 function TodayTemperature() {
     return (
         <div className={styles.todayTemperature} id="today-temperature">
@@ -26,7 +23,6 @@ function TodayTemperature() {
 }
 
 // Renders todays weather condition based on user's location and weather forecasts
-// This will rely on an API to fetch the weather condition as well as the corresponding image.
 function TodayWeatherCondition() {
     return (
         <div id="today-weather-condition">
@@ -35,8 +31,7 @@ function TodayWeatherCondition() {
     )
 }
 
-// Renders both todays temperature and weather condition based on user's location and weather forecasts.
-// This extra function is important in regards to CSS stylings to do with flex-boxes.
+// Renders both todays temperature and weather condition based on user's location and weather forecasts
 function TodayTemperatureCondition() {
     return (
         <div className={styles.todayTemperatureCondition} id="today-temperature-condition">
@@ -47,7 +42,7 @@ function TodayTemperatureCondition() {
 }
 
 // Renders the location, temperature and weather condition of today based on user's location
-// and weather forecasts by combining previous components into a single component.
+// and combines both into one component
 function TodayState() {
     return (
         <div className={styles.todayState} id="today-state">
@@ -78,12 +73,12 @@ function WeatherDisplay() {
     )
 }
 
+// Main  component displaying weather info and map based on user's location and forecasts from API. 
 function EndLocation() {
     return (
         <div className={styles.endLocation} id="end-location">
             <WeatherDisplay />
             <Map />
-            {/* <SearchBar /> */}
         </div>
     )
 }

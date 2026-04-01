@@ -1,9 +1,9 @@
 import { TopCOLORS, BottomCOLORS } from "./theme";
 
-// Change this value to update the theme everywhere: "sunny", "cloudy", "rainy", "snowy"
+// change this value to update the theme everywhere so: "sunny", "cloudy", "rainy", "snowy"
 const WEATHER = "sunny";
 
-// Change this value to update the weather location everywhere
+// change this value to update the weather location everywhere
 export const DEFAULT_LOCATION = "Mile End,GB";
 
 export const topColour = TopCOLORS[WEATHER];

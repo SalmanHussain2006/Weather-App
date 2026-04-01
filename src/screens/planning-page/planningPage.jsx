@@ -20,6 +20,7 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
+// hex to rgba converter 
 function hexToRgba(hex, alpha) {
   const safeHex = hex?.replace("#", "") || "000000";
   const normalized =
@@ -38,7 +39,7 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-
+// list of weather icons we made
 function getLocalWeatherIcon(iconCode = "01d") {
   const iconMap = {
     "01d": daySunnyIcon,
@@ -72,11 +73,13 @@ function getLocalWeatherIcon(iconCode = "01d") {
   return iconMap[iconCode] || daySunnyIcon;
 }
 
+// returns weather icon of top bar
 function getTopWeatherIcon(iconCode = "01d") {
   if (iconCode === "01d") return largeSunIcon;
   return getLocalWeatherIcon(iconCode);
 }
 
+// returns google maps static api url for given coordinates
 function getGoogleStaticMapUrl(coords) {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
@@ -88,7 +91,7 @@ function getGoogleStaticMapUrl(coords) {
 }
 
 
-
+// Main component displaying map and today's weather info and planning page
 export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSettings }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
