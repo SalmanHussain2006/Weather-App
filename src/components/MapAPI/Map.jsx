@@ -580,11 +580,6 @@ function Map({ overlaySettings }) {
                             onRouteDetailsChange={setRouteDetails}
                         />
                     ) : null}
-                    {/* {userLocation && (
-                        <AdvancedMarker
-                            position={userLocation}
-                        />
-                    )} */}
                     <GoToLocation userLocation={userLocation} />
                     <IPLocationController ipLocation={ipLocation} />
                     <WeatherOverlay overlaySettings={overlaySettings} />
