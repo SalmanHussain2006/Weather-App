@@ -32,10 +32,20 @@ export default function Preferences({
   const handleToggle = (key) => {
     if (!setOverlaySettings) return;
 
-    setOverlaySettings((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    setOverlaySettings((prev) => {
+      const isCurrentlyOn = !!prev[key];
+
+      const nextState = {};
+      items.forEach((item) => {
+        nextState[item.key] = false;
+      });
+
+      if (!isCurrentlyOn) {
+        nextState[key] = true;
+      }
+
+      return nextState;
+    });
   };
 
   return (
