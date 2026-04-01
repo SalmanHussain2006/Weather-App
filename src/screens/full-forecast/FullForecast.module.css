@@ -1,3 +1,4 @@
+/* Main full-screen wrapper for the forecast page */
 .wrapper {
   position: relative;
   width: 100vw;
@@ -9,6 +10,7 @@
   font-family: Gabarito, sans-serif;
 }
 
+/* Background map layer */
 .map {
   position: absolute;
   inset: 0;
@@ -16,6 +18,7 @@
   z-index: 0;
 }
 
+/* Optional blue overlay tint */
 .blueTint {
   position: absolute;
   inset: 0;
@@ -23,12 +26,14 @@
   z-index: 1;
 }
 
+/* Foreground content layer above the background */
 .content {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
 
+/* Soft glow/blur near the bottom of the screen */
 .backgroundGlow {
   position: absolute;
   left: -20px;
@@ -45,6 +50,7 @@
   z-index: 2;
 }
 
+/* Scrollable area for the whole forecast content */
 .scrollContent {
   position: relative;
   z-index: 3;
@@ -59,6 +65,7 @@
   display: none;
 }
 
+/* Top and bottom forecast sections */
 .topPage,
 .bottomPage {
   position: relative;
@@ -71,6 +78,7 @@
   padding: clamp(20px, 4vh, 40px) 0 0;
 }
 
+/* Settings button in top-left area */
 .settingsButtonAnchor {
   position: absolute;
   top: clamp(18px, 3vh, 28px);
@@ -78,6 +86,7 @@
   z-index: 8;
 }
 
+/* Main weather summary block */
 .topSection {
   display: flex;
   flex-direction: column;
@@ -90,6 +99,7 @@
   height: clamp(90px, 12vw, 130px);
 }
 
+/* Smaller weather icon used in weekly rows */
 .weatherIcon2 {
   width: clamp(52px, 9vw, 64px);
   height: clamp(52px, 9vw, 64px);
@@ -103,6 +113,7 @@
   line-height: 1;
 }
 
+/* Outline effect so white text stays readable on the map */
 .temperature,
 .location,
 .temps {
@@ -133,6 +144,7 @@
   margin: 0;
 }
 
+/* Hourly forecast container */
 .hourlySection {
   margin: clamp(18px, 3.2vw, 34px) clamp(14px, 3.4vw, 34px) 0;
   padding: clamp(14px, 3.2vw, 28px);
@@ -163,6 +175,7 @@
   gap: clamp(6px, 1.2vw, 12px);
 }
 
+/* Individual hourly forecast card */
 .hourCard {
   flex: 1;
   min-width: 0;
@@ -192,6 +205,7 @@
   margin: 0;
 }
 
+/* Hourly weather icon sizing */
 .Icon1,
 .Icon2,
 .Icon3,
@@ -202,6 +216,7 @@
   object-fit: contain;
 }
 
+/* Top metrics row: visibility, rainfall, wind */
 .statsRow {
   display: flex;
   justify-content: space-between;
@@ -268,6 +283,7 @@
   background: url(../../assets/images/image-10.png) center / contain no-repeat;
 }
 
+/* Two-card risk section */
 .riskRow {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -318,6 +334,7 @@
   margin: 6px 0 0;
 }
 
+/* Bottom insight cards */
 .cardsGrid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -375,6 +392,7 @@
   line-height: 1.35;
 }
 
+/* Slightly increase nested label text */
 .riskLabel span {
   font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
 }
@@ -387,6 +405,7 @@
   font-size: calc(clamp(14px, 2vw, 22px) * var(--font-scale));
 }
 
+/* Reusable gradient risk bar */
 .gradientBar {
   position: relative;
   margin: clamp(6px, 1vh, 10px) 0 0;
@@ -401,6 +420,7 @@
   height: clamp(8px, 1.2vw, 13px);
 }
 
+/* Weekly forecast list */
 .weeklyList {
   padding: clamp(16px, 3vw, 30px) clamp(12px, 2.8vw, 24px) clamp(80px, 16vh, 150px);
   display: flex;
@@ -449,6 +469,7 @@
   text-align: right;
 }
 
+/* Optional background-image icon classes */
 .weatherRowIcon {
   width: clamp(24px, 3.8vw, 36px);
   height: clamp(24px, 3.8vw, 36px);
@@ -477,6 +498,7 @@
   background-image: url(../../assets/images/WeatherIcon.png);
 }
 
+/* Bottom screen indicator */
 .indicator {
   position: absolute;
   z-index: 10;
