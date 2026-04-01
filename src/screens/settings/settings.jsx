@@ -41,12 +41,6 @@ const DEFAULT_REPORT_SETTINGS = {
   },
 };
 
-const DEFAULT_NOTIFICATION_SETTINGS = {
-  drivingAlerts: true,
-  weatherAlerts: true,
-};
-
-const DEFAULT_DISTANCE_UNIT = "Mile";
 const DEFAULT_PREVENT_AUTO_LOCK = true;
 
 const PAGE_TRANSITION_MS = 320;
@@ -58,6 +52,8 @@ export default function SettingsPanel({
   setOverlaySettings,
   distanceUnit,
   setDistanceUnit,
+  notificationSettings,
+  setNotificationSettings,
 }) {
   const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -77,11 +73,6 @@ export default function SettingsPanel({
   const [reportSettings, setReportSettings] = useState(() => {
     const saved = localStorage.getItem("reportSettings");
     return saved ? JSON.parse(saved) : DEFAULT_REPORT_SETTINGS;
-  });
-
-  const [notificationSettings, setNotificationSettings] = useState(() => {
-    const saved = localStorage.getItem("notificationSettings");
-    return saved ? JSON.parse(saved) : DEFAULT_NOTIFICATION_SETTINGS;
   });
 
   const [preventAutoLock, setPreventAutoLock] = useState(() => {
@@ -135,13 +126,6 @@ export default function SettingsPanel({
   useEffect(() => {
     localStorage.setItem("reportSettings", JSON.stringify(reportSettings));
   }, [reportSettings]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      "notificationSettings",
-      JSON.stringify(notificationSettings)
-    );
-  }, [notificationSettings]);
 
   useEffect(() => {
     localStorage.setItem("preventAutoLock", JSON.stringify(preventAutoLock));
@@ -230,20 +214,10 @@ export default function SettingsPanel({
         );
 
       case "help-faq":
-        return (
-          <HelpFaq
-            onBack={goBack}
-            onClose={onClose}
-          />
-        );
+        return <HelpFaq onBack={goBack} onClose={onClose} />;
 
       case "about":
-        return (
-          <About
-            onBack={goBack}
-            onClose={onClose}
-          />
-        );
+        return <About onBack={goBack} onClose={onClose} />;
 
       default:
         return (
@@ -265,16 +239,12 @@ export default function SettingsPanel({
 
     if (role === "from") {
       return `settings-page ${
-        isForward
-          ? "settings-page-exit-left"
-          : "settings-page-exit-right"
+        isForward ? "settings-page-exit-left" : "settings-page-exit-right"
       }`;
     }
 
     return `settings-page ${
-      isForward
-        ? "settings-page-enter-right"
-        : "settings-page-enter-left"
+      isForward ? "settings-page-enter-right" : "settings-page-enter-left"
     }`;
   }
 

@@ -14,6 +14,11 @@ const DEFAULT_OVERLAY_SETTINGS = {
 
 const DEFAULT_DISTANCE_UNIT = "Mile";
 
+const DEFAULT_NOTIFICATION_SETTINGS = {
+  drivingAlerts: true,
+  weatherAlerts: true,
+};
+
 // Main home page component displaying everything from map to weather info to settings panel. 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -29,6 +34,11 @@ export default function Home() {
     return saved ? JSON.parse(saved) : DEFAULT_DISTANCE_UNIT;
   });
 
+  const [notificationSettings, setNotificationSettings] = useState(() => {
+    const saved = localStorage.getItem("notificationSettings");
+    return saved ? JSON.parse(saved) : DEFAULT_NOTIFICATION_SETTINGS;
+  });
+
   useEffect(() => {
     localStorage.setItem("overlaySettings", JSON.stringify(overlaySettings));
   }, [overlaySettings]);
@@ -36,6 +46,13 @@ export default function Home() {
   useEffect(() => {
     localStorage.setItem("distanceUnit", JSON.stringify(distanceUnit));
   }, [distanceUnit]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      "notificationSettings",
+      JSON.stringify(notificationSettings)
+    );
+  }, [notificationSettings]);
 
   const toggleSettings = () => setIsSettingsOpen((prev) => !prev);
   const closeSettings = () => setIsSettingsOpen(false);
@@ -61,6 +78,7 @@ export default function Home() {
           isFullScreen={isFullScreen}
           onToggleScreen={setIsFullScreen}
           onOpenSettings={toggleSettings}
+          notificationSettings={notificationSettings}
         />
       </div>
 
@@ -71,6 +89,8 @@ export default function Home() {
         setOverlaySettings={setOverlaySettings}
         distanceUnit={distanceUnit}
         setDistanceUnit={setDistanceUnit}
+        notificationSettings={notificationSettings}
+        setNotificationSettings={setNotificationSettings}
       />
     </div>
   );

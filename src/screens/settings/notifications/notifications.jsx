@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import "./notifications.css";
 
 export default function Notifications({
@@ -6,6 +7,9 @@ export default function Notifications({
   notificationSettings,
   setNotificationSettings,
 }) {
+  const [toastMessage, setToastMessage] = useState("");
+  const toastTimerRef = useRef(null);
+
   const items = [
     {
       key: "drivingAlerts",
@@ -19,11 +23,34 @@ export default function Notifications({
     }
   ];
 
+  useEffect(() => {
+    return () => {
+      clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToast = (message) => {
+    clearTimeout(toastTimerRef.current);
+    setToastMessage(message);
+
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage("");
+    }, 2500);
+  };
+
   const handleToggle = (key) => {
-    setNotificationSettings((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    setNotificationSettings((prev) => {
+      const nextValue = !prev[key];
+
+      if (key === "drivingAlerts") {
+        showToast(nextValue ? "Driving alerts enabled" : "Driving alerts disabled");
+      }
+
+      return {
+        ...prev,
+        [key]: nextValue,
+      };
+    });
   };
 
   return (
@@ -63,6 +90,12 @@ export default function Notifications({
             </div>
           ))}
         </div>
+
+        {toastMessage && (
+          <div className="notifications-toast">
+            {toastMessage}
+          </div>
+        )}
       </div>
     </div>
   );
