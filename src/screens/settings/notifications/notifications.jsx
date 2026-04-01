@@ -13,16 +13,6 @@ export default function Notifications({
       subtitle: "Get alerts while you are actively driving",
     },
     {
-      key: "trafficAlerts",
-      title: "Traffic alerts",
-      subtitle: "Receive updates about congestion and delays",
-    },
-    {
-      key: "hazardAlerts",
-      title: "Hazard alerts",
-      subtitle: "Be notified about road hazards and incidents",
-    },
-    {
       key: "weatherAlerts",
       title: "Severe weather alerts",
       subtitle: "Receive warnings for severe weather conditions",
