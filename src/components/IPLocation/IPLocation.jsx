@@ -4,6 +4,7 @@ const IP_API_URL =
 export async function getIPLocationData() {
   const response = await fetch(IP_API_URL);
 
+  // failed IP lookup
   if (!response.ok) {
     throw new Error(`IP lookup failed with HTTP ${response.status}`);
   }
@@ -14,7 +15,8 @@ export async function getIPLocationData() {
     throw new Error(data.message || "IP lookup failed");
   }
 
-  console.log("%c[IPLocation] ✅ Location fetched successfully", "color:#4fffb0;font-weight:bold");
+  // print to console successful lookup and details 
+  console.log("%c[IPLocation] Location fetched successfully", "color:#4fffb0;font-weight:bold");
   console.group("%cDevice Location Details", "color:#00d4ff;font-size:13px;font-weight:bold");
   console.log("%cIP Address   %c" + data.query, "color:#555577", "color:#e8e8ff");
   console.log(
