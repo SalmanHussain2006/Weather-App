@@ -1,5 +1,18 @@
-/* search bar styling and positioning */
+/* variables of frequent common uses */
+:root {
+    --search-bar-height: 96px;
+    --search-bar-radius: 48px;
+    --search-icon-slot: 96px;
+    --search-icon-size: 48px;
+    --search-input-font-size: 36px;
+    --search-input-bar-size: clamp(16rem, 24vh, 22rem);
 
+    --google-results-container-height: 45px;
+    --google-results-font-size: 24px;
+    --google-results-icon-size: 24px;
+}
+
+/* search bar styling and positioning */
 .searchPosition {
     position: absolute;
     bottom: 0;
@@ -15,11 +28,12 @@
 .sourceSearchBarContainer, .destinationSearchBarContainer {
     position: relative;
     width: auto;
-    height: 68px;
-    border-radius: 34px;
+    height: var(--search-bar-height);
+    border-radius: var(--search-bar-radius);
     background: #FFFFFF;
     z-index: 1000;
     margin: 0px 16px;
+    padding: 6px 12px;
     bottom: 0%;
 
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14), 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -27,20 +41,20 @@
     transition: height 0.3s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
     display: grid;
-    grid-template-columns: 68px auto 68px;
+    grid-template-columns: var(--search-icon-slot) auto var(--search-icon-slot);
     grid-template-rows: 100%;
     align-items: center;
     gap: 0px;
 }
 
 .sourceSearchBarContainer {
-    grid-template-columns: 68px auto 68px 68px;
+    grid-template-columns: var(--search-icon-slot) auto var(--search-icon-slot) var(--search-icon-slot);
 }
 
 .sourceSearchBarContainer:focus-within, .destinationSearchBarContainer:focus-within {
-    height: clamp(10rem, 20vh, 15rem);
+    height: var(--search-input-bar-size);
     align-items: flex-start;
-    grid-template-rows: 68px auto;
+    grid-template-rows: var(--search-bar-height) auto;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
     border-color: #dadce0;
 }
@@ -50,11 +64,11 @@
     height: 100%;
     border: none;
     outline: none;
-    font-size: 26px;
+    font-size: var(--search-input-font-size);
     font-weight: 400;
     letter-spacing: 0.01em;
     padding: 0 8px;
-    border-radius: 34px;
+    border-radius: var(--search-bar-radius);
     background: transparent;
     color: #202124;
 }
@@ -62,7 +76,7 @@
 .searchInput::placeholder {
     color: #9aa0a6;
     font-weight: 400;
-    font-size: 26px;
+    font-size: var(--search-input-font-size);
 }
 
 /* map styling */
@@ -73,17 +87,21 @@
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: 1;
 }
 
 /* icon styling */
-
 .threeLineIconContainer, .magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
     display: flex;
-    width: 68px;
-    height: 68px;
+    width: var(--search-icon-slot);
+    height: var(--search-icon-slot);
     justify-content: center;
     align-items: center;
+}
+
+.threeLineIcon svg, .magnifyingIcon svg, .pinPointIcon svg, .backArrowIcon svg {
+    width: var(--search-icon-size);
+    height: var(--search-icon-size);
 }
 
 .magnifyingIconContainer, .pinPointIconContainer, .backArrowIconContainer {
@@ -188,18 +206,19 @@
 
 :global(.pac-container) {
     box-shadow: none !important;
-    left: 20px !important;
-    font-size: 16px !important;
+    left: 36px !important;
+    font-size: var(--google-results-font-size) !important;
 }
 
 :global(.pac-item) {
-    line-height: 35px !important;
+    line-height: var(--google-results-container-height) !important;
 }
 
 :global(.pac-item, .pac-item-query) {
-    font-size: 16px !important;
+    font-size: var(--google-results-font-size) !important;
 }
 
 :global(.pac-icon) {
-    margin: 10px 33px 10px 3px !important;
+    opacity: 0;
+    margin: 16px 48px 16px 16px !important;
 }
