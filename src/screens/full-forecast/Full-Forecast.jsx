@@ -1,3 +1,17 @@
+{/* 
+   Full forecast component
+
+    This screen provides a detailed weather forecast, including current conditions, 
+    hourly updates, and a weekly outlook. It also offers insights into driving risks, 
+    ice risks, and humidity levels based on the weather data. 
+    The component fetches weather data based on the user's location (using geolocation or IP lookup) 
+    and displays in a UI friendly way.
+
+    Everything is modularised into smaller components and helper functions for clarity and maintainability.
+    The main component manages state and data fetching, while child components handle specific UI elements 
+    like the gradient bar and forecast rows.
+*/}
+
 import styles from "./FullForecast.module.css";
 import snow from "../../assets/icons/snow.svg";
 import eye from "../../assets/icons/eye-open.svg";
@@ -5,269 +19,37 @@ import raindrop from "../../assets/icons/icon.svg";
 import windy from "../../assets/icons/windy.svg";
 import car from "../../assets/icons/car.svg";
 import ellipse from "../../assets/icons/Ellipse.svg";
-
-
-import daySunnyIcon from "../../assets/images/day-sunny.png";
-import sunnyCloudyIcon from "../../assets/images/sunny-cloudy.png";
-import dayCloudyIcon from "../../assets/images/day-cloudy.png";
-import heavyRainIcon from "../../assets/images/heavy-rain.png";
-import lightningRainIcon from "../../assets/images/lightning-rain.png";
-import nightIcon from "../../assets/images/night.png";
-import nightCloudyIcon from "../../assets/images/night-cloudy.png";
-import largeSunIcon from "../../assets/images/large_sun.png";
 import mapImage from "../../assets/images/Map.png";
+
 import SettingsButton from "../../components/settingsButton/SettingsButton";
 import { getIPLocationData } from "../../components/IPLocation/IPLocation";
-
 import BlurredSection from "../../components/blurredSection/BlurredSection";
 import Indicator from "../../components/indicator/Indicator";
+import ForecastRow from "../../components/fullForecast/ForecastRow";
+import GradientBar from "../../components/fullForecast/GradientBar";
+
 import { useEffect, useState } from "react";
 import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
-
-const fallbackHourly = [
-  { time: "Now", temp: 14, icon: "01d", desc: "clear sky" },
-  { time: "5PM", temp: 14, icon: "02d", desc: "few clouds" },
-  { time: "6PM", temp: 12, icon: "03d", desc: "cloudy" },
-  { time: "7PM", temp: 12, icon: "02n", desc: "night clouds" },
-  { time: "8PM", temp: 10, icon: "01n", desc: "clear night" },
-];
-// Error happens here for Salman and Zaccariah
-const fallbackDaily = [
-  { day: "Today", desc: "Cloudy and Sunny", icon: "02d", temps: "3° | 9°" },
-  { day: "Tue", desc: "Sunny", icon: "01d", temps: "1° | 7°" },
-  { day: "Wed", desc: "Thunderstorm", icon: "11d", temps: "3° | 11°" },
-  { day: "Thu", desc: "Cloudy", icon: "03d", temps: "4° | 9°" },
-  { day: "Fri", desc: "Cloudy and Sunny", icon: "02d", temps: "0° | 6°" },
-  { day: "Sat", desc: "Sunny", icon: "01d", temps: "-1° | 5°" },
-  { day: "Sun", desc: "Rainy", icon: "10d", temps: "2° | 9°" },
-];
-
-function getLocalWeatherIcon(iconCode = "01d") {
-  const iconMap = {
-    "01d": daySunnyIcon,
-    "01n": nightIcon,
-
-    "02d": sunnyCloudyIcon,
-    "02n": nightCloudyIcon,
-
-    "03d": dayCloudyIcon,
-    "03n": nightCloudyIcon,
-
-    "04d": dayCloudyIcon,
-    "04n": nightCloudyIcon,
-
-    "09d": heavyRainIcon,
-    "09n": heavyRainIcon,
-
-    "10d": heavyRainIcon,
-    "10n": heavyRainIcon,
-
-    "11d": lightningRainIcon,
-    "11n": lightningRainIcon,
-
-    "13d": snow,
-    "13n": snow,
-
-    "50d": dayCloudyIcon,
-    "50n": nightCloudyIcon,
-  };
-
-  return iconMap[iconCode] || daySunnyIcon;
-}
-
-function getTopWeatherIcon(iconCode = "01d") {
-  if (iconCode === "01d") return largeSunIcon;
-  return getLocalWeatherIcon(iconCode);
-}
-
-function getHumidityLabel(humidity) {
-  if (humidity == null) return "LOW";
-  if (humidity < 40) return "LOW";
-  if (humidity < 70) return "MODERATE";
-  return "HIGH";
-}
-
-// Derive driving risk (0 = safe/blue, 100 = dangerous/dark red)
-function getDrivingRisk(windKmh, visibilityKm) {
-  const wind = parseFloat(windKmh) || 0;
-  const vis = parseFloat(visibilityKm) || 10;
-
-  // Wind score: 0 risk at 0 km/h, max risk at 80+ km/h
-  const windScore = Math.min(100, (wind / 80) * 100);
-
-  // Visibility score: 0 risk at 10km+, max risk at 0km
-  const visScore = Math.min(100, ((10 - vis) / 10) * 100);
-
-  // Weighted average (you can tune these weights)
-  return Math.round(windScore * 0.5 + visScore * 0.5);
-}
-
-function getDrivingRiskLabel(risk) {
-  if (risk < 30) return "LOW";
-  if (risk < 60) return "MODERATE";
-  if (risk < 80) return "HIGH";
-  return "VERY HIGH";
-}
-
-function getDrivingRiskDescription(risk) {
-  if (risk < 30) {
-    return {
-      main: "Low likelihood of sudden hazards",
-      detail: "Surface conditions mostly dry or lightly damp",
-    };
-  }
-  if (risk < 60) {
-    return {
-      main: "Some weather-related hazards possible",
-      detail: "Stay alert for reduced visibility and damp roads",
-    };
-  }
-  if (risk < 80) {
-    return {
-      main: "Elevated chance of hazardous driving conditions",
-      detail: "Use extra caution and increase following distance",
-    };
-  }
-  return {
-    main: "High likelihood of significant road hazards",
-    detail: "Delay travel if possible and drive defensively",
-  };
-}
-
-
-function getHumidityDescription(humidity) {
-  if (humidity < 40) {
-    return {
-      main: "Dry air supports steady tyre grip",
-      detail: "Road surfaces are less likely to feel slick",
-    };
-  }
-  if (humidity < 70) {
-    return {
-      main: "Moderate moisture may affect road feel",
-      detail: "Expect occasional damp patches in shaded areas",
-    };
-  }
-  return {
-    main: "High moisture can reduce surface traction",
-    detail: "Drive smoothly and allow extra braking distance",
-  };
-}
-
-function getIceRisk(tempMin, currentTemp, humidity, rainMm) {
-  const minTemp = parseFloat(tempMin);
-  const nowTemp = parseFloat(currentTemp);
-  const humid = parseFloat(humidity) || 0;
-  const rain = parseFloat(rainMm) || 0;
-
-  let score = 0;
-
-  if (!Number.isNaN(minTemp)) {
-    if (minTemp <= -2) score += 60;
-    else if (minTemp <= 0) score += 45;
-    else if (minTemp <= 2) score += 25;
-    else if (minTemp <= 4) score += 10;
-  }
-
-  if (!Number.isNaN(nowTemp) && nowTemp <= 2) {
-    score += 20;
-  }
-
-  if (rain >= 3) score += 15;
-  else if (rain > 0) score += 8;
-
-  if (humid >= 85) score += 10;
-  else if (humid >= 70) score += 5;
-
-  return Math.min(100, Math.max(0, Math.round(score)));
-}
-
-function getIceRiskLabel(risk) {
-  if (risk < 20) return "VERY LOW";
-  if (risk < 40) return "LOW";
-  if (risk < 65) return "MODERATE";
-  if (risk < 85) return "HIGH";
-  return "VERY HIGH";
-}
-
-function getIceRiskDescription(risk) {
-  if (risk < 20) {
-    return {
-      main: "Minimal chance of icy spots",
-      detail: "Road temperatures are generally above freezing",
-    };
-  }
-  if (risk < 40) {
-    return {
-      main: "Low chance of isolated icy patches",
-      detail: "Watch bridges and shaded roads in early hours",
-    };
-  }
-  if (risk < 65) {
-    return {
-      main: "Moderate risk of slippery sections",
-      detail: "Reduce speed where surfaces remain damp and cold",
-    };
-  }
-  if (risk < 85) {
-    return {
-      main: "High likelihood of icy road segments",
-      detail: "Increase braking distance and avoid abrupt steering",
-    };
-  }
-  return {
-    main: "Very high risk of widespread icy conditions",
-    detail: "Delay non-essential travel until temperatures rise",
-  };
-}
-
-function getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc) {
-  const desc = String(currentDesc || "").toLowerCase();
-  const isNight = String(currentIcon || "").endsWith("n");
-
-  if (drivingRisk >= 80 || iceRisk >= 85) {
-    return "Delay non-essential trips until conditions improve.";
-  }
-
-  if (isNight && (drivingRisk >= 50 || iceRisk >= 40)) {
-    return "If possible, travel after sunrise for better visibility and grip.";
-  }
-
-  if (desc.includes("rain") || desc.includes("snow") || desc.includes("mist")) {
-    return "Leave earlier and allow extra stopping distance in wet conditions.";
-  }
-
-  if (isNight) {
-    return "Current conditions are manageable, but daytime travel offers clearer visibility.";
-  }
-
-  return "Conditions are favorable; standard travel times should be comfortable.";
-}
-
-function getRainfallValue(weather) {
-  if (weather?.rainLast24Mm != null) return `${weather.rainLast24Mm} mm`;
-  if (weather?.forecastRainNext24Mm != null) return `${weather.forecastRainNext24Mm} mm`;
-  return "0 mm";
-}
-
-function getDateLabel() {
-  const now = new Date();
-  return new Intl.DateTimeFormat("en-GB", {
-    month: "short",
-    day: "numeric",
-  }).format(now);
-}
-function getGoogleStaticMapUrl(coords) {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-
-  if (!coords || !apiKey) return "";
-
-  const { lat, lng } = coords;
-
-  return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
-}
+import { fallbackHourly, fallbackDaily } from "../../constants/fullForecastFallbacks";
+import {
+  getLocalWeatherIcon,
+  getTopWeatherIcon,
+  getHumidityLabel,
+  getDrivingRisk,
+  getDrivingRiskLabel,
+  getDrivingRiskDescription,
+  getHumidityDescription,
+  getIceRisk,
+  getIceRiskLabel,
+  getIceRiskDescription,
+  getTimeSuggestion,
+  getRainfallValue,
+  getDateLabel,
+  getGoogleStaticMapUrl,
+  getWeatherType,
+} from "../../utils/fullForecastHelpers";
 
 export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSettings }) {
   const [weather, setWeather] = useState(null);
@@ -276,6 +58,12 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
   const [userCoords, setUserCoords] = useState(null);
   const [locationQuery, setLocationQuery] = useState(DEFAULT_LOCATION);
 
+  /**
+   * Attempt to retrieve precise user coordinates using browser geolocation.
+   * This enables more accurate weather + map rendering.
+   *
+   * Fallback is that  if denied/unavailable, IP-based location will be used instead.
+   */
   useEffect(() => {
     if (!navigator.geolocation) return;
 
@@ -286,8 +74,8 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
           lng: position.coords.longitude,
         });
       },
-      (error) => {
-        console.log("Geolocation unavailable:", error);
+      (geoError) => {
+        console.log("Geolocation unavailable:", geoError);
       },
       {
         enableHighAccuracy: true,
@@ -297,6 +85,12 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
     );
   }, []);
 
+  /**
+   * Fallback location detection using IP lookup.
+   * Used when GPS is unavailable or denied by the user.
+   *
+   * This ensures the app still provides relevant weather data.
+   */
   useEffect(() => {
     let cancelled = false;
 
@@ -319,6 +113,17 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
     };
   }, []);
 
+
+/**
+ * Fetches weather data bundle from API based on current location query.
+ *
+ * 
+ * First Call API service (getWeatherBundle)
+ * Then Normalises the raw API response into the structure I defined below
+ * Finally I then store processed data in state
+ *
+ * Includes error handling and cancellation guard to prevent memory leaks!!!
+ */
   useEffect(() => {
     let cancelled = false;
 
@@ -329,7 +134,6 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
 
         const bundle = await getWeatherBundle(locationQuery);
         const data = normalizeWeather(bundle);
-        console.log("Normalized weather data:", data);
 
         if (!cancelled) {
           setWeather(data);
@@ -351,6 +155,11 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
       cancelled = true;
     };
   }, [locationQuery]);
+
+  /*Fallback, if API data is unavailable/fails we use predefined static data, preventing UI breakage.
+   Also allows for consistent UI rendering behaviour during loading states or net fails.
+    Raw API data is transformed into meaningful UI metrics and labels using helper functions, e.g:
+    Risk levels (driving, ice), Human-readable labels and descriptions, Weather-based theme colours*/
 
   const hourlyData =
     weather?.hourly?.length > 0 ? weather.hourly.slice(0, 5) : fallbackHourly;
@@ -382,55 +191,48 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
   const currentIcon = weather?.currentIcon ?? "01d";
   const currentDesc = weather?.currentDesc ?? "weather";
 
-  const getWeatherType = () => {
-    if (currentDesc.includes("cloud")) return "cloudy";
-    if (currentDesc.includes("rain")) return "rainy";
-    if (currentDesc.includes("snow")) return "snowy";
-    return "sunny";
-  };
-
-  const weatherType = getWeatherType();
+  const weatherType = getWeatherType(currentDesc);
   const topColour = TopCOLORS[weatherType];
   const bottomColour = BottomCOLORS[weatherType];
 
   const drivingRisk = getDrivingRisk(weather?.windKmh, weather?.visibilityKm);
   const drivingRiskDescription = getDrivingRiskDescription(drivingRisk);
+
   const humidity = weather?.humidity ?? 0;
   const rainAmountMm = weather?.rainLast24Mm ?? weather?.forecastRainNext24Mm ?? 0;
-  const iceRisk = getIceRisk(weather?.tempMin, weather?.currentTemp, humidity, rainAmountMm);
+
+  const iceRisk = getIceRisk(
+    weather?.tempMin,
+    weather?.currentTemp,
+    humidity,
+    rainAmountMm
+  );
   const iceRiskLabel = getIceRiskLabel(iceRisk);
   const iceRiskDescription = getIceRiskDescription(iceRisk);
-  const timeSuggestion = getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc);
+
+  const timeSuggestion = getTimeSuggestion(
+    drivingRisk,
+    iceRisk,
+    currentIcon,
+    currentDesc
+  );
   const humidityDescription = getHumidityDescription(humidity);
 
-  function ForecastRow({ day, desc, icon, temps }) {
-    return (
-      <div className={styles.row} style={{ background: bottomColour[1] }}>
-        <span className={styles.rowDay}>{day}</span>
-        <span className={styles.rowDesc}>{desc ? desc.charAt(0).toUpperCase() + desc.slice(1) : ""}</span>
-
-        <div className={styles.rowRight}>
-          <img
-              className={styles.weatherIcon2}
-              src={getLocalWeatherIcon(icon)}
-              alt={currentDesc}
-          />
-        </div>
-        <span className={styles.rowTemps}>{temps}</span>
-      </div>
-    );
-  }
-  
+  /**
+ * Map background
+ * Uses Google Static Maps API when coordinates are available.
+ * Falls back to a default image if location is unknown.
+ */
+  const mapBackgroundUrl = userCoords
+    ? getGoogleStaticMapUrl(userCoords) || mapImage
+    : mapImage;
 
   return (
     <div className={styles.wrapper}>
-      {/* Google Map Background - Replace with actual map if API key is available */}
       <div
         className={styles.map}
         style={{
-          backgroundImage: userCoords
-            ? `url(${getGoogleStaticMapUrl(userCoords)})`
-            : `url(${mapImage})`,
+          backgroundImage: `url(${mapBackgroundUrl})`,
         }}
       ></div>
 
@@ -474,6 +276,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
         )}
 
         <div className={styles.scrollContent}>
+          {/* ===== TOP WEATHER SUMMARY ===== */}
           <section className={styles.topPage} style={{ color: topColour[3] }}>
             <SettingsButton
               className={styles.settingsButtonAnchor}
@@ -499,8 +302,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
                 {loading ? "Max: --° Min: --°" : minMaxText}
               </p>
             </div>
-
-            
+            {/* ===== HOURLY FORECAST ===== */}
 
             <div
               className={styles.hourlySection}
@@ -549,7 +351,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
                 ))}
               </div>
             </div>
-
+            {/* ===== WEATHER METRICS ===== */}
             <div className={styles.statsRow}>
               <div
                 className={styles.statItem}
@@ -614,7 +416,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
                 </p>
               </div>
             </div>
-
+              {/* Risk analysis */}
             <div className={styles.riskRow}>
               <div
                 className={`${styles.riskItem} ${styles.riskItemSmall}`}
@@ -664,7 +466,7 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
               </div>
             </div>
           </section>
-
+            {/* ===== BOTTOM CARDS ===== */}
           <section className={styles.bottomPage}>
             <div className={styles.cardsGrid}>
               <div
@@ -728,16 +530,19 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
                   {loading
                     ? "Reading humidity levels"
                     : humidityPercent
-                    ? <>
+                    ? (
+                      <>
                         Current humidity: {humidityPercent}.
                         <br />
                         {humidityDescription.detail}
                       </>
+                    )
                     : humidityDescription.detail}
                 </p>
               </div>
             </div>
 
+            {/* ===== WEEKLY FORECAST ===== */}
             <div className={styles.weeklyList}>
               {dailyData.map((item) => (
                 <ForecastRow
@@ -746,60 +551,14 @@ export default function FullForecast({ isFullScreen, onToggleScreen, onOpenSetti
                   desc={item.desc}
                   icon={item.icon}
                   temps={item.temps}
+                  bottomColour={bottomColour}
+                  currentDesc={currentDesc}
                 />
               ))}
             </div>
           </section>
         </div>
       </div>
-
-      
     </div>
   );
 }
-
-
-function GradientBar({ ellipse, id, value = 0 }) {
-  // Clamp value between 0 and 100, then convert to a left % position
-  const clampedValue = Math.min(100, Math.max(0, value));
-  const leftPercent = `calc(${clampedValue}% - 8px)`; // offset by half the ellipse width
-
-  return (
-    <div className={styles.gradientBar} style={{ position: "relative" }}>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="100%"
-        height="8"
-        viewBox="0 0 413 4"
-        fill="none"
-        preserveAspectRatio="none"
-      >
-        <rect width="413" height="4" rx="2" fill={`url(#${id})`} />
-        <defs>
-          <linearGradient
-            id={id}
-            x1="0"
-            y1="0"
-            x2="371.7"
-            y2="0"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#4792F2" />
-            <stop offset="0.151298" stopColor="#65DB7C" />
-            <stop offset="0.347984" stopColor="#F5E753" />
-            <stop offset="0.589142" stopColor="#E63A52" />
-            <stop offset="1" stopColor="#75212D" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <img
-        src={ellipse}
-        alt=""
-        className={styles.ellipse}
-        style={{ position: 'absolute', left: leftPercent, top: '50%', transform: 'translateY(-50%)' }}
-      />
-    </div>
-  );
-}
-
