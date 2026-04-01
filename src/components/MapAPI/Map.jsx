@@ -72,13 +72,16 @@ function getWeatherThemeColour(currentDesc = "") {
 function RouteDetails({distance, duration}) {
     return (
         <div className={styles.routeDetailsContainer}>
-            <div className={styles.routeDetailText}>
-                Distance: {distance}
+            <div className={styles.routeDetailItem}>
+                <span className={styles.routeDetailLabel}>Distance</span>
+                <span className={styles.routeDetailValue}>{distance}</span>
             </div>
-            <div className={styles.routeDetailText}>
-                Duration: {duration}
+            <div className={styles.routeDetailDivider} />
+            <div className={styles.routeDetailItem}>
+                <span className={styles.routeDetailLabel}>Duration</span>
+                <span className={styles.routeDetailValue}>{duration}</span>
             </div>
-        </div>     
+        </div>
     )
 }
 
