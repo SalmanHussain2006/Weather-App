@@ -49,18 +49,13 @@ const DEFAULT_NOTIFICATION_SETTINGS = {
 const DEFAULT_DISTANCE_UNIT = "Mile";
 const DEFAULT_PREVENT_AUTO_LOCK = true;
 
-const DEFAULT_OVERLAY_SETTINGS = {
-  rainIntensity: true,
-  snowAccumulation: true,
-  windSpeed: true,
-  windDirection: true,
-};
-
 const PAGE_TRANSITION_MS = 320;
 
 export default function SettingsPanel({
   isOpen = false,
   onClose = () => {},
+  overlaySettings,
+  setOverlaySettings,
 }) {
   const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -98,11 +93,6 @@ export default function SettingsPanel({
   });
 
   useKeepScreenOn(preventAutoLock);
-
-  const [overlaySettings, setOverlaySettings] = useState(() => {
-    const saved = localStorage.getItem("overlaySettings");
-    return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
-  });
 
   useEffect(() => {
     clearTimeout(openTimerRef.current);
@@ -163,10 +153,6 @@ export default function SettingsPanel({
   useEffect(() => {
     localStorage.setItem("preventAutoLock", JSON.stringify(preventAutoLock));
   }, [preventAutoLock]);
-
-  useEffect(() => {
-    localStorage.setItem("overlaySettings", JSON.stringify(overlaySettings));
-  }, [overlaySettings]);
 
   if (!shouldRender) return null;
 

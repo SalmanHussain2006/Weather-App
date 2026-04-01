@@ -11,6 +11,14 @@ import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 const placesLibrary = ["places"];
 const weatherTypes = ["PR0", "PAS0", "WND", "WS10"] // rain intensity, snow, wind direction, wind speed
 
+const WEATHER_LAYER_MAP = {
+    rainIntensity: "PR0",
+    snowAccumulation: "PAS0",
+    windDirection: "WND",
+    windSpeed: "WS10",
+};
+
+
 function ThreeLineIcon() {
     return (
         <div className={styles.threeLineIconContainer}>
@@ -370,30 +378,39 @@ function DestinationSearchBar({ destinationRef }) {
     );
 }
 
-function WeatherOverlay() {
+function WeatherOverlay({ overlaySettings }) {
     const map = useMap();
 
     useEffect(() => {
-        if (!map) return;
+        if (!map || !overlaySettings) return;
 
-        const rainLayer = new google.maps.ImageMapType({
+        const activeKey = Object.keys(overlaySettings).find(
+            (key) => overlaySettings[key]
+        );
+
+        if (!activeKey) return;
+
+        const weatherType = WEATHER_LAYER_MAP[activeKey];
+        if (!weatherType) return;
+
+        const weatherLayer = new google.maps.ImageMapType({
             getTileUrl: (coords, zoom) => {
-                return `https://maps.openweathermap.org/maps/2.0/weather/${weatherTypes[0]}/${zoom}/${coords.x}/${coords.y}?appid=${import.meta.env.VITE_OPENWEATHER_API_KEY}`;
+                return `https://maps.openweathermap.org/maps/2.0/weather/${weatherType}/${zoom}/${coords.x}/${coords.y}?appid=${import.meta.env.VITE_OPENWEATHER_API_KEY}`;
             },
             tileSize: new google.maps.Size(256, 256),
-            name: "Rain Layer",
+            name: activeKey,
             opacity: 0.5
         });
 
-        map.overlayMapTypes.push(rainLayer);
+        map.overlayMapTypes.push(weatherLayer);
 
         return () => {
-            const index = map.overlayMapTypes.getArray().indexOf(rainLayer);
+            const index = map.overlayMapTypes.getArray().indexOf(weatherLayer);
             if (index !== -1) {
                 map.overlayMapTypes.removeAt(index);
             }
         };
-    }, [map]);
+    }, [map, overlaySettings]);
 
     return null;
 }
@@ -413,7 +430,7 @@ function IPLocationController({ ipLocation }) {
     return null;
 }
 
-function Map() {
+function Map({ overlaySettings }) {
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
     const [userLocation, setUserLocation] = useState(null)
@@ -570,7 +587,7 @@ function Map() {
                     )} */}
                     <GoToLocation userLocation={userLocation} />
                     <IPLocationController ipLocation={ipLocation} />
-                    <WeatherOverlay />
+                    <WeatherOverlay overlaySettings={overlaySettings} />
                 </GoogleMap>
                 {routeDetails ? (
                     <RouteDetails 
