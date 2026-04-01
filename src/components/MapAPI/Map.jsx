@@ -6,6 +6,7 @@ import { Map as GoogleMap } from "@vis.gl/react-google-maps";
 import { getIPLocationData } from "../IPLocation/IPLocation";
 
 const placesLibrary = ["places"];
+const weatherTypes = ["PR0", "PAS0", "WND", "WS10"] // rain intensity, snow, wind direction, wind speed
 
 function ThreeLineIcon() {
     return (
@@ -365,6 +366,34 @@ function DestinationSearchBar({ destinationRef }) {
     );
 }
 
+function WeatherOverlay() {
+    const map = useMap();
+
+    useEffect(() => {
+        if (!map) return;
+
+        const rainLayer = new google.maps.ImageMapType({
+            getTileUrl: (coords, zoom) => {
+                return `https://maps.openweathermap.org/maps/2.0/weather/${weatherTypes[0]}/${zoom}/${coords.x}/${coords.y}?appid=${import.meta.env.VITE_OPENWEATHER_API_KEY}`;
+            },
+            tileSize: new google.maps.Size(256, 256),
+            name: "Rain Layer",
+            opacity: 0.5
+        });
+
+        map.overlayMapTypes.push(rainLayer);
+
+        return () => {
+            const index = map.overlayMapTypes.getArray().indexOf(rainLayer);
+            if (index !== -1) {
+                map.overlayMapTypes.removeAt(index);
+            }
+        };
+    }, [map]);
+
+    return null;
+}
+
 function IPLocationController({ ipLocation }) {
     const map = useMap();
     const hasZoomedRef = useRef(false);
@@ -524,6 +553,7 @@ function Map() {
                     )} */}
                     <GoToLocation userLocation={userLocation} />
                     <IPLocationController ipLocation={ipLocation} />
+                    <WeatherOverlay />
                 </GoogleMap>
                 {routeDetails ? (
                     <RouteDetails 
