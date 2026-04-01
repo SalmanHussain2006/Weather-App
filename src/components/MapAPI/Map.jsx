@@ -9,7 +9,7 @@ import { TopCOLORS } from "../../constants/theme"
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
 const placesLibrary = ["places"];
-const weatherTypes = ["PR0", "PAS0", "WND", "WS10"] // rain intensity, snow, wind direction, wind speed
+// rain intensity, snow, wind direction, wind speed
 
 const WEATHER_LAYER_MAP = {
     rainIntensity: "PR0",
@@ -77,12 +77,14 @@ function getWeatherThemeColour(currentDesc = "") {
     return TopCOLORS[weatherType][1];
 }
 
-function RouteDetails({distance, duration}) {
+function RouteDetails({ distanceMeters, duration, distanceUnit }) {
     return (
         <div className={styles.routeDetailsContainer}>
             <div className={styles.routeDetailItem}>
                 <span className={styles.routeDetailLabel}>Distance</span>
-                <span className={styles.routeDetailValue}>{distance}</span>
+                <span className={styles.routeDetailValue}>
+                    {formatDistance(distanceMeters, distanceUnit)}
+                </span>
             </div>
             <div className={styles.routeDetailDivider} />
             <div className={styles.routeDetailItem}>
@@ -90,7 +92,7 @@ function RouteDetails({distance, duration}) {
                 <span className={styles.routeDetailValue}>{duration}</span>
             </div>
         </div>
-    )
+    );
 }
 
 function Routing ({origin, destination, onRouteDetailsChange}) {
@@ -136,7 +138,7 @@ function Routing ({origin, destination, onRouteDetailsChange}) {
                 console.log(route.localizedValues.distance);
                 console.log(route.localizedValues.duration);
                 onRouteDetailsChange({
-                    distance: route.localizedValues.distance?.text ?? route.localizedValues.distance,
+                    distanceMeters: route.distanceMeters,
                     duration: route.localizedValues.duration?.text ?? route.localizedValues.duration
                 });
             }
@@ -430,7 +432,17 @@ function IPLocationController({ ipLocation }) {
     return null;
 }
 
-function Map({ overlaySettings }) {
+function formatDistance(distanceMeters, distanceUnit) {
+    if (distanceMeters == null) return "";
+
+    if (distanceUnit === "km") {
+        return `${(distanceMeters / 1000).toFixed(1)} km`;
+    }
+
+    return `${(distanceMeters / 1609.344).toFixed(1)} miles`;
+}
+
+function Map({ overlaySettings, distanceUnit }) {
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
     const [userLocation, setUserLocation] = useState(null)
@@ -591,8 +603,9 @@ function Map({ overlaySettings }) {
                 </GoogleMap>
                 {routeDetails ? (
                     <RouteDetails 
-                        distance={routeDetails.distance}
-                        duration={routeDetails.duration} 
+                        distanceMeters={routeDetails.distanceMeters}
+                        duration={routeDetails.duration}
+                        distanceUnit={distanceUnit}
                     />
                 ) : null}
                 {showPlacesSearch ? (

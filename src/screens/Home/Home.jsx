@@ -12,6 +12,8 @@ const DEFAULT_OVERLAY_SETTINGS = {
   windDirection: false,
 };
 
+const DEFAULT_DISTANCE_UNIT = "Mile";
+
 // Main home page component displaying everything from map to weather info to settings panel. 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -22,16 +24,25 @@ export default function Home() {
     return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
   });
 
+  const [distanceUnit, setDistanceUnit] = useState(() => {
+    const saved = localStorage.getItem("distanceUnit");
+    return saved ? JSON.parse(saved) : DEFAULT_DISTANCE_UNIT;
+  });
+
   useEffect(() => {
     localStorage.setItem("overlaySettings", JSON.stringify(overlaySettings));
   }, [overlaySettings]);
+
+  useEffect(() => {
+    localStorage.setItem("distanceUnit", JSON.stringify(distanceUnit));
+  }, [distanceUnit]);
 
   const toggleSettings = () => setIsSettingsOpen((prev) => !prev);
   const closeSettings = () => setIsSettingsOpen(false);
 
   return (
     <div className={styles.homeContainer}>
-      <Map overlaySettings={overlaySettings} />
+      <Map overlaySettings={overlaySettings} distanceUnit={distanceUnit} />
 
       <div
         className={`${styles.screenLayer} ${isFullScreen ? styles.planningHidden : styles.planningVisible}`}
@@ -58,6 +69,8 @@ export default function Home() {
         onClose={closeSettings}
         overlaySettings={overlaySettings}
         setOverlaySettings={setOverlaySettings}
+        distanceUnit={distanceUnit}
+        setDistanceUnit={setDistanceUnit}
       />
     </div>
   );

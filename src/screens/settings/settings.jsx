@@ -56,6 +56,8 @@ export default function SettingsPanel({
   onClose = () => {},
   overlaySettings,
   setOverlaySettings,
+  distanceUnit,
+  setDistanceUnit,
 }) {
   const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -80,11 +82,6 @@ export default function SettingsPanel({
   const [notificationSettings, setNotificationSettings] = useState(() => {
     const saved = localStorage.getItem("notificationSettings");
     return saved ? JSON.parse(saved) : DEFAULT_NOTIFICATION_SETTINGS;
-  });
-
-  const [distanceUnit, setDistanceUnit] = useState(() => {
-    const saved = localStorage.getItem("distanceUnit");
-    return saved ? JSON.parse(saved) : DEFAULT_DISTANCE_UNIT;
   });
 
   const [preventAutoLock, setPreventAutoLock] = useState(() => {
@@ -145,10 +142,6 @@ export default function SettingsPanel({
       JSON.stringify(notificationSettings)
     );
   }, [notificationSettings]);
-
-  useEffect(() => {
-    localStorage.setItem("distanceUnit", JSON.stringify(distanceUnit));
-  }, [distanceUnit]);
 
   useEffect(() => {
     localStorage.setItem("preventAutoLock", JSON.stringify(preventAutoLock));
