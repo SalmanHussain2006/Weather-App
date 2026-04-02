@@ -119,7 +119,7 @@
 /* Route details bar for routing */
 .routeDetailsContainer {
     position: absolute;
-    bottom: clamp(60px, 6%, 120px);
+    bottom: clamp(104px, 13%, 160px);
     left: 50%;
     transform: translateX(-50%);
     width: auto;
