@@ -1,3 +1,4 @@
+/* Main planning page styling */
 .wrapper {
   position: relative;
   width: 100vw;
@@ -11,11 +12,12 @@
   font-family: Gabarito, sans-serif;
 }
 
-/* shared background */
+/* Shared background */
 .map {
   display: none;
 }
 
+/* Top overlay panel that holds the visible planning content */
 .topOverlay {
   position: absolute;
   inset: 0 auto auto 0;
@@ -26,6 +28,7 @@
   pointer-events: auto;
 }
 
+/* Soft glow effect behind the lower edge of the top overlay */
 .backgroundGlow {
   position: absolute;
   left: -20px;
@@ -38,7 +41,7 @@
   z-index: 2;
 }
 
-/* scroll area */
+/* Main content area inside the top overlay */
 .scrollContent {
   position: relative;
   z-index: 3;
@@ -56,7 +59,7 @@
   display: none;
 }
 
-/* sections flow naturally one after another */
+/* Sections flow naturally one after another */
 .topPage,
 .bottomPage {
   position: relative;
@@ -65,6 +68,7 @@
   padding-bottom: clamp(12px, 2.2vh, 24px);
 }
 
+/* Top section layout for the weather summary */
 .topPage {
   min-height: var(--top-zone-height);
   display: flex;
@@ -80,8 +84,7 @@
   z-index: 8;
 }
 
-
-/* ===== top weather block ===== */
+/* Top weather block */
 .topSection {
   display: flex;
   flex-direction: column;
@@ -138,11 +141,7 @@ text-shadow:
   margin: 0;
 }
 
-
-
-
-
-/* bottom indicator stays fixed to the phone */
+/* Bottom indicator */
 .indicator {
   position: absolute;
   z-index: 10;

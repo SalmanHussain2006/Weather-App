@@ -1,3 +1,4 @@
+// Full forecast screen with current weather, risk summaries, alerts, and weekly outlook
 import styles from "./FullForecast.module.css";
 import snow from "../../assets/icons/snow.svg";
 import eye from "../../assets/icons/eye-open.svg";
@@ -24,6 +25,7 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS, BottomCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
+// Fallback hourly data used when live weather data is unavailable
 const fallbackHourly = [
   { time: "Now", temp: 14, icon: "01d", desc: "clear sky" },
   { time: "5PM", temp: 14, icon: "02d", desc: "few clouds" },
@@ -32,6 +34,7 @@ const fallbackHourly = [
   { time: "8PM", temp: 10, icon: "01n", desc: "clear night" },
 ];
 
+// Fallback daily forecast data shown if the API does not return forecast values
 const fallbackDaily = [
   { day: "Today", desc: "Cloudy and Sunny", icon: "02d", temps: "3° | 9°" },
   { day: "Tue", desc: "Sunny", icon: "01d", temps: "1° | 7°" },
@@ -42,6 +45,7 @@ const fallbackDaily = [
   { day: "Sun", desc: "Rainy", icon: "10d", temps: "2° | 9°" },
 ];
 
+// Maps weather icon codes to locally stored weather images
 function getLocalWeatherIcon(iconCode = "01d") {
   const iconMap = {
     "01d": daySunnyIcon,
@@ -72,6 +76,7 @@ function getTopWeatherIcon(iconCode = "01d") {
   return getLocalWeatherIcon(iconCode);
 }
 
+// Converts humidity percentage into a simple readable level
 function getHumidityLabel(humidity) {
   if (humidity == null) return "LOW";
   if (humidity < 40) return "LOW";
@@ -79,6 +84,7 @@ function getHumidityLabel(humidity) {
   return "HIGH";
 }
 
+// Estimates driving risk by combining wind strength and reduced visibility into one score
 function getDrivingRisk(windKmh, visibilityKm) {
   const wind = parseFloat(windKmh) || 0;
   const vis = parseFloat(visibilityKm) || 10;
@@ -89,6 +95,7 @@ function getDrivingRisk(windKmh, visibilityKm) {
   return Math.round(windScore * 0.5 + visScore * 0.5);
 }
 
+// Converts the driving risk score into a text label for display
 function getDrivingRiskLabel(risk) {
   if (risk < 30) return "LOW";
   if (risk < 60) return "MODERATE";
@@ -96,6 +103,7 @@ function getDrivingRiskLabel(risk) {
   return "VERY HIGH";
 }
 
+// Provides a user-friendly explanation for the current driving risk level
 function getDrivingRiskDescription(risk) {
   if (risk < 30) {
     return {
@@ -121,6 +129,7 @@ function getDrivingRiskDescription(risk) {
   };
 }
 
+// Gives a short traction-related explanation based on humidity level
 function getHumidityDescription(humidity) {
   if (humidity < 40) {
     return {
@@ -140,6 +149,7 @@ function getHumidityDescription(humidity) {
   };
 }
 
+// Estimates ice risk using temperature, rain, and humidity to flag slippery road conditions
 function getIceRisk(tempMin, currentTemp, humidity, rainMm) {
   const minTemp = parseFloat(tempMin);
   const nowTemp = parseFloat(currentTemp);
@@ -168,6 +178,7 @@ function getIceRisk(tempMin, currentTemp, humidity, rainMm) {
   return Math.min(100, Math.max(0, Math.round(score)));
 }
 
+// Converts the ice risk score into a display label
 function getIceRiskLabel(risk) {
   if (risk < 20) return "VERY LOW";
   if (risk < 40) return "LOW";
@@ -176,6 +187,7 @@ function getIceRiskLabel(risk) {
   return "VERY HIGH";
 }
 
+// Provides a short safety explanation for the current ice risk level
 function getIceRiskDescription(risk) {
   if (risk < 20) {
     return {
@@ -207,6 +219,7 @@ function getIceRiskDescription(risk) {
   };
 }
 
+// Suggests a better travel time based on risk levels and whether it is currently night
 function getTimeSuggestion(drivingRisk, iceRisk, currentIcon, currentDesc) {
   const desc = String(currentDesc || "").toLowerCase();
   const isNight = String(currentIcon || "").endsWith("n");
@@ -244,6 +257,7 @@ function getDateLabel() {
   }).format(now);
 }
 
+// Creates the message shown when severe weather is detected
 function getSevereWeatherType(weather) {
   const desc = String(weather?.currentDesc || "").toLowerCase();
   const windKmh = parseFloat(weather?.windKmh) || 0;
@@ -272,6 +286,7 @@ function getSevereWeatherType(weather) {
   return null;
 }
 
+// Creates the message shown when severe weather is detected
 function getSevereWeatherMessage(weatherType) {
   if (!weatherType) return "";
   return `${weatherType} is severe in your location.`;
@@ -294,12 +309,14 @@ export default function FullForecast({
   const lastWeatherAlertTypeRef = useRef(null);
   const toastTimerRef = useRef(null);
 
+  // Clears any existing toast timer when the component unmounts
   useEffect(() => {
     return () => {
       clearTimeout(toastTimerRef.current);
     };
   }, []);
 
+  // Tries to get the user's GPS coordinates for location-aware weather
   useEffect(() => {
     if (!navigator.geolocation) return;
 
@@ -321,6 +338,7 @@ export default function FullForecast({
     );
   }, []);
 
+  // Falls back to IP-based location lookup to set the weather query automatically
   useEffect(() => {
     let cancelled = false;
 
@@ -343,6 +361,7 @@ export default function FullForecast({
     };
   }, []);
 
+  // Loads and normalises weather data whenever the active location changes
   useEffect(() => {
     let cancelled = false;
 
@@ -405,6 +424,7 @@ export default function FullForecast({
   const currentIcon = weather?.currentIcon ?? "01d";
   const currentDesc = weather?.currentDesc ?? "weather";
 
+  // Derives the broad weather theme so matching colours can be applied across the screen
   const getWeatherType = () => {
     if (currentDesc.includes("cloud")) return "cloudy";
     if (currentDesc.includes("rain")) return "rainy";
@@ -438,6 +458,7 @@ export default function FullForecast({
   );
   const humidityDescription = getHumidityDescription(humidity);
 
+  // Shows a toast only when driving risk crosses into a new alert level
   useEffect(() => {
     if (!notificationSettings?.drivingAlerts) {
       lastDrivingAlertLevelRef.current = null;
@@ -478,6 +499,7 @@ export default function FullForecast({
     }, 3000);
   }, [drivingRisk, notificationSettings, loading, weather]);
 
+  // Shows a weather alert toast when severe weather is detected and notifications are enabled
   useEffect(() => {
     if (!notificationSettings?.weatherAlerts) {
       lastWeatherAlertTypeRef.current = null;
@@ -486,7 +508,7 @@ export default function FullForecast({
 
     if (loading || !weather) return;
 
-    const severeWeatherType = "Rain";
+    const severeWeatherType = getSevereWeatherType(weather);
 
     if (!severeWeatherType) {
       lastWeatherAlertTypeRef.current = null;
@@ -507,6 +529,7 @@ export default function FullForecast({
     }, 3000);
   }, [weather, loading, notificationSettings]);
 
+  // Renders one row in the weekly forecast list
   function ForecastRow({ day, desc, icon, temps }) {
     return (
       <div className={styles.row} style={{ background: bottomColour[1] }}>
@@ -526,6 +549,55 @@ export default function FullForecast({
       </div>
     );
   }
+
+// Reusable gradient progress bar with a movable marker to represent risk
+function GradientBar({ ellipse, id, value = 0 }) {
+  const clampedValue = Math.min(100, Math.max(0, value));
+  const leftPercent = `calc(${clampedValue}% - 8px)`;
+
+  return (
+    <div className={styles.gradientBar} style={{ position: "relative" }}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="100%"
+        height="8"
+        viewBox="0 0 413 4"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <rect width="413" height="4" rx="2" fill={`url(#${id})`} />
+        <defs>
+          <linearGradient
+            id={id}
+            x1="0"
+            y1="0"
+            x2="371.7"
+            y2="0"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stopColor="#4792F2" />
+            <stop offset="0.151298" stopColor="#65DB7C" />
+            <stop offset="0.347984" stopColor="#F5E753" />
+            <stop offset="0.589142" stopColor="#E63A52" />
+            <stop offset="1" stopColor="#75212D" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <img
+        src={ellipse}
+        alt=""
+        className={styles.ellipse}
+        style={{
+          position: "absolute",
+          left: leftPercent,
+          top: "50%",
+          transform: "translateY(-50%)",
+        }}
+      />
+    </div>
+  );
+}
 
   return (
     <div className={styles.wrapper}>
@@ -857,54 +929,6 @@ export default function FullForecast({
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-function GradientBar({ ellipse, id, value = 0 }) {
-  const clampedValue = Math.min(100, Math.max(0, value));
-  const leftPercent = `calc(${clampedValue}% - 8px)`;
-
-  return (
-    <div className={styles.gradientBar} style={{ position: "relative" }}>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="100%"
-        height="8"
-        viewBox="0 0 413 4"
-        fill="none"
-        preserveAspectRatio="none"
-      >
-        <rect width="413" height="4" rx="2" fill={`url(#${id})`} />
-        <defs>
-          <linearGradient
-            id={id}
-            x1="0"
-            y1="0"
-            x2="371.7"
-            y2="0"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#4792F2" />
-            <stop offset="0.151298" stopColor="#65DB7C" />
-            <stop offset="0.347984" stopColor="#F5E753" />
-            <stop offset="0.589142" stopColor="#E63A52" />
-            <stop offset="1" stopColor="#75212D" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <img
-        src={ellipse}
-        alt=""
-        className={styles.ellipse}
-        style={{
-          position: "absolute",
-          left: leftPercent,
-          top: "50%",
-          transform: "translateY(-50%)",
-        }}
-      />
     </div>
   );
 }

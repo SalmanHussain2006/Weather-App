@@ -1,28 +1,29 @@
-/* End_Location.module.css */
-
-
+/* Styles the text area that shows the location name */
 .locationDisplay {
     display: flex;
     flex-flow: column;
     justify-content: center;
     color: #FFF;
     font-family: Gabarito;
-    font-size: 2rem;      /* Old value in hard-coded px: 60px */
+    font-size: 2rem;      
     font-style: normal;
     font-weight: 400;
     line-height: normal;
     margin-left: 2rem;
 }
 
+/* Removes extra spacing below the specific location text */
 .specificLocation {
     margin-bottom: 0;
 }
 
+/* Styles the smaller general location text underneath */
 .generalLocation {
     margin-top: 0;
     font-size: 1.2rem;
 }
 
+/* Styles the main temperature text */
 .todayTemperature {
     color: #FFF;
     font-family: Gabarito;
@@ -55,15 +56,16 @@
     opacity: 0.7;
 }
 
+/* Styles the top weather display panel overlay */
 .weatherDisplay {
     border-radius: 0 0 5rem 5rem;
     opacity: 0.7;
     background: #366B87;
     display: flex;
     flex-flow: column;
-    width: 100%;            /*Old value in hard-coded rem: 52.375rem */
-    height: 18.88vh;         /*Old value in hard-coded rem: 18.1875rem */
-    padding: 0 0 1.875rem 0; /* Old value in hard-coded padding for top in rem: 16rem */
+    width: 100%;            
+    height: 18.88vh;       
+    padding: 0 0 1.875rem 0; 
     justify-content: center;
     align-items: center;
     position: absolute;
@@ -72,6 +74,7 @@
     z-index: 1000;
 }
 
+/* Makes the map fill its available container space */
 .map {
     width: 100%;
     height: 100%;

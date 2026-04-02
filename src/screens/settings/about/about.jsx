@@ -1,3 +1,4 @@
+// About page component showing app info, legal links, and support details
 import "./about.css";
 
 export default function About({ 

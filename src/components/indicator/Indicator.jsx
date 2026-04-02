@@ -1,6 +1,7 @@
 import styles from "./Indicator.module.css";
 import indicator from "../../assets/icons/indicator.svg";
 
+// Indicator button component that toggles between full screen and planning page views
 export default function Indicator({ isFullScreen, onToggleScreen }) {
     function handleToggleScreen() {
         if (typeof onToggleScreen === "function") {

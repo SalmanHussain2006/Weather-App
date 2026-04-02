@@ -516,6 +516,7 @@
   height: clamp(20px, 3.8vw, 24px);
 }
 
+/* Notification toast styling */
 .toast {
   position: fixed;
   left: 50%;

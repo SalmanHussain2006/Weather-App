@@ -1,7 +1,7 @@
+// Planning page showing current weather summary
 import styles from "./styleplanningPage.module.css";
 import snow from "../../assets/icons/snow.svg";
 import Indicator from "../../components/indicator/Indicator";
-
 
 import daySunnyIcon from "../../assets/images/day-sunny.png";
 import sunnyCloudyIcon from "../../assets/images/sunny-cloudy.png";
@@ -20,7 +20,7 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
-// hex to rgba converter 
+// Hex to rgba converter 
 function hexToRgba(hex, alpha) {
   const safeHex = hex?.replace("#", "") || "000000";
   const normalized =
@@ -39,7 +39,7 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-// list of weather icons we made
+// List of weather icons we made
 function getLocalWeatherIcon(iconCode = "01d") {
   const iconMap = {
     "01d": daySunnyIcon,
@@ -73,13 +73,13 @@ function getLocalWeatherIcon(iconCode = "01d") {
   return iconMap[iconCode] || daySunnyIcon;
 }
 
-// returns weather icon of top bar
+// Returns weather icon of top bar
 function getTopWeatherIcon(iconCode = "01d") {
   if (iconCode === "01d") return largeSunIcon;
   return getLocalWeatherIcon(iconCode);
 }
 
-// returns google maps static api url for given coordinates
+// Returns google maps static api url for given coordinates
 function getGoogleStaticMapUrl(coords) {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
@@ -99,6 +99,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
   const [userCoords, setUserCoords] = useState(null);
   const [locationQuery, setLocationQuery] = useState(DEFAULT_LOCATION);
 
+  // Tries to get the user's GPS coordinates
   useEffect(() => {
     if (!navigator.geolocation) return;
 
@@ -120,6 +121,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
     );
   }, []);
 
+  // Uses IP lookup as a fallback way to determine which location to load weather for
   useEffect(() => {
     let cancelled = false;
 
@@ -142,6 +144,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
     };
   }, []);
 
+  // Loads and normalises weather data whenever the active location query changes
   useEffect(() => {
     let cancelled = false;
 
@@ -188,6 +191,7 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
   const currentDesc = weather?.currentDesc ?? "weather";
   const normalizedDesc = currentDesc.toLowerCase();
 
+  // Derives the weather theme so the overlay colours can match current conditions
   const getWeatherType = () => {
     if (normalizedDesc.includes("cloud")) return "cloudy";
     if (normalizedDesc.includes("rain")) return "rainy";
@@ -207,11 +211,8 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
     background: "linear-gradient(to bottom, rgba(111, 148, 167, 0.25), rgba(122, 182, 201, 0.55), rgba(135, 206, 235, 0.75))",
   };
 
-  
-
   return (
     <div className={styles.wrapper}>
-      {/* Google Map Background - Replace with actual map if API key is available */}
       <div
         className={styles.map}
         style={{

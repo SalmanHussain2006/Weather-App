@@ -1,4 +1,4 @@
-/* bottom indicator stays fixed to the phone */
+/* Bottom indicator stays fixed to the phone */
 .indicator {
   position: absolute;
   z-index: 10;

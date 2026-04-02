@@ -1,9 +1,11 @@
+/* Global styling */
 body {
     margin: 0;
     background-color: black;
     color: white;
 }
 
+/* Main container that holds the map and both screen views */
 .homeContainer {
     position: relative;
     width: 100vw;
@@ -34,24 +36,28 @@ body {
     will-change: transform, opacity;
 }
 
+/* Visible state for the planning screen */
 .planningVisible {
     z-index: 1;
     opacity: 1;
     transform: scale(1);
 }
 
+/* Hidden state for the planning screen during view switch */
 .planningHidden {
     z-index: 1;
     opacity: 0;
     transform: scale(1.08);
 }
 
+/* Hidden state for the full forecast screen before it becomes active */
 .fullForecastHidden {
     z-index: 2;
     opacity: 0;
     transform: scale(0.92);
 }
 
+/* Visible state for the full forecast screen */
 .fullForecastVisible {
     z-index: 2;
     opacity: 1;
@@ -59,6 +65,7 @@ body {
     pointer-events: auto;
 }
 
+/* Overlay layer used for the settings panel */
 .settingsOverlay {
     position: absolute;
     inset: 0;

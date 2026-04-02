@@ -1,3 +1,4 @@
+/* styles for the settings button component */
 .button {
   width: 78px;
   height: 78px;
@@ -23,6 +24,7 @@
   outline-offset: 2px;
 }
 
+/* Sizes the settings icon inside the button */
 .icon {
   width: 64px;
   height: 64px;

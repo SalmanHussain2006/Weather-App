@@ -8,9 +8,7 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi"
 import { TopCOLORS } from "../../constants/theme"
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
-const placesLibrary = ["places"];
-// rain intensity, snow, wind direction, wind speed
-
+// Weather layer types: rain intensity, snow, wind direction, wind speed
 const WEATHER_LAYER_MAP = {
     rainIntensity: "PR0",
     snowAccumulation: "PAS0",
@@ -18,6 +16,7 @@ const WEATHER_LAYER_MAP = {
     windSpeed: "WS10",
 };
 
+// Vehicle severity thresholds. Numbers needed to determine labels of: Low, Moderate, High for each weather condition and vehicle type
 const VEHICLE_SEVERITY_THRESHOLDS = {
     Car: {
         rain: { moderate: 2, high: 8 },
@@ -36,7 +35,7 @@ const VEHICLE_SEVERITY_THRESHOLDS = {
     },
 };
 
-
+// Three line icon found in the search bar
 function ThreeLineIcon() {
     return (
         <div className={styles.threeLineIconContainer}>
@@ -49,6 +48,7 @@ function ThreeLineIcon() {
     );
 }
 
+// Back arrow icon found in the source search bar to go back to destination search bar
 function BackArrowIcon({goBack}) {
     return (
         <button type="button" className={styles.backArrowIconContainer} onClick={goBack}>
@@ -61,6 +61,7 @@ function BackArrowIcon({goBack}) {
     );
 }
 
+// Magnifying glass icon found in the search bars
 function MagnifyingIcon() {
     return (
         <button type="button" className={styles.magnifyingIconContainer}>
@@ -73,6 +74,7 @@ function MagnifyingIcon() {
     );
 }
 
+// Pin point icon found in the source search bar to use current location as source
 function PinPointIcon({getUserLocation}) { /* has the get user function */
     return (
         <button type="button" className={styles.pinPointIconContainer} onClick={getUserLocation}>
@@ -95,6 +97,7 @@ function getWeatherThemeColour(currentDesc = "") {
     return TopCOLORS[weatherType][1];
 }
 
+// Component to display route distance and duration when route calculated
 function RouteDetails({ distanceMeters, duration, distanceUnit }) {
     return (
         <div className={styles.routeDetailsContainer}>
@@ -113,48 +116,59 @@ function RouteDetails({ distanceMeters, duration, distanceUnit }) {
     );
 }
 
+// Main routing component calculating route and displaying the path on the map
 function Routing ({origin, destination, onRouteDetailsChange}) {
     const map = useMap();
     const routesLibrary = useMapsLibrary("routes");
     const polylinesRef = useRef([]);
     const lastRouteRecalcRef = useRef(0);
+    const prevOriginRef = useRef(null);
+    const prevDestinationRef = useRef(null);
+
 
     useEffect(() => {
         let cancelledRequest = false;
-        polylinesRef.current = []
 
+        // Routing function has successfully been executed
         if (routesLibrary && map && origin && destination){
-            console.log("We have reached the Routing function!");
             const { Route } = routesLibrary;
+            const originChanged = origin?.lat !== prevOriginRef.current?.lat || origin?.lng !== prevOriginRef.current?.lng;
+            const destinationChanged = destination?.lat !== prevDestinationRef.current?.lat || destination?.lng !== prevDestinationRef.current?.lng;
 
             async function calculateRoute() {
                 const now = Date.now();
-                if (now - lastRouteRecalcRef.current < 30000) return;
-                lastRouteRecalcRef.current = now
+                const enoughTimePassed = now - lastRouteRecalcRef.current < 10000;
+                // Conditional check to see if enough time has passed before the next query as well as both the 
+                // origin and destination are not the same as in the previous routing request.
+                if (enoughTimePassed && !originChanged && !destinationChanged) return;
+                
+                // Stores key information that will be used by the routing function in future requests to avoid spam and unnecessary usage of the API/
+                prevOriginRef.current = origin;
+                prevDestinationRef.current = destination;
+                lastRouteRecalcRef.current = now;
 
-                console.log(origin);
-                console.log(destination);
+                // Sends a request to the API with the start and end position as well as specifying the fields to be returned alongside
+                // the route that is to be displayed on the map.
                 const { routes } = await Route.computeRoutes({
                     origin: origin,
                     destination: destination,
-                    travelMode: "DRIVING",
+                    travelMode: "DRIVING", // Focus is on the drivers, so the only travel mode that is considered is DRIVING.
                     fields: ["path", "distanceMeters", "durationMillis", "localizedValues"]
                 })
 
-                if (cancelledRequest) return;
+                // Check to see that the routes contains actual data within as well as to see if the user cancelled their request at any point.
+                if (!routes || routes.length == 0){
+                    onRouteDetailsChange(null);
+                    return;
+                } else if (cancelledRequest) return;
 
+                // Extracts the information after requesting from the API. Then draws the polylines from the routing request onto the map for the routing.
                 const route = routes[0];
                 const polylines = route.createPolylines();
                 polylines.forEach(p => p.setMap(map));
                 polylinesRef.current = polylines;
 
-                // Useful Console.log value here to know what data we are working with:
-                console.log(routes[0]);
-                console.log(route.distanceMeters);
-                console.log(route.durationMillis);
-                console.log(route.localizedValues);
-                console.log(route.localizedValues.distance);
-                console.log(route.localizedValues.duration);
+                // Stores the distance and time information to display to the user about the current routing information.
                 onRouteDetailsChange({
                     distanceMeters: route.distanceMeters,
                     duration: route.localizedValues.duration?.text ?? route.localizedValues.duration
@@ -167,6 +181,7 @@ function Routing ({origin, destination, onRouteDetailsChange}) {
         }
 
     return () => {
+        // Sets a flag to cancel any further request sent to the API, then removes all the polylines and reset the polylinesRef.
         cancelledRequest = true;
         polylinesRef.current.forEach(p => p.setMap(null));
         polylinesRef.current = [];
@@ -176,6 +191,7 @@ function Routing ({origin, destination, onRouteDetailsChange}) {
     return null
 }
 
+// Component to pan and zoom to user location and display a marker there
 function GoToLocation({userLocation }) {
     const markerLibrary = useMapsLibrary("marker");
     const map = useMap();
@@ -209,6 +225,7 @@ function GoToLocation({userLocation }) {
     return null
 }
 
+// Component to search the starting and end location and calculate route between them and display
 function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUserLocation, onClearRoute, hasGeocodedRef}) {
     const placesLibrary = useMapsLibrary("places");
     const markerLibrary = useMapsLibrary("marker");
@@ -248,11 +265,13 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
         let destinationListener = null;
 
         if (showSourceSearchBar && sourceRef.current) {
+            // Calls the Autocomplete service from the API which provides 5 maximum options of locations that match to some degree what the user typed.
             const sourceAuto = new placesLibrary.Autocomplete(sourceRef.current);
             sourceListener = sourceAuto.addListener("place_changed", () => {
                 const place = sourceAuto.getPlace();
                 if (!place?.geometry) return;
 
+                // Extracts the latitude and longitude values from the selected option by the user from the API.
                 sourceLatLngRef.current = {
                     lat: place.geometry.location.lat(),
                     lng: place.geometry.location.lng()
@@ -260,17 +279,20 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
                 onSourceChange(sourceLatLngRef.current);
 
                 if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                    // Makes the map zoom out and displays the whole route. The user can still interact with the map and zoom in to where they are at.
                     fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
                 }
             });
         }
 
         if (!showSourceSearchBar && destinationRef.current) {
+            // Calls the Autocomplete service from the API which provides 5 maximum options of locations that match to some degree what the user typed.
             const destinationAuto = new placesLibrary.Autocomplete(destinationRef.current);
             destinationListener = destinationAuto.addListener("place_changed", () => {
                 const place = destinationAuto.getPlace();
                 if (!place?.geometry) return;
 
+                // Extracts the latitude and longitude values from the selected option by the user from the API.
                 destinationLatLngRef.current = {
                     lat: place.geometry.location.lat(),
                     lng: place.geometry.location.lng()
@@ -298,6 +320,7 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
                 }
 
                 if (sourceLatLngRef.current && destinationLatLngRef.current) {
+                    // Makes the map zoom out and displays the whole route. The user can still interact with the map and zoom in to where they are at.
                     fitMapBounds(sourceLatLngRef.current, destinationLatLngRef.current, map);
                 }
             });
@@ -310,7 +333,8 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
 
     }, [placesLibrary, markerLibrary, map, onDestinationChange, onSourceChange, showSourceSearchBar])
 
-
+    // Calls the current instance of the map and uses the latitude and longitude values of the source and destination location to set bounds,
+    // zooming the correct amount to be able display the whole route to the user.
     function fitMapBounds(sourceLatLng, destinationLatLng, map) {
         const bounds = new google.maps.LatLngBounds();
         bounds.extend(sourceLatLng);
@@ -318,6 +342,10 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
         map.fitBounds(bounds);
     }
 
+
+    // When the user allows for the map to detect its position, then the latitude and longitude values can be stored
+    // to both sourceLatLngRef as well as sourceLocation for later use. This also checks to see if the routing can already
+    // be displayed to the user, zooming out to display it completely.
     function onUserLocationAsSource(latLng) {
         sourceLatLngRef.current = latLng;
         onSourceChange(latLng);
@@ -345,6 +373,7 @@ function PlacesSearch({onSourceChange, onDestinationChange, userLocation, getUse
     )
 }
 
+// Search bar component for starting point input
 function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocationAsSource, hasGeocodedRef, goBack }) {
     const geocodingLib = useMapsLibrary("geocoding");
     const map = useMap();
@@ -383,6 +412,7 @@ function SourceSearchBar({ sourceRef, userLocation, getUserLocation, onUserLocat
     );
 }
 
+// Search bar component for destination point input
 function DestinationSearchBar({ destinationRef }) {
     return (
         <div className={styles.destinationSearchBarContainer}> 
@@ -398,6 +428,7 @@ function DestinationSearchBar({ destinationRef }) {
     );
 }
 
+// Weather overlay component to display weather layers on map when user selects respective overlay settings 
 function WeatherOverlay({ overlaySettings }) {
     const map = useMap();
 
@@ -435,6 +466,7 @@ function WeatherOverlay({ overlaySettings }) {
     return null;
 }
 
+// Zooms to user's IP location 
 function IPLocationController({ ipLocation }) {
     const map = useMap();
     const hasZoomedRef = useRef(false);
@@ -450,6 +482,7 @@ function IPLocationController({ ipLocation }) {
     return null;
 }
 
+// Function to convert distance from km <-> miles based on user's preferences
 function formatDistance(distanceMeters, distanceUnit) {
     if (distanceMeters == null) return "";
 
@@ -460,6 +493,7 @@ function formatDistance(distanceMeters, distanceUnit) {
     return `${(distanceMeters / 1609.344).toFixed(1)} miles`;
 }
 
+// Converts a weather value into a simple Low / Moderate / High label using the selected thresholds
 function getSeverityLabel(value, thresholds) {
     if (value == null) return "Low";
     if (value >= thresholds.high) return "High";
@@ -467,12 +501,14 @@ function getSeverityLabel(value, thresholds) {
     return "Low";
 }
 
+// Uses recorded rain first, then forecast rain, so the panel still works even if one field is missing
 function getRainAmountMm(weatherData) {
     return parseFloat(
         weatherData?.rainLast24Mm ?? weatherData?.forecastRainNext24Mm ?? 0
     ) || 0;
 }
 
+// Only treats snow as relevant when the current weather description actually mentions snow
 function getSnowAmountMm(weatherData) {
     const desc = String(weatherData?.currentDesc || "").toLowerCase();
     if (!desc.includes("snow")) return 0;
@@ -482,6 +518,7 @@ function getSnowAmountMm(weatherData) {
     ) || 1;
 }
 
+// Builds a small risk summary panel showing how current weather conditions affect the selected vehicle
 function VehicleSeverityPanel({ selectedVehicle, weatherData, className, style = {} }) {
     const thresholds =
         VEHICLE_SEVERITY_THRESHOLDS[selectedVehicle] ||
@@ -522,6 +559,7 @@ function VehicleSeverityPanel({ selectedVehicle, weatherData, className, style =
     );
 }
 
+// Main component displaying map of area, weather overlays, user location, route and route details 
 function Map({ overlaySettings, distanceUnit, selectedVehicle }) {
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
@@ -568,28 +606,27 @@ function Map({ overlaySettings, distanceUnit, selectedVehicle }) {
         }
     }, [])
 
+    // Gets users location based on geolocation api from browser
     function getUserLocation() {
+        // Resets the hasGeocodedRef as well checking to see if the user has given permission for the app to use their location and fetch information through GPS.
         hasGeocodedRef.current = false;
         if ("geolocation" in navigator) {
-            if (watchID) {
-                navigator.geolocation.clearWatch(watchID);
-                setWatchID(null);
+            if (watchIDRef.current) {
+                navigator.geolocation.clearWatch(watchIDRef.current);
+                watchIDRef.current = null;
             }
 
+            // Gets the current location of the user once by extracting their latitude and longitude values and setting it to the userLocation state.
             navigator.geolocation.getCurrentPosition( (position) => {
                 const userPosition = {
                     lat: position.coords.latitude,
                     lng: position.coords.longitude
                 }
-                console.log("User's latitude is :", userPosition.lat);
-                console.log("User's longitude is :", userPosition.lng);
                 
                 setUserLocation({
                     lat: userPosition.lat,
                     lng: userPosition.lng
                 })
-
-                // setDataFromDestinationCity(null);
 
             }, (error) => {
                 console.error("Error getting user location:",error);
@@ -599,6 +636,7 @@ function Map({ overlaySettings, distanceUnit, selectedVehicle }) {
         }
     }
 
+    // Tracks users real time movement and updates marker on map
     function trackRealTimeMovement() {
         if (!("geolocation" in navigator)) {
             setTrackingStatus('denied');
@@ -633,6 +671,7 @@ function Map({ overlaySettings, distanceUnit, selectedVehicle }) {
         setWatchID(ID);
     }
 
+     // Stops tracking the real time movement of the user if there is a watchID from when the app first started tracking the user's real time movement.
     function stopRealTimeMovementTrack() {
         if (!watchID) return;
         navigator.geolocation.clearWatch(watchID);
@@ -661,6 +700,8 @@ function Map({ overlaySettings, distanceUnit, selectedVehicle }) {
                     zoomControl={false}
                     disableDoubleClickZoom={false}
                 >
+                    {/* The following employs short circuiting to check if the source location is from the user manually typing the information
+                    or if the source location is obtained by getting the user's geolocation. This is to minimise API requests and conflicts that may occur. */}
                     {dataFromSourceCity && dataFromDestinationCity ? (
                         <Routing
                             origin={dataFromSourceCity}

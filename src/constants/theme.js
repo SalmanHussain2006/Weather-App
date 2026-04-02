@@ -5,8 +5,8 @@ export const TopCOLORS = {
   "snowy": ["#6F94A7", "#B7B4AA", "#F0EEE9", "#787171", "#FFF"]
 };
 
+// Background colour, card colour, bottom blur colour
 export const BottomCOLORS = {
-    // background colour, card colour, bottom blur colour
     "sunny": ["#7BBFDA", "#72B0C9", "#276174"],
     "cloudy": ["#a9bbcd", "#8998A6", "#BFD3E7"],
     "rainy": ["#2F465E", "#2F465E", "#2F465E"],

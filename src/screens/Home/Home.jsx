@@ -1,3 +1,4 @@
+// Home page container that coordinates the map, forecast views, and settings panel
 import styles from "./Home.module.css";
 import { useState, useEffect } from "react";
 import PlanningPage from "../planning-page/planningPage";
@@ -5,6 +6,7 @@ import FullForecast from "../full-forecast/Full-Forecast";
 import SettingsPanel from "../settings/settings";
 import Map from "../../components/MapAPI/Map";
 
+// Default settings used when nothing has been saved yet
 const DEFAULT_OVERLAY_SETTINGS = {
   rainIntensity: true,
   snowAccumulation: false,
@@ -24,6 +26,7 @@ export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
+   // Loads saved settings from local storage, or falls back to defaults
   const [overlaySettings, setOverlaySettings] = useState(() => {
     const saved = localStorage.getItem("overlaySettings");
     return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
@@ -44,6 +47,7 @@ export default function Home() {
   return saved ? JSON.parse(saved) : DEFAULT_SELECTED_VEHICLE;
   });
 
+  // Saves settings whenever they change
   useEffect(() => {
     localStorage.setItem("overlaySettings", JSON.stringify(overlaySettings));
   }, [overlaySettings]);
