@@ -18,6 +18,24 @@ const WEATHER_LAYER_MAP = {
     windSpeed: "WS10",
 };
 
+const VEHICLE_SEVERITY_THRESHOLDS = {
+    Car: {
+        rain: { moderate: 2, high: 8 },
+        snow: { moderate: 0.5, high: 2 },
+        wind: { moderate: 40, high: 60 },
+    },
+    Truck: {
+        rain: { moderate: 3, high: 9 },
+        snow: { moderate: 0.5, high: 2 },
+        wind: { moderate: 25, high: 40 },
+    },
+    Motorcycle: {
+        rain: { moderate: 1, high: 4 },
+        snow: { moderate: 0.2, high: 1 },
+        wind: { moderate: 20, high: 30 },
+    },
+};
+
 
 function ThreeLineIcon() {
     return (
@@ -442,7 +460,69 @@ function formatDistance(distanceMeters, distanceUnit) {
     return `${(distanceMeters / 1609.344).toFixed(1)} miles`;
 }
 
-function Map({ overlaySettings, distanceUnit }) {
+function getSeverityLabel(value, thresholds) {
+    if (value == null) return "Low";
+    if (value >= thresholds.high) return "High";
+    if (value >= thresholds.moderate) return "Moderate";
+    return "Low";
+}
+
+function getRainAmountMm(weatherData) {
+    return parseFloat(
+        weatherData?.rainLast24Mm ?? weatherData?.forecastRainNext24Mm ?? 0
+    ) || 0;
+}
+
+function getSnowAmountMm(weatherData) {
+    const desc = String(weatherData?.currentDesc || "").toLowerCase();
+    if (!desc.includes("snow")) return 0;
+
+    return parseFloat(
+        weatherData?.snowLast24Mm ?? weatherData?.forecastSnowNext24Mm ?? 1
+    ) || 1;
+}
+
+function VehicleSeverityPanel({ selectedVehicle, weatherData, className, style = {} }) {
+    const thresholds =
+        VEHICLE_SEVERITY_THRESHOLDS[selectedVehicle] ||
+        VEHICLE_SEVERITY_THRESHOLDS.Car;
+
+    const rainMm = getRainAmountMm(weatherData);
+    const snowMm = getSnowAmountMm(weatherData);
+    const windKmh = parseFloat(weatherData?.windKmh) || 0;
+
+    const rainSeverity = getSeverityLabel(rainMm, thresholds.rain);
+    const snowSeverity = getSeverityLabel(snowMm, thresholds.snow);
+    const windSeverity = getSeverityLabel(windKmh, thresholds.wind);
+
+    return (
+        <div
+            className={`${styles.vehicleSeverityPanel} ${className}`}
+            style={style}
+        >
+            <div className={styles.vehicleSeverityTitle}>
+                Vehicle: {selectedVehicle}
+            </div>
+
+            <div className={styles.vehicleSeverityRow}>
+                <span>Rain:</span>
+                <span>{rainSeverity}</span>
+            </div>
+
+            <div className={styles.vehicleSeverityRow}>
+                <span>Snow:</span>
+                <span>{snowSeverity}</span>
+            </div>
+
+            <div className={styles.vehicleSeverityRow}>
+                <span>Wind:</span>
+                <span>{windSeverity}</span>
+            </div>
+        </div>
+    );
+}
+
+function Map({ overlaySettings, distanceUnit, selectedVehicle }) {
     const [dataFromSourceCity, setDataFromSourceCity] = useState(null)
     const [dataFromDestinationCity, setDataFromDestinationCity] = useState(null)
     const [userLocation, setUserLocation] = useState(null)
@@ -454,6 +534,7 @@ function Map({ overlaySettings, distanceUnit }) {
     const [ipLocation, setIpLocation] = useState(null)
     const [showPlacesSearch, setShowPlacesSearch] = useState(false)
     const [buttonColour, setButtonColour] = useState(TopCOLORS["sunny"][2])
+    const [weatherData, setWeatherData] = useState(null);
 
     // https://developers.google.com/maps/documentation/javascript/reference/places-widget#Autocomplete.getPlace
     // https://developers.google.com/maps/documentation/javascript/reference/places-service#PlaceResult
@@ -464,6 +545,7 @@ function Map({ overlaySettings, distanceUnit }) {
             .then((bundle) => {
                 if (cancelled) return;
                 const data = normalizeWeather(bundle);
+                setWeatherData(data);
                 setButtonColour(getWeatherThemeColour(data.currentDesc));
             })
             .catch(() => {});
@@ -596,6 +678,15 @@ function Map({ overlaySettings, distanceUnit }) {
                     <IPLocationController ipLocation={ipLocation} />
                     <WeatherOverlay overlaySettings={overlaySettings} />
                 </GoogleMap>
+
+                {showPlacesSearch && (
+                    <VehicleSeverityPanel
+                        selectedVehicle={selectedVehicle}
+                        weatherData={weatherData}
+                        style={{ background: buttonColour }}
+                    />
+                )}
+
                 {routeDetails ? (
                     <RouteDetails 
                         distanceMeters={routeDetails.distanceMeters}

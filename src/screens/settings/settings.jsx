@@ -16,8 +16,6 @@ import useKeepScreenOn from "./general/useKeepScreenOn";
 import HelpFaq from "./help-and-faq/help-and-faq";
 import About from "./about/about";
 
-const DEFAULT_SELECTED_VEHICLE = "Car";
-
 const DEFAULT_REPORT_SETTINGS = {
   Cameras: {
     showOnMap: true,
@@ -54,6 +52,8 @@ export default function SettingsPanel({
   setDistanceUnit,
   notificationSettings,
   setNotificationSettings,
+  selectedVehicle,
+  setSelectedVehicle,
 }) {
   const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -64,11 +64,6 @@ export default function SettingsPanel({
   const openTimerRef = useRef(null);
   const closeTimerRef = useRef(null);
   const pageTimerRef = useRef(null);
-
-  const [selectedVehicle, setSelectedVehicle] = useState(() => {
-    const saved = localStorage.getItem("selectedVehicle");
-    return saved ? JSON.parse(saved) : DEFAULT_SELECTED_VEHICLE;
-  });
 
   const [reportSettings, setReportSettings] = useState(() => {
     const saved = localStorage.getItem("reportSettings");
@@ -118,10 +113,6 @@ export default function SettingsPanel({
       clearTimeout(pageTimerRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    localStorage.setItem("selectedVehicle", JSON.stringify(selectedVehicle));
-  }, [selectedVehicle]);
 
   useEffect(() => {
     localStorage.setItem("reportSettings", JSON.stringify(reportSettings));

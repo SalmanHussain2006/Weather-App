@@ -13,6 +13,7 @@ const DEFAULT_OVERLAY_SETTINGS = {
 };
 
 const DEFAULT_DISTANCE_UNIT = "Mile";
+const DEFAULT_SELECTED_VEHICLE = "Car";
 
 const DEFAULT_NOTIFICATION_SETTINGS = {
   drivingAlerts: true,
@@ -38,6 +39,11 @@ export default function Home() {
     return saved ? JSON.parse(saved) : DEFAULT_NOTIFICATION_SETTINGS;
   });
 
+  const [selectedVehicle, setSelectedVehicle] = useState(() => {
+  const saved = localStorage.getItem("selectedVehicle");
+  return saved ? JSON.parse(saved) : DEFAULT_SELECTED_VEHICLE;
+  });
+
   useEffect(() => {
     localStorage.setItem("overlaySettings", JSON.stringify(overlaySettings));
   }, [overlaySettings]);
@@ -45,6 +51,10 @@ export default function Home() {
   useEffect(() => {
     localStorage.setItem("distanceUnit", JSON.stringify(distanceUnit));
   }, [distanceUnit]);
+
+  useEffect(() => {
+  localStorage.setItem("selectedVehicle", JSON.stringify(selectedVehicle));
+  }, [selectedVehicle]);
 
   useEffect(() => {
     localStorage.setItem(
@@ -58,7 +68,11 @@ export default function Home() {
 
   return (
     <div className={styles.homeContainer}>
-      <Map overlaySettings={overlaySettings} distanceUnit={distanceUnit} />
+      <Map
+        overlaySettings={overlaySettings}
+        distanceUnit={distanceUnit}
+        selectedVehicle={selectedVehicle}
+      />
 
       <div
         className={`${styles.screenLayer} ${
@@ -94,6 +108,8 @@ export default function Home() {
         setDistanceUnit={setDistanceUnit}
         notificationSettings={notificationSettings}
         setNotificationSettings={setNotificationSettings}
+        selectedVehicle={selectedVehicle}
+        setSelectedVehicle={setSelectedVehicle}
       />
     </div>
   );
