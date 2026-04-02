@@ -51,22 +51,6 @@ export default function HelpFaq({
               <div className="help-answer">{item.answer}</div>
             </div>
           ))}
-
-          <div className="help-section-title contact-section">
-            Contact & Support
-          </div>
-
-          <div className="help-row">
-            <div className="help-question">Need more help?</div>
-            <div className="help-answer">
-              Contact support for help with app settings, alerts, and account-related issues.
-            </div>
-          </div>
-
-          <div className="help-row">
-            <div className="help-question">Support email</div>
-            <div className="help-answer"><a href="mailto:contact@thebestappever.com">contact@thebestappever.com</a></div>
-          </div>
         </div>
       </div>
     </div>

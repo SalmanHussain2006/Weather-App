@@ -33,9 +33,6 @@ const fallbackHourly = [
   { time: "7PM", temp: 12, icon: "02n", desc: "night clouds" },
   { time: "8PM", temp: 10, icon: "01n", desc: "clear night" },
 ];
-const [weather, setWeather] = useState(null);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState("");
 
 // Fallback daily forecast data shown if the API does not return forecast values
 const fallbackDaily = [
