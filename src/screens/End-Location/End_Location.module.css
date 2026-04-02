@@ -1,0 +1,88 @@
+/* Styles the text area that shows the location name */
+.locationDisplay {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    color: #FFF;
+    font-family: Gabarito;
+    font-size: 2rem;      
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-left: 2rem;
+}
+
+/* Removes extra spacing below the specific location text */
+.specificLocation {
+    margin-bottom: 0;
+}
+
+/* Styles the smaller general location text underneath */
+.generalLocation {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+/* Styles the main temperature text */
+.todayTemperature {
+    color: #FFF;
+    font-family: Gabarito;
+    font-size: 2.75rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.todayTemperatureCondition {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    margin-right: 2rem;
+}
+
+.todayWeatherConditionIcon {
+    width: 12vw;
+    height: auto;
+}
+
+.todayState {
+    width: 100vw;
+    display: flex;
+    flex-flow: row;
+    justify-content:space-between;
+}
+
+.toggleFullForecast {
+    opacity: 0.7;
+}
+
+/* Styles the top weather display panel overlay */
+.weatherDisplay {
+    border-radius: 0 0 5rem 5rem;
+    opacity: 0.7;
+    background: #366B87;
+    display: flex;
+    flex-flow: column;
+    width: 100%;            
+    height: 18.88vh;       
+    padding: 0 0 1.875rem 0; 
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Makes the map fill its available container space */
+.map {
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.endLocation {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}

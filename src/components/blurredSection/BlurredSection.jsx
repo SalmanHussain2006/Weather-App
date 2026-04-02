@@ -1,5 +1,6 @@
 import styles from "./BlurredSection.module.css";
 
+// Contains a vertical gradient background
 export default function BlurredSection({ backgroundColour, children }) {
     return (
         <div 

@@ -1,0 +1,16 @@
+/* Bottom indicator stays fixed to the phone */
+.indicator {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.indicator img {
+  display: block;
+}

@@ -1,5 +1,6 @@
 import styles from "./BlurSection.module.css";
 
+// Blur section with gradient background
 export default function BlurSection({ backgroundColour, children }) {
     return (
         <div 

@@ -1,9 +1,10 @@
+/* Blurred section styling */
 .blurredSection {
   position: absolute;
   left: -20px;
   right: -20px;
   bottom: -20px;
-  height: 160px;
+  height: 180px;
   filter: blur(10px);
   z-index: 9;
 }

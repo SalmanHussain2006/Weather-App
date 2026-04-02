@@ -1,0 +1,186 @@
+/* Driving mode styling */
+.driving-wrapper {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-family: Gabarito, sans-serif;
+  pointer-events: auto;
+}
+
+/* Main panel for driving mode */
+.driving-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(500px, 95vh, 2200px);
+  max-height: calc(82dvh - 40px);
+  background: #efeff2;
+  border-radius: 15px 15px 0 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top: 1px solid rgb(214, 214, 219);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.driving-header {
+  height: 110px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  box-sizing: border-box;
+  border-bottom: 3px solid #dbdbe0;
+}
+
+.driving-icon-button {
+  width: 45px;
+  height: 45px;
+  border: none;
+  background: transparent;
+  font-size: 38px;
+  cursor: pointer;
+  color: #3c3c43;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.driving-title {
+  flex: 1;
+  margin-left: 18px;
+  font-size: 50px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.driving-list {
+  background: #efeff2;
+  padding: 40px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.vehicle-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 170px;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: visible;
+  box-sizing: border-box;
+  border: 1px solid #d6d6db;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+/* Highlight overlay that appears when a vehicle is selected */
+.vehicle-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: rgba(103, 201, 247, 0.18);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+/* Selected state for a vehicle option */
+.vehicle-row.selected {
+  border: 6px solid #67c9f7;
+}
+
+/* Makes the selection overlay visible when active */
+.vehicle-row.selected::before {
+  opacity: 1;
+}
+
+/* Left-side icon area for each vehicle option */
+.vehicle-icon-area {
+  width: 120px;
+  min-width: 130px;
+  background: #e2e2e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.vehicle-icon {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.vehicle-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.vehicle-name {
+  font-size: 44px;
+  font-weight: 700;
+  color: #111214;
+  margin-bottom: 10px;
+}
+
+.vehicle-description {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #666a70;
+}
+
+/* Floating checkmark badge shown on the selected vehicle */
+.vehicle-check {
+  position: absolute;
+  top: -20px;
+  right: -16px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #67c9f7;
+  color: #111214;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+/* Reveals and animates the checkmark for the selected vehicle */
+.vehicle-row.selected .vehicle-check {
+  opacity: 1;
+  transform: scale(1);
+}
