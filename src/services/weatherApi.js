@@ -74,6 +74,7 @@ function pickDailyRows(list) {
     if (!byDay.has(dayKey)) {
       byDay.set(dayKey, []);
     }
+
     byDay.get(dayKey).push(item);
   }
 
@@ -81,11 +82,15 @@ function pickDailyRows(list) {
     const noonish =
       entries.find((e) => e.dt_txt.includes("12:00:00")) || entries[0];
 
+    const temps = entries.map((e) => e.main.temp);
+    const minTemp = Math.min(...temps);
+    const maxTemp = Math.max(...temps);
+
     return {
       day: index === 0 ? "Today" : formatDay(noonish.dt),
       desc: noonish.weather?.[0]?.description ?? "",
       icon: noonish.weather?.[0]?.icon ?? "01d",
-      temps: `${Math.round(noonish.main.temp_min)}° | ${Math.round(noonish.main.temp_max)}°`,
+      temps: `${Math.round(minTemp)}° | ${Math.round(maxTemp)}°`,
     };
   });
 }
