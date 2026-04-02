@@ -29,4 +29,13 @@
   width: 64px;
   height: 64px;
   object-fit: contain;
+
+  /* Animates the icon rotation when opening or closing settings */
+  transition: transform 300ms ease;
+  transform: rotate(0deg);
+}
+
+/* Rotates the icon while the settings panel is open */
+.iconOpen {
+  transform: rotate(180deg);
 }

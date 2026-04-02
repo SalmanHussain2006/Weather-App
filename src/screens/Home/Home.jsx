@@ -24,9 +24,11 @@ const DEFAULT_NOTIFICATION_SETTINGS = {
 
 export default function Home() {
   const [isFullScreen, setIsFullScreen] = useState(false);
+
+  // Tracks whether the settings panel is open so the settings button can rotate correctly
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-   // Loads saved settings from local storage, or falls back to defaults
+  // Loads saved settings from local storage, or falls back to defaults
   const [overlaySettings, setOverlaySettings] = useState(() => {
     const saved = localStorage.getItem("overlaySettings");
     return saved ? JSON.parse(saved) : DEFAULT_OVERLAY_SETTINGS;
@@ -43,8 +45,8 @@ export default function Home() {
   });
 
   const [selectedVehicle, setSelectedVehicle] = useState(() => {
-  const saved = localStorage.getItem("selectedVehicle");
-  return saved ? JSON.parse(saved) : DEFAULT_SELECTED_VEHICLE;
+    const saved = localStorage.getItem("selectedVehicle");
+    return saved ? JSON.parse(saved) : DEFAULT_SELECTED_VEHICLE;
   });
 
   // Saves settings whenever they change
@@ -57,7 +59,7 @@ export default function Home() {
   }, [distanceUnit]);
 
   useEffect(() => {
-  localStorage.setItem("selectedVehicle", JSON.stringify(selectedVehicle));
+    localStorage.setItem("selectedVehicle", JSON.stringify(selectedVehicle));
   }, [selectedVehicle]);
 
   useEffect(() => {
@@ -67,7 +69,10 @@ export default function Home() {
     );
   }, [notificationSettings]);
 
+  // Toggles the settings panel open and closed
   const toggleSettings = () => setIsSettingsOpen((prev) => !prev);
+
+  // Closes the settings panel when clicking out or exiting
   const closeSettings = () => setIsSettingsOpen(false);
 
   return (
@@ -87,6 +92,7 @@ export default function Home() {
           isFullScreen={false}
           onToggleScreen={setIsFullScreen}
           onOpenSettings={toggleSettings}
+          isSettingsOpen={isSettingsOpen}
         />
       </div>
 

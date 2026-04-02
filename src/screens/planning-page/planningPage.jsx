@@ -20,7 +20,7 @@ import { getWeatherBundle, normalizeWeather } from "../../services/weatherApi";
 import { TopCOLORS } from "../../constants/theme";
 import { DEFAULT_LOCATION } from "../../constants/weatherConfig";
 
-// Hex to rgba converter 
+// Hex to rgba converter
 function hexToRgba(hex, alpha) {
   const safeHex = hex?.replace("#", "") || "000000";
   const normalized =
@@ -90,9 +90,13 @@ function getGoogleStaticMapUrl(coords) {
   return `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=1200x2000&scale=2&maptype=roadmap&markers=color:red%7C${lat},${lng}&key=${apiKey}`;
 }
 
-
 // Main component displaying map and today's weather info and planning page
-export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSettings }) {
+export default function PlanningPage({
+  isFullScreen,
+  onToggleScreen,
+  onOpenSettings,
+  isSettingsOpen,
+}) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -208,7 +212,8 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
   };
 
   const backgroundGlowStyle = {
-    background: "linear-gradient(to bottom, rgba(111, 148, 167, 0.25), rgba(122, 182, 201, 0.55), rgba(135, 206, 235, 0.75))",
+    background:
+      "linear-gradient(to bottom, rgba(111, 148, 167, 0.25), rgba(122, 182, 201, 0.55), rgba(135, 206, 235, 0.75))",
   };
 
   return (
@@ -222,18 +227,15 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
         }}
       ></div>
 
-      <div
-        className={styles.topOverlay}
-        style={topOverlayStyle}
-      >
+      <div className={styles.topOverlay} style={topOverlayStyle}>
         <div className="content">
-          <div className={styles.backgroundGlow} style={backgroundGlowStyle}>
-          </div>
+          <div className={styles.backgroundGlow} style={backgroundGlowStyle}></div>
           <div className={styles.scrollContent}>
             <section className={styles.topPage} style={{ color: topColour[3] }}>
               <SettingsButton
                 className={styles.settingsButtonAnchor}
                 onClick={onOpenSettings}
+                isOpen={isSettingsOpen}
               />
 
               <div className={styles.topSection}>
@@ -243,7 +245,10 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
                   alt={currentDesc}
                 />
 
-                <p className={styles.temperature} style={{ color: topColour[3] }}>
+                <p
+                  className={styles.temperature}
+                  style={{ color: topColour[3] }}
+                >
                   {loading ? "--°" : currentTemp}
                 </p>
 
@@ -255,8 +260,6 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
                   {loading ? "Max: --° Min: --°" : minMaxText}
                 </p>
               </div>
-
-
             </section>
           </div>
 
@@ -284,9 +287,6 @@ export default function PlanningPage({ isFullScreen, onToggleScreen, onOpenSetti
           onToggleScreen={onToggleScreen}
         />
       </div>
-      
     </div>
   );
 }
-
-
