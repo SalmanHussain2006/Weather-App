@@ -405,9 +405,13 @@ export default function FullForecast({
 
   const locationName = weather?.locationName ?? "Mile End";
 
+  const dailyTemps = weather?.daily[0]?.temps || "14° | 14°";
+  const todayMaxTemp = parseInt(dailyTemps.split(" | ")[1]);
+  const todayMinTemp = parseInt(dailyTemps.split(" | ")[0]);
+
   const minMaxText =
     weather?.tempMax != null && weather?.tempMin != null
-      ? `Max: ${weather.tempMax}° Min: ${weather.tempMin}°`
+      ? `Max: ${todayMaxTemp}° Min: ${todayMinTemp}°`
       : "Max: 15° Min: 10°";
 
   const visibilityText =

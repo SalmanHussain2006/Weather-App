@@ -181,6 +181,11 @@ export default function PlanningPage({
     };
   }, [locationQuery]);
 
+
+  const dailyTemps = weather?.daily[0]?.temps || "14° | 14°";
+  const todayMaxTemp = parseInt(dailyTemps.split(" | ")[1]);
+  const todayMinTemp = parseInt(dailyTemps.split(" | ")[0]);
+
   const currentTemp =
     weather?.currentTemp != null ? `${weather.currentTemp}°` : "14°";
 
@@ -188,7 +193,7 @@ export default function PlanningPage({
 
   const minMaxText =
     weather?.tempMax != null && weather?.tempMin != null
-      ? `Max: ${weather.tempMax}° Min: ${weather.tempMin}°`
+      ? `Max: ${todayMaxTemp}° Min: ${todayMinTemp}°`
       : "Max: 15° Min: 10°";
 
   const currentIcon = weather?.currentIcon ?? "01d";
