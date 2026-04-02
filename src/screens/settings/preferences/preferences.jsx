@@ -1,5 +1,7 @@
+// Preferences panel for choosing which weather overlay appears on the map
 import "./preferences.css";
 
+// List of available map overlay options shown in the preferences panel
 const items = [
   {
     key: "rainIntensity",
@@ -29,6 +31,7 @@ export default function Preferences({
   overlaySettings = {},
   setOverlaySettings,
 }) {
+  // Ensures only one overlay option can be active at a time, or turns all off if the active one is tapped again
   const handleToggle = (key) => {
     if (!setOverlaySettings) return;
 

@@ -1,9 +1,11 @@
+// Help and FAQ settings
 import "./help-and-faq.css";
 
 export default function HelpFaq({ 
   onBack,
   onClose 
 }) {
+  // List of FAQ items displayed in the help screen
   const faqItems = [
     {
       question: "How does Driving Mode work?",

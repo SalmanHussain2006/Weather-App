@@ -1,3 +1,4 @@
+// Notifications settings
 import { useEffect, useRef, useState } from "react";
 import "./notifications.css";
 
@@ -10,6 +11,7 @@ export default function Notifications({
   const [toastMessage, setToastMessage] = useState("");
   const toastTimerRef = useRef(null);
 
+  // List of notification options shown in the panel
   const items = [
     {
       key: "drivingAlerts",
@@ -23,12 +25,14 @@ export default function Notifications({
     }
   ];
 
+  // Clears any existing toast timer when the component unmounts
   useEffect(() => {
     return () => {
       clearTimeout(toastTimerRef.current);
     };
   }, []);
 
+  // Shows a short confirmation toast when a notification setting changes
   const showToast = (message) => {
     clearTimeout(toastTimerRef.current);
     setToastMessage(message);
@@ -38,6 +42,7 @@ export default function Notifications({
     }, 2500);
   };
 
+  // Displays when a notification setting is toggled
   const handleToggle = (key) => {
     setNotificationSettings((prev) => {
       const nextValue = !prev[key];

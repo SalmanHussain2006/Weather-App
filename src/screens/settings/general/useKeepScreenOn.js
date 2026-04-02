@@ -1,3 +1,4 @@
+// Keeps the device screen awake while the feature is enabled
 import { useEffect, useRef, useState } from "react";
 
 export default function useKeepScreenOn(enabled) {
@@ -5,6 +6,7 @@ export default function useKeepScreenOn(enabled) {
   const [isSupported, setIsSupported] = useState(false);
   const [isActive, setIsActive] = useState(false);
 
+  // Requests a screen wake lock and tracks whether it is currently active
   async function requestWakeLock() {
     if (!enabled) return;
     if (!("wakeLock" in navigator)) return;
@@ -24,6 +26,7 @@ export default function useKeepScreenOn(enabled) {
     }
   }
 
+  // Releases the current wake lock when it is no longer needed
   async function releaseWakeLock() {
     try {
       if (wakeLockRef.current) {
@@ -37,10 +40,12 @@ export default function useKeepScreenOn(enabled) {
     }
   }
 
+  // Detects whether the browser supports the Wake Lock API
   useEffect(() => {
     setIsSupported("wakeLock" in navigator);
   }, []);
 
+  // Acquires or releases the wake lock whenever the enabled state changes
   useEffect(() => {
     if (enabled) {
       requestWakeLock();
@@ -53,6 +58,7 @@ export default function useKeepScreenOn(enabled) {
     };
   }, [enabled]);
 
+  // Requests again the wake lock when the tab becomes visible again
   useEffect(() => {
     async function handleVisibilityChange() {
       if (

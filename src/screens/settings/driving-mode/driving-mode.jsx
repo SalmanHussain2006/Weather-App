@@ -1,3 +1,4 @@
+// Vehicle selection panel for choosing the driving mode in the settings
 import "./driving-mode.css";
 
 import privateIcon from "../../../assets/icons/car_icon.png";
@@ -10,6 +11,7 @@ export default function DrivingMode({
   selectedVehicle,
   onSelectVehicle,
 }) {
+  // List of available vehicle options shown in the panel
   const options = [
     {
       title: "Car",

@@ -1,3 +1,4 @@
+/* Driving mode styling */
 .driving-wrapper {
   width: 100%;
   height: 100%;
@@ -10,6 +11,7 @@
   pointer-events: auto;
 }
 
+/* Main panel for driving mode */
 .driving-panel {
   position: relative;
   z-index: 1;
@@ -86,6 +88,7 @@
     background-color 220ms ease;
 }
 
+/* Highlight overlay that appears when a vehicle is selected */
 .vehicle-row::before {
   content: "";
   position: absolute;
@@ -97,14 +100,17 @@
   pointer-events: none;
 }
 
+/* Selected state for a vehicle option */
 .vehicle-row.selected {
   border: 6px solid #67c9f7;
 }
 
+/* Makes the selection overlay visible when active */
 .vehicle-row.selected::before {
   opacity: 1;
 }
 
+/* Left-side icon area for each vehicle option */
 .vehicle-icon-area {
   width: 120px;
   min-width: 130px;
@@ -151,6 +157,7 @@
   color: #666a70;
 }
 
+/* Floating checkmark badge shown on the selected vehicle */
 .vehicle-check {
   position: absolute;
   top: -20px;
@@ -172,6 +179,7 @@
     transform 180ms ease;
 }
 
+/* Reveals and animates the checkmark for the selected vehicle */
 .vehicle-row.selected .vehicle-check {
   opacity: 1;
   transform: scale(1);

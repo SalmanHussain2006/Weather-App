@@ -1,3 +1,4 @@
+// Settings panel with animated subpages for vehicle selection, preferences, notifications and help 
 import { useEffect, useRef, useState } from "react";
 import "./settings.css";
 
@@ -16,31 +17,10 @@ import useKeepScreenOn from "./general/useKeepScreenOn";
 import HelpFaq from "./help-and-faq/help-and-faq";
 import About from "./about/about";
 
-const DEFAULT_REPORT_SETTINGS = {
-  Cameras: {
-    showOnMap: true,
-    alertWhileDriving: false,
-  },
-  "Level crossing": {
-    showOnMap: true,
-    alertWhileDriving: true,
-  },
-  Traffic: {
-    showOnMap: true,
-    alertWhileDriving: false,
-  },
-  Hazards: {
-    showOnMap: true,
-    alertWhileDriving: true,
-  },
-  "Bad weather": {
-    showOnMap: false,
-    alertWhileDriving: true,
-  },
-};
-
+// Default setting for keeping the screen awake while using the app
 const DEFAULT_PREVENT_AUTO_LOCK = true;
 
+// Duration used for animated page transitions inside the settings panel
 const PAGE_TRANSITION_MS = 320;
 
 export default function SettingsPanel({
@@ -65,18 +45,16 @@ export default function SettingsPanel({
   const closeTimerRef = useRef(null);
   const pageTimerRef = useRef(null);
 
-  const [reportSettings, setReportSettings] = useState(() => {
-    const saved = localStorage.getItem("reportSettings");
-    return saved ? JSON.parse(saved) : DEFAULT_REPORT_SETTINGS;
-  });
-
+  // Loads the saved auto-lock preference
   const [preventAutoLock, setPreventAutoLock] = useState(() => {
     const saved = localStorage.getItem("preventAutoLock");
     return saved ? JSON.parse(saved) : DEFAULT_PREVENT_AUTO_LOCK;
   });
 
+  // Keeps the screen awake when the matching setting is enabled
   useKeepScreenOn(preventAutoLock);
 
+  // Controls opening and closing animation state, and resets the page stack when the panel closes
   useEffect(() => {
     clearTimeout(openTimerRef.current);
     clearTimeout(closeTimerRef.current);
@@ -106,6 +84,7 @@ export default function SettingsPanel({
     };
   }, [isOpen]);
 
+  // Clears all animation timers
   useEffect(() => {
     return () => {
       clearTimeout(openTimerRef.current);
@@ -114,10 +93,7 @@ export default function SettingsPanel({
     };
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("reportSettings", JSON.stringify(reportSettings));
-  }, [reportSettings]);
-
+  // Ensures the auto-lock preference whenever it changes
   useEffect(() => {
     localStorage.setItem("preventAutoLock", JSON.stringify(preventAutoLock));
   }, [preventAutoLock]);
@@ -126,6 +102,7 @@ export default function SettingsPanel({
 
   const currentPage = pageStack[pageStack.length - 1];
 
+  // Pushes a new page onto the stack and starts a forward slide transition
   function navigateTo(nextPage) {
     if (transition || nextPage === currentPage) return;
 
@@ -141,6 +118,7 @@ export default function SettingsPanel({
     }, PAGE_TRANSITION_MS);
   }
 
+  // Returns to the previous page in the stack using a backward slide transition
   function goBack() {
     if (transition || pageStack.length <= 1) return;
 
@@ -158,6 +136,7 @@ export default function SettingsPanel({
     }, PAGE_TRANSITION_MS);
   }
 
+  // Chooses which settings subpage to render based on the current page key
   function renderPage(page) {
     switch (page) {
       case "driving-mode":
@@ -221,6 +200,7 @@ export default function SettingsPanel({
     }
   }
 
+  // Returns the correct animation class for the outgoing or incoming page during transitions
   function getPageClass(role) {
     if (!transition) {
       return "settings-page settings-page-active";
@@ -266,6 +246,7 @@ export default function SettingsPanel({
   );
 }
 
+// Main settings home screen sections
 function SettingsHome({ selectedVehicle, onNavigate, onClose }) {
   const items = [
     {

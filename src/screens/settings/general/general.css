@@ -1,3 +1,4 @@
+/* General settings styling */
 .general-wrapper {
   width: 100%;
   height: 100%;
@@ -10,6 +11,7 @@
   pointer-events: auto;
 }
 
+/* Main panel for general settings */
 .general-panel {
   position: relative;
   z-index: 1;
@@ -60,6 +62,7 @@
   color: #1d1d1f;
 }
 
+/* Scrollable content area for general settings rows */
 .general-list {
   background: #efeff2;
   padding-top: 40px;
@@ -68,6 +71,7 @@
   flex: 1;
 }
 
+/* Base row styling for each general setting item */
 .general-row {
   display: flex;
   align-items: center;
@@ -107,6 +111,7 @@
   flex-shrink: 0;
 }
 
+/* Base button styling for each distance unit option */
 .distance-option {
   min-width: 146px;
   height: 96px;
@@ -120,12 +125,14 @@
   padding: 0 18px;
 }
 
+/* Selected state for the active distance unit */
 .distance-option.selected {
   background: #ffffff;
   color: #1d1d1f;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
+/* Base styling for the on/off switch */
 .general-toggle {
   width: 146px;
   height: 76px;
@@ -137,15 +144,18 @@
   flex-shrink: 0;
 }
 
+/* Active state for the toggle switch */
 .general-toggle.on {
   background: #3b82f6;
 
 }
 
+/* Inactive state for the toggle switch */
 .general-toggle.off {
   background: #c7c7cc;
 }
 
+/* Sliding knob inside the toggle switch */
 .general-toggle-knob {
   position: absolute;
   top: 3px;
@@ -158,10 +168,12 @@
   transition: left 0.2s ease;
 }
 
+/* Moves the toggle knob to the right when enabled */
 .general-toggle.on .general-toggle-knob {
   left: calc(100% - 68px - 4px);
 }
 
+/* Shared full-width row styling for button-based settings */
 .general-button-row {
   width: 100%;
   border-left: none;

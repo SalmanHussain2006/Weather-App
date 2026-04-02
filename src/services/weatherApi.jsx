@@ -1,6 +1,8 @@
+// OpenWeather service for loading weather data used across the app
 const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 const BASE = "https://api.openweathermap.org";
 
+// Shared fetch helper that throws an error if the API response is not successful
 async function fetchJson(url) {
   const res = await fetch(url);
 
@@ -11,6 +13,7 @@ async function fetchJson(url) {
   return res.json();
 }
 
+// Converts a location search string into latitude and longitude coordinates
 export async function getCoords(locationQuery) {
   const q = encodeURIComponent(locationQuery);
 
@@ -19,18 +22,21 @@ export async function getCoords(locationQuery) {
   );
 }
 
+// Loads the current weather for the given coordinates
 export async function getCurrentWeather(lat, lon) {
   return fetchJson(
     `${BASE}/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=en&appid=${API_KEY}`
   );
 }
 
+// Loads the forecast weather data for the given coordinates
 export async function getForecast(lat, lon) {
   return fetchJson(
     `${BASE}/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&lang=en&appid=${API_KEY}`
   );
 }
 
+// Combines geocoding, current weather, and forecast into one response for a location
 export async function getWeatherBundle(locationQuery = "Mile End,GB") {
   const matches = await getCoords(locationQuery);
 
@@ -52,6 +58,7 @@ export async function getWeatherBundle(locationQuery = "Mile End,GB") {
   };
 }
 
+// Formats a forecast timestamp into an hour label adjusted for the location's timezone
 function formatHour(unixSeconds, timezoneOffsetSeconds = 0) {
   const date = new Date((unixSeconds + timezoneOffsetSeconds) * 1000);
 
@@ -64,6 +71,7 @@ function formatHour(unixSeconds, timezoneOffsetSeconds = 0) {
     .replace(" ", "");
 }
 
+// Formats a forecast timestamp into a short weekday label
 function formatDay(unixSeconds, timezoneOffsetSeconds = 0) {
   const date = new Date((unixSeconds + timezoneOffsetSeconds) * 1000);
 
@@ -104,6 +112,7 @@ function pickDailyRows(list) {
     });
 }
 
+// Reshapes the raw API into the simpler weather format used by the UI
 export function normalizeWeather(bundle) {
   const { current, forecast, location } = bundle;
   const tz = current.timezone ?? 0;

@@ -1,3 +1,4 @@
+// General settings panel for app-wide preferences like distance units and screen wake behavior
 import "./general.css";
 
 export default function General({

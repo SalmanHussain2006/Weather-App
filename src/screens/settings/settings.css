@@ -1,5 +1,4 @@
-/* SettingsPanel.css */
-
+/* Settings panel styling */
 .settings-wrapper {
   position: absolute;
   width: 100%;
@@ -14,6 +13,7 @@
   pointer-events: none;
 }
 
+/* Dark backdrop behind the settings panel */
 .settings-wrapper::before {
   content: "";
   position: absolute;
@@ -23,22 +23,27 @@
   transition: opacity 0.32s ease;
 }
 
+/* Enables interaction when the settings panel is open */
 .settings-wrapper.open {
   pointer-events: auto;
 }
 
+/* Fades in the backdrop while the panel is open */
 .settings-wrapper.open::before {
   opacity: 1;
 }
 
+/* Disables interaction while the panel is closing */
 .settings-wrapper.closing {
   pointer-events: none;
 }
 
+/* Fades out the backdrop while closing */
 .settings-wrapper.closing::before {
   opacity: 0;
 }
 
+/* Settings content */
 .settings-panel {
   position: relative;
   z-index: 1;
@@ -60,11 +65,13 @@
   transition: transform 0.32s ease, opacity 0.32s ease;
 }
 
+/* Slides the panel into view when opened */
 .settings-wrapper.open .settings-panel {
   transform: translateY(0);
   opacity: 1;
 }
 
+/* Slides the panel down when closing */
 .settings-wrapper.closing .settings-panel {
   transform: translateY(100%);
   opacity: 0;
@@ -159,6 +166,7 @@
   justify-content: center;
 }
 
+/* Subtitle text shown under some settings labels */
 .settings-subtitle {
   font-size: 28px;
   font-weight: 400;
@@ -167,6 +175,7 @@
   margin-top: 4px;
 }
 
+/* Viewport which animates page transitions inside the settings panel */
 .settings-page-viewport {
   position: relative;
   width: 100%;
@@ -182,26 +191,32 @@
   background: inherit;
 }
 
+/* Active page state when no transition is running */
 .settings-page-active {
   transform: translateX(0);
 }
 
+/* Incoming page animation from the right */
 .settings-page-enter-right {
   animation: settingsEnterRight 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Outgoing page animation to the left */
 .settings-page-exit-left {
   animation: settingsExitLeft 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Incoming page animation from the left when going back */
 .settings-page-enter-left {
   animation: settingsEnterLeft 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Outgoing page animation to the right when going back */
 .settings-page-exit-right {
   animation: settingsExitRight 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Keyframe for pages entering from the right */
 @keyframes settingsEnterRight {
   from {
     transform: translateX(100%);
@@ -211,6 +226,7 @@
   }
 }
 
+/* Keyframe for pages exiting to the left */
 @keyframes settingsExitLeft {
   from {
     transform: translateX(0);
@@ -220,6 +236,7 @@
   }
 }
 
+/* Keyframe for pages entering from the left */
 @keyframes settingsEnterLeft {
   from {
     transform: translateX(-100%);
@@ -229,6 +246,7 @@
   }
 }
 
+/* Keyframe for pages exiting to the right */
 @keyframes settingsExitRight {
   from {
     transform: translateX(0);
